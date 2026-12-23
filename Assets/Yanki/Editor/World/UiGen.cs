@@ -133,10 +133,10 @@ namespace Yanki.EditorTools
 
         // ------------------------------------------------------------------ kurulum
 
-        public static Ui Build(Transform parent, PlayerInputReader input, PlayerInteractor interactor, QualityController quality)
+        public static Ui Build(Transform parent, PlayerInputReader input, PlayerInteractor interactor, QualityController quality, ObjectiveDirector objectives)
         {
             if (!Directory.Exists("Assets/TextMesh Pro")) throw new System.Exception("TMP Essentials eksik");
-            serif = Font("alegreya_Alegreya.ttf", "Alegreya SDF"); sans = Font("barlowcondensed_BarlowCondensed-Medium.ttf", "Barlow SDF");
+            Fonts();
             var ui = new Ui();
             var go = ui.root = new GameObject("Arayuz") { layer = 5 };
             go.transform.SetParent(parent, false);
@@ -153,6 +153,7 @@ namespace Yanki.EditorTools
             Ending(go.transform, ui);
             Menus(go.transform, ui, input, audio, quality);
             Prompt(parent, interactor);
+            Marker(go.transform, objectives);
             return ui;
         }
 
@@ -172,9 +173,9 @@ namespace Yanki.EditorTools
             Text(Rect(echoBack, "Tus", new(0.5f, 0), new(0.5f, 1), new(0, -4), new(60, 28)), "Q", sans, 22, Soft, TextAlignmentOptions.Center);
             var st = Rect(hud, "Dayaniklilik", new(0.5f, 0), new(0.5f, 0.5f), new(0, 46), new(300, 4)); var sg = st.gameObject.AddComponent<CanvasGroup>(); sg.alpha = 0; Img(st, null, new Color(1, 1, 1, 0.14f));
             var stamina = Img(Stretch(st, "Dolu"), "ui_round", Cream, true); stamina.type = Image.Type.Filled;
-            var obj = Rect(hud, "Hedef", new(0, 1), new(0, 1), new(64, -58), new(760, 60)); var of = Fade(obj, false, 0.8f);
-            Img(Rect(obj, "Cizgi", new(0, 0.5f), new(0, 0.5f), new(0, 0), new(3, 40)), null, Amber);
-            var objective = Text(Rect(obj, "Yazi", new(0, 0.5f), new(0, 0.5f), new(20, 0), new(740, 56)), "", sans, 31, Cream, TextAlignmentOptions.MidlineLeft, 1);
+            var obj = Rect(hud, "Hedef", new(0, 1), new(0, 1), new(64, -52), new(900, 78)); var of = Fade(obj, false, 0.8f);
+            Img(Rect(obj, "Cizgi", new(0, 0.5f), new(0, 0.5f), new(0, 0), new(3, 70)), null, Amber);
+            var objective = Text(Rect(obj, "Yazi", new(0, 0.5f), new(0, 0.5f), new(20, 0), new(880, 78)), "", sans, 31, Cream, TextAlignmentOptions.MidlineLeft, 1);
             foreach (var t in hud.GetComponentsInChildren<TMP_Text>()) t.fontMaterial.EnableKeyword("UNDERLAY_ON");
             Wire.Set(hud.gameObject.AddComponent<HudView>(), ("root", fade), ("hearts", hearts), ("oilFill", oil), ("staminaFill", stamina), ("echoFill", echo), ("staminaGroup", sg), ("stones", stones), ("objective", objective), ("objectiveFade", of));
         }
@@ -204,7 +205,8 @@ namespace Yanki.EditorTools
             var origin = Text(Rect(r, "Yer", new(0.5f, 1), new(0.5f, 1), new(0, -104), new(440, 34)), "", sans, 23, new Color(0.45f, 0.27f, 0.12f), TextAlignmentOptions.TopLeft, 2);
             var body = Text(Rect(r, "Metin", new(0.5f, 1), new(0.5f, 1), new(0, -156), new(440, 510)), "", serif, 26, ink, TextAlignmentOptions.TopLeft); body.enableAutoSizing = true; body.fontSizeMin = 20; body.fontSizeMax = 27;
             var count = Text(Rect(r, "Sayac", new(0.5f, 0), new(0.5f, 0), new(0, 42), new(440, 30)), "", sans, 21, new Color(0.35f, 0.26f, 0.18f), TextAlignmentOptions.BottomLeft, 1);
-            ui.journal = Wire.Set(r.gameObject.AddComponent<JournalView>(), ("input", input), ("fade", f), ("title", title), ("origin", origin), ("body", body), ("counter", count), ("audioSource", audio), ("paper", StoryGen.Clip("Sfx/paper")));
+            ui.journal = Wire.Set(r.gameObject.AddComponent<JournalView>(), ("input", input), ("fade", f), ("title", title), ("origin", origin), ("body", body), ("counter", count), ("audioSource", audio), ("paper", StoryGen.Clip("Sfx/paper")),
+                ("reader", ActorGen.Source(r, "Okuyan ses", Vector3.zero, 0.95f, 1, 500, false, null, 0)));
         }
 
         static void Ending(Transform root, Ui ui)
@@ -279,6 +281,33 @@ namespace Yanki.EditorTools
             Text(Stretch(key, "E"), "E", sans, 34, Cream, TextAlignmentOptions.Center);
             var label = Text(Rect(r, "Yazi", new(0.5f, 0.5f), new(0.5f, 0.5f), new(0, -32), new(600, 44)), "", sans, 32, Cream, TextAlignmentOptions.Center, 1);
             Wire.Set(r.gameObject.AddComponent<PromptView>(), ("interactor", interactor), ("group", g), ("label", label), ("ring", ring));
+        }
+
+        static void Fonts() { serif = Font("alegreya_Alegreya.ttf", "Alegreya SDF"); sans = Font("barlowcondensed_BarlowCondensed-Medium.ttf", "Barlow SDF"); }
+
+        /// <summary>NPC'nin başının üstündeki söz.</summary>
+        public static SpeechBubble Bubble(Transform npc, Transform head)
+        {
+            if (!serif) Fonts();
+            var go = new GameObject("Soz balonu", typeof(RectTransform)) { layer = 5 }; go.transform.SetParent(npc, false);
+            var c = go.AddComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = -5; c.enabled = false;
+            var sc = go.AddComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1920, 1080); sc.matchWidthOrHeight = 0.5f;
+            var r = Rect(go.transform, "Balon", Vector2.zero, new(0.5f, 0), Vector2.zero, new(460, 120)); var g = r.gameObject.AddComponent<CanvasGroup>(); g.alpha = 0; g.blocksRaycasts = false;
+            Img(Rect(r, "Golge", new(0.5f, 0), new(0.5f, 0.5f), new(0, 30), new(560, 190)), "fx_soft", new Color(0, 0, 0, 0.62f));
+            var line = Text(Stretch(r, "Soz"), "", serif, 30, Cream, TextAlignmentOptions.Bottom);
+            return Wire.Set(go.AddComponent<SpeechBubble>(), ("canvas", c), ("panel", r), ("group", g), ("line", line), ("head", head));
+        }
+
+        /// <summary>Hedef işareti: ekranda hedefin üstünde, dışarıdaysa kenarda ok.</summary>
+        static void Marker(Transform root, ObjectiveDirector objectives)
+        {
+            var r = Rect(root, "Hedef isareti", new(0.5f, 0.5f), new(0.5f, 0.5f), Vector2.zero, new(64, 64)); r.SetAsFirstSibling();
+            var g = r.gameObject.AddComponent<CanvasGroup>(); g.alpha = 0; g.blocksRaycasts = false;
+            Img(Stretch(r, "Zemin"), "ic_disc", new Color(0.02f, 0.025f, 0.03f, 0.6f)); Img(Stretch(r, "Halka"), "ic_ring", new Color(0.95f, 0.66f, 0.32f, 0.85f));
+            Img(Rect(r, "Alev", new(0.5f, 0.5f), new(0.5f, 0.5f), Vector2.zero, new(34, 40)), "ic_flame", Amber);
+            var pivot = Rect(r, "Ok", new(0.5f, 0.5f), new(0.5f, 0.5f), Vector2.zero, new(1, 1)); Img(Rect(pivot, "Uc", new(0.5f, 0.5f), new(0.5f, 0.5f), new(50, 0), new(34, 34)), "ic_arrow", Amber);
+            var d = Text(Rect(r, "Uzaklik", new(0.5f, 0), new(0.5f, 1), new(0, -4), new(140, 30)), "", sans, 25, Cream, TextAlignmentOptions.Center); d.fontMaterial.EnableKeyword("UNDERLAY_ON");
+            Wire.Set(r.gameObject.AddComponent<TargetMarkerView>(), ("objectives", objectives), ("group", g), ("canvas", (RectTransform)root), ("arrow", pivot), ("distance", d));
         }
 
         public static void Indicator(NpcBrain brain, bool blind)

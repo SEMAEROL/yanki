@@ -18,7 +18,7 @@ namespace Yanki.EditorTools
 
         // ------------------------------------------------------------------ malzeme
 
-        static Material Skin(string name, string color, string normal, Era era, bool hair, float smooth, float wet)
+        public static Material Skin(string name, string color, string normal, Era era, bool hair, float smooth, float wet)
         {
             var m = Mats.NewLit();
             m.SetTexture("_BaseColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(color));
@@ -74,19 +74,20 @@ namespace Yanki.EditorTools
         static readonly (string, float)[] Male = { ("m_idle_neutral_01", 0f), ("m_walk_slow_01", 0.81f), ("m_walk_neutral_01", 1.15f), ("m_run_neutral_01", 2.9f), ("m_run_fast_01", 5.2f) };
         static readonly (string, float)[] Drowned = { ("m_idle_drunk_01", 0f), ("m_walk_bruised", 0.72f), ("m_walk_drunk", 1.0f), ("m_run_injured", 3.4f) };
 
-        public class Controllers { public AnimatorController defne, elif, guard, suskun, villagerF; }
+        public class Controllers { public AnimatorController defne, elif, guard, suskun, nine; }
 
         public static Controllers BuildControllers() => new()
         {
             defne = Controller("Defne", Female, ("Crouch", "f_crouch_idle", 1f), ("Work", "f_work_mid", 1f)),
             elif = Controller("Elif", Female, ("Crouch", "f_crouch_idle", 1f), ("Wave", "f_wave_01", 1f)),
+            nine = Controller("Nine", Female, ("Talk", "m_gestic_talk_neutral_01", 0.8f), ("Wave", "f_wave_01", 0.9f), ("Work", "f_work_mid", 0.8f)),
             guard = Controller("Bekci", Male, ("LookAround", "m_idle_look_around_01", 1f), ("Radio", "m_cell_phone_talk_01", 1f), ("Talk", "m_gestic_talk_neutral_01", 1f)),
             suskun = Controller("Suskun", Drowned, ("Crouch", "m_crouch_idle", 0.6f), ("Talk", "m_gestic_talk_neutral_01", 1f), ("Wave", "f_wave_01", 1f), ("Work", "f_work_mid", 1f), ("Cheer", "m_cheer_01", 1f)),
         };
 
         // ------------------------------------------------------------------ beden
 
-        static GameObject Body(Transform parent, string fbx, string pre, AnimatorController ctrl, float height, Era era = Era.Always, string drowned = null)
+        public static GameObject Body(Transform parent, string fbx, string pre, AnimatorController ctrl, float height, Era era = Era.Always, string drowned = null)
         {
             var src = AssetDatabase.LoadAssetAtPath<GameObject>($"{Chars}{fbx}/{fbx}.fbx");
             var go = Object.Instantiate(src, parent);
@@ -125,9 +126,25 @@ namespace Yanki.EditorTools
             return s;
         }
 
+        // ------------------------------------------------------------------ konuşma
+
+        /// <summary>Karaktere ağız verir: 3B ses kaynağı, sesle açılan çene, göz kırpma.</summary>
+        public static Speaker Mouth(GameObject go, GameObject body, string name, float height, float max = 34f, float spatial = 1f)
+        {
+            var all = body.GetComponentsInChildren<Transform>(true);
+            Transform B(string n) => all.FirstOrDefault(t => t.name == "Bip01 " + n);
+            return Wire.Set(go.AddComponent<Speaker>(), ("speakerName", name), ("source", Source(go.transform, "Konusma", Vector3.up * height, 1f, 3.5f, max, false, null, spatial)),
+                ("jaw", B("MJaw")), ("lids", new[] { B("REyeBlinkTop"), B("LEyeBlinkTop") }.Where(t => t).ToArray()));
+        }
+
+        /// <summary>Kısa laflar ve başının üstündeki konuşma balonu. <paramref name="polite"/>: hikâye anlatılırken susan havuzlar.</summary>
+        static Barks Bark(GameObject go, GameObject body, Speaker mouth, Dictionary<string, SubtitleSequence> pools, string shown, float hear, params string[] polite) =>
+            Wire.Set(go.AddComponent<Barks>(), ("speaker", mouth), ("bubble", UiGen.Bubble(go.transform, body.GetComponent<Animator>().GetBoneTransform(HumanBodyBones.Head))), ("shownName", shown), ("hearDistance", hear),
+                ("pools", pools.Select(p => new Barks.Pool { key = p.Key, lines = p.Value, polite = polite.Contains(p.Key) }).ToArray()));
+
         // ------------------------------------------------------------------ Defne
 
-        public static PlayerMotor Player(Transform parent, Vector3 at, Quaternion rot, StoryGen.Configs cfg, Controllers ctrl, UnityEngine.InputSystem.InputActionAsset actions, ObjectiveDirector objectives, Transform camYaw, Transform camera, out CameraRigParts parts)
+        public static PlayerMotor Player(Transform parent, Vector3 at, Quaternion rot, StoryGen.Configs cfg, Controllers ctrl, UnityEngine.InputSystem.InputActionAsset actions, ObjectiveDirector objectives, StoryGen.Story story, Transform camYaw, Transform camera, out CameraRigParts parts)
         {
             var go = new GameObject("Defne") { layer = GameLayers.Player, tag = "Player" };
             go.transform.SetParent(parent, false); go.transform.SetPositionAndRotation(at, rot);
@@ -135,6 +152,7 @@ namespace Yanki.EditorTools
             cc.height = 1.66f; cc.radius = 0.27f; cc.center = new Vector3(0, 0.85f, 0); cc.slopeLimit = 47; cc.stepOffset = 0.32f; cc.skinWidth = 0.025f; cc.minMoveDistance = 0;
             var body = Body(go.transform, "Female_Adult_07", "f007", ctrl.defne, 1.7f);
             var anim = body.GetComponent<Animator>(); anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            Mouth(go, body, "DEFNE", 1.5f, 40, 0.35f);
             var input = Wire.Set(go.AddComponent<PlayerInputReader>(), ("actions", actions));
             var health = Wire.Set(go.AddComponent<PlayerHealth>(), ("config", cfg.player));
             var motor = Wire.Set(go.AddComponent<PlayerMotor>(), ("config", cfg.player), ("cameraYaw", camYaw));
@@ -169,7 +187,7 @@ namespace Yanki.EditorTools
             // Seslenme
             var reply = Source(parent, "Elif'in cevabi", Vector3.zero, 0.9f, 3, 40);
             var trail = Trail(parent);
-            var echo = Wire.Set(go.AddComponent<EchoCaller>(), ("config", cfg.player), ("objectives", objectives), ("voice", sfx), ("callClip", StoryGen.Clip("Sfx/echo_call")), ("reply", reply), ("replyClip", StoryGen.Clip("Sfx/elif_reply")), ("trail", trail));
+            var echo = Wire.Set(go.AddComponent<EchoCaller>(), ("config", cfg.player), ("objectives", objectives), ("voice", sfx), ("calls", story.calls), ("replies", story.replies), ("reply", reply), ("lullaby", StoryGen.Clip("Sfx/elif_reply")), ("trail", trail));
             Wire.Set(body.AddComponent<PlayerAnimator>(), ("motor", motor), ("lantern", lantern), ("echo", echo), ("thrower", thrower), ("interactor", interactor), ("health", health), ("lanternModel", lamp), ("cameraTransform", camera));
             parts = new CameraRigParts { motor = motor, input = input, thrower = thrower, interactor = interactor, health = health };
             return motor;
@@ -264,7 +282,7 @@ namespace Yanki.EditorTools
         static NpcVoice Voice(GameObject go, AudioClip[] idle, AudioClip[] alert, AudioClip[] calm, float max) =>
             Wire.Set(go.AddComponent<NpcVoice>(), ("source", Source(go.transform, "Agiz", new Vector3(0, 1.6f, 0), 1f, 2, max)), ("idle", idle), ("alert", alert), ("calm", calm));
 
-        public static GuardBrain Guard(Transform parent, Vector3 at, Transform[] route, Transform exit, StoryGen.Configs cfg, Controllers ctrl, int id)
+        public static GuardBrain Guard(Transform parent, Vector3 at, Transform[] route, Transform exit, StoryGen.Configs cfg, Controllers ctrl, int id, StoryGen.Story story)
         {
             var go = new GameObject("Bekci " + id) { layer = GameLayers.Npc }; go.transform.SetParent(parent, false); go.transform.position = at;
             var agent = Agent(go, 0.32f, 1.85f, 30 + id);
@@ -279,14 +297,14 @@ namespace Yanki.EditorTools
             Wire.Set(go.AddComponent<VisionSensor>(), ("config", cfg.guard), ("eye", eye)); Wire.Set(go.AddComponent<HearingSensor>(), ("config", cfg.guard));
             Wire.Set(go.AddComponent<Footsteps>(), ("bank", cfg.steps), ("source", Source(go.transform, "Ayak", Vector3.zero, 0.8f, 2, 17)));
             var voice = Voice(go, new[] { StoryGen.Clip("Sfx/radio"), StoryGen.Clip("Sfx/radio_voice") }, new[] { StoryGen.Clip("Sfx/whistle") }, new AudioClip[0], 34);
-            var brain = Wire.Set(go.AddComponent<GuardBrain>(), ("config", cfg.guard), ("body", anim), ("voice", voice), ("route", route), ("evacuation", exit), ("torch", light));
+            var brain = Wire.Set(go.AddComponent<GuardBrain>(), ("config", cfg.guard), ("body", anim), ("voice", voice), ("route", route), ("evacuation", exit), ("torch", light), ("barks", Bark(go, body, Mouth(go, body, "", 1.62f), story.guards[id % 2], "", 30, "telsiz", "vazgec")));
             UiGen.Indicator(brain, false);
             return brain;
         }
 
         static readonly (string fbx, string pre, string drowned, float h)[] villagers = { ("Male_Adult_02", "m003", "s1", 1.8f), ("Male_Adult_03", "m004", "s2", 1.76f), ("Female_Adult_11", "f011", "s3", 1.68f) };
 
-        public static SuskunBrain Suskun(Transform parent, Vector3 at, float yaw, int kind, bool dormant, string pastAction, StoryGen.Configs cfg, Controllers ctrl, int id)
+        public static SuskunBrain Suskun(Transform parent, Vector3 at, float yaw, int kind, bool dormant, string pastAction, StoryGen.Configs cfg, Controllers ctrl, int id, StoryGen.Story story, string person)
         {
             var v = villagers[kind % villagers.Length];
             var go = new GameObject("Suskun " + id) { layer = GameLayers.Npc }; go.transform.SetParent(parent, false); go.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
@@ -299,12 +317,13 @@ namespace Yanki.EditorTools
             Source(go.transform, "Nefes", new Vector3(0, 1.5f, 0), 0.55f, 1, 8, true, StoryGen.Clip("Sfx/suskun_breath"), 1, true);
             var g = new AudioClip[4]; for (int i = 0; i < 4; i++) g[i] = StoryGen.Clip("Sfx/suskun_groan_" + i);
             var voice = Voice(go, g, new[] { StoryGen.Clip("Sfx/suskun_scream_0"), StoryGen.Clip("Sfx/suskun_scream_1") }, new[] { StoryGen.Clip("Sfx/suskun_peace") }, 26);
-            var brain = Wire.Set(go.AddComponent<SuskunBrain>(), ("config", cfg.suskun), ("body", anim), ("voice", voice), ("startDormant", dormant), ("steps", steps), ("pastAction", pastAction));
+            var brain = Wire.Set(go.AddComponent<SuskunBrain>(), ("config", cfg.suskun), ("body", anim), ("voice", voice), ("startDormant", dormant), ("steps", steps), ("pastAction", pastAction), ("personName", person),
+                ("barks", Bark(go, body, Mouth(go, body, "", 1.55f), story.villagers[kind], "", 22, "huzur", "selam", "sohbet")));
             UiGen.Indicator(brain, true);
             return brain;
         }
 
-        public static ElifBrain Elif(Transform parent, Vector3 at, float yaw, StoryGen.Configs cfg, Controllers ctrl, ObjectiveDirector objectives, Transform towerTop)
+        public static ElifBrain Elif(Transform parent, Vector3 at, float yaw, StoryGen.Configs cfg, Controllers ctrl, ObjectiveDirector objectives, Transform towerTop, StoryGen.Story story)
         {
             var go = new GameObject("Elif") { layer = GameLayers.Npc }; go.transform.SetParent(parent, false); go.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
             var agent = Agent(go, 0.22f, 1.3f, 70);
@@ -316,7 +335,24 @@ namespace Yanki.EditorTools
             var voice = Voice(go, new[] { StoryGen.Clip("Sfx/elif_reply") }, new[] { StoryGen.Clip("Sfx/elif_gasp_0"), StoryGen.Clip("Sfx/elif_gasp_1") }, new AudioClip[0], 22); voice.IdleEnabled = false;
             Wire.Set(voice, ("idleGap", new Vector2(9999, 99999)));
             LightingGen.Punctual(go.transform, "Isilti", new Vector3(0, 1.1f, 0.25f), new Color(1f, 0.72f, 0.42f), 5f, 5f, false, 0, 256, 0.6f);
-            return Wire.Set(go.AddComponent<ElifBrain>(), ("config", cfg.elif), ("body", anim), ("voice", voice), ("objectives", objectives), ("towerTop", towerTop), ("hum", hum), ("touch", cap));
+            return Wire.Set(go.AddComponent<ElifBrain>(), ("config", cfg.elif), ("body", anim), ("voice", voice), ("objectives", objectives), ("towerTop", towerTop), ("hum", hum), ("touch", cap),
+                ("barks", Bark(go, body, Mouth(go, body, "ELİF", 1.15f), story.elifBarks, "ELİF", 26)));
+        }
+
+        /// <summary>Nine: yalnız kendi lambasının 1971'inde görünür (malzemeleri geçmişe aittir).</summary>
+        public static NineBrain Nine(Transform parent, int index, Vector3 at, LampPost lamp, StoryGen.Configs cfg, Controllers ctrl, ObjectiveDirector objectives, StoryGen.NineTalk talk, ElifBrain sister, Transform farewell)
+        {
+            var look = NineGen.Looks[index];
+            var go = new GameObject($"Nine {index + 1} ({look.tag.Substring(1)} yas)") { layer = GameLayers.Npc }; go.transform.SetParent(parent, false);
+            go.transform.SetPositionAndRotation(at, Quaternion.LookRotation(Vector3.ProjectOnPlane(lamp.transform.position - at, Vector3.up)));
+            var agent = Agent(go, 0.28f, look.height, 60 + index);
+            var cap = go.GetComponent<CapsuleCollider>(); cap.isTrigger = true; cap.radius = 0.4f;
+            var body = NineGen.Body(go.transform, look, ctrl.nine);
+            var anim = Wire.Set(body.AddComponent<NpcAnimator>(), ("agent", agent), ("lookWeight", 0.8f));
+            Wire.Set(go.AddComponent<Footsteps>(), ("bank", cfg.steps), ("source", Source(go.transform, "Ayak", Vector3.zero, 0.3f, 1, 9)), ("strideWalk", 0.5f));
+            var mouth = Mouth(go, body, "NİNE", look.height * 0.92f, 38);
+            return Wire.Set(go.AddComponent<NineBrain>(), ("config", cfg.nine), ("body", anim), ("lamp", lamp), ("objectives", objectives), ("mouth", mouth),
+                ("tale", talk.tale), ("hintBlocked", talk.hintBlocked), ("hintOpen", talk.hintOpen), ("sister", sister), ("farewellSpot", farewell));
         }
 
         public static Boatman Riza(Transform parent, Vector3 at, float yaw, Controllers ctrl, SubtitleSequence[] talks)
@@ -324,6 +360,7 @@ namespace Yanki.EditorTools
             var go = new GameObject("Riza Kaptan") { layer = GameLayers.Npc }; go.transform.SetParent(parent, false); go.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
             var c = go.AddComponent<CapsuleCollider>(); c.height = 1.8f; c.radius = 0.3f; c.center = Vector3.up * 0.9f;
             var body = Body(go.transform, "Gardener_Male_01", "m106", ctrl.guard, 1.78f);
+            Mouth(go, body, "RIZA KAPTAN", 1.6f);
             var b = Wire.Set(body.AddComponent<Boatman>(), ("talks", talks), ("animator", body.GetComponent<Animator>()));
             var hit = body.AddComponent<CapsuleCollider>(); hit.height = 1.8f; hit.radius = 0.35f; hit.center = Vector3.up * 0.9f; hit.isTrigger = true;
             return b;

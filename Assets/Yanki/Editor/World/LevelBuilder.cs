@@ -70,7 +70,7 @@ namespace Yanki.EditorTools
 
             var start = new Vector3(0, -0.22f, -101.5f);
             var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/Yanki/Data/Kontroller.inputactions");
-            var motor = ActorGen.Player(game, start, Quaternion.identity, cfg, ctrl, actions, play.objectives, rigGo, camGo.transform, out var parts);
+            var motor = ActorGen.Player(game, start, Quaternion.identity, cfg, ctrl, actions, play.objectives, story, rigGo, camGo.transform, out var parts);
             var startPoint = new GameObject("Baslangic").transform; startPoint.SetParent(game, false); startPoint.position = start;
 
             var follow = VCam(game, "Oyun Kamerasi", 52); follow.Priority = 10; follow.Follow = rigGo;
@@ -89,7 +89,7 @@ namespace Yanki.EditorTools
             Wire.Set(river.AddComponent<RiverCurrent>(), ("motor", motor), ("health", parts.health), ("water", water), ("audioSource", ActorGen.Source(river.transform, "Ses", Vector3.zero, 0.9f, 1, 60, false, null, 0)), ("splash", StoryGen.Clip("Sfx/splash")));
 
             // NPC'ler, sandal, Rıza Kaptan
-            var elif = LevelGameplay.Npcs(game, cfg, ctrl, play);
+            var elif = LevelGameplay.Npcs(game, cfg, ctrl, play, story);
             var boat = Landmarks.Boat(game, "Riza'nin Sandali", Era.Always); boat.transform.SetPositionAndRotation(new Vector3(2.35f, -1.12f, -100.2f), Quaternion.Euler(0, 4, 0));
             var bc = boat.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 0.35f, 0); bc.size = new Vector3(1.4f, 0.7f, 4.4f);
             ActorGen.Riza(boat.transform, Vector3.zero, 0, ctrl, story.riza).transform.parent.localPosition = new Vector3(0, 0.12f, -0.35f);
@@ -105,8 +105,9 @@ namespace Yanki.EditorTools
             var one = ActorGen.Source(camGo.transform, "Tek sesler", Vector3.zero, 0.9f, 1, 500, false, null, 0);
             Wire.Set(camGo.AddComponent<AudioDirector>(), ("theme", A("Muzik tema", "Music/theme")), ("explore", A("Muzik kesif", "Music/explore")), ("dangerTrack", A("Muzik tehlike", "Music/danger")), ("finale", A("Muzik final", "Music/finale", 0, false)), ("ending", A("Muzik son", "Music/ending", 0, false)),
                 ("night", A("Gece", "Ambience/night")), ("water", A("Su", "Ambience/water")), ("siren", A("Siren", "Ambience/siren", 0.32f, false)), ("oneShot", one), ("sting", StoryGen.Clip("Sfx/sting")));
+            Wire.Set(go.AddComponent<DialogueDirector>(), ("narrator", ActorGen.Source(camGo.transform, "Anlatan ses", Vector3.zero, 1f, 1, 500, false, null, 0)));
             Wire.Set(go.AddComponent<ScreenEffects>(), ("dangerVolume", rig.danger), ("hurtVolume", rig.hurt), ("waterVolume", rig.water), ("memoryVolume", rig.memory), ("heartbeat", A("Kalp", "Sfx/heartbeat")), ("hurtClips", new[] { StoryGen.Clip("Sfx/hurt_0"), StoryGen.Clip("Sfx/hurt_1") }), ("oneShot", one));
-            var ui = UiGen.Build(game, parts.input, parts.interactor, quality);
+            var ui = UiGen.Build(game, parts.input, parts.interactor, quality, play.objectives);
 
             Wire.Set(go.AddComponent<GameManager>(), ("player", parts.health), ("motor", motor), ("startPoint", startPoint), ("water", water), ("introLines", story.intro), ("introSeconds", 17f));
             Cinematics(game, play, water, dawn, story, elif.gameObject, arrival, ui);

@@ -102,7 +102,7 @@ namespace Yanki.EditorTools
         {
             var rng = new System.Random(seed);
             float R(float a, float b) => a + (float)rng.NextDouble() * (b - a);
-            var m = Mats.Plain("KuruSaz", new Color(0.46f, 0.40f, 0.28f), 0.35f, 0, Era.Always, null, true);
+            var m = Mats.Plain("KuruSaz", new Color(0.46f, 0.40f, 0.28f), 0.35f, 0, Era.Now, null, true);
             for (int c = 0; c < count; c++)
             {
                 float x = R(-66, 66), z = R(-94, -24);

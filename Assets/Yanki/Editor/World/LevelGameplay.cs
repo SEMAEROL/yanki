@@ -107,7 +107,7 @@ namespace Yanki.EditorTools
 
         // ------------------------------------------------------------------ kapılar
 
-        static Door Gate(Transform parent, string name, Vector3 at, float yaw, float width, float height, bool twoLeaves, string key, string locked, bool usable)
+        static Door Gate(Transform parent, string name, Vector3 at, float yaw, float width, float height, bool twoLeaves, string key, string locked, bool electric = false, SubtitleSequence comment = null)
         {
             var root = new GameObject(name) { layer = GameLayers.Interactable }; root.transform.SetParent(parent, false); root.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
             var iron = Mats.Plain("KapiDemiri", new Color(0.17f, 0.12f, 0.09f), 0.42f, 0.75f);
@@ -124,7 +124,7 @@ namespace Yanki.EditorTools
             var ob = root.AddComponent<NavMeshObstacle>(); ob.shape = NavMeshObstacleShape.Box; ob.center = Vector3.up * height / 2; ob.size = new Vector3(width, height, 0.35f); ob.carving = true;
             Touch(root, 1.1f, Vector3.up);
             var src = ActorGen.Source(root.transform, "Ses", Vector3.up, 1, 3, 32);
-            Door Make(Transform hinge, float angle, NavMeshObstacle o, GameObject host) => Wire.Set(host.AddComponent<Door>(), ("hinge", hinge), ("openAngle", angle), ("keyId", key), ("lockedText", locked), ("obstacle", o), ("audioSource", src), ("openClip", StoryGen.Clip("Sfx/door_open")), ("lockedClip", StoryGen.Clip("Sfx/door_locked")), ("usable", usable));
+            Door Make(Transform hinge, float angle, NavMeshObstacle o, GameObject host) => Wire.Set(host.AddComponent<Door>(), ("hinge", hinge), ("openAngle", angle), ("keyId", key), ("lockedText", locked), ("obstacle", o), ("audioSource", src), ("openClip", StoryGen.Clip("Sfx/door_open")), ("lockedClip", StoryGen.Clip("Sfx/door_locked")), ("electric", electric), ("lockedLines", comment));
             var door = Make(a.transform, -100, ob, root);
             if (twoLeaves)
             {
@@ -141,7 +141,7 @@ namespace Yanki.EditorTools
 
         // ------------------------------------------------------------------ hepsi
 
-        public class Result { public LampPost[] lamps; public TowerBeacon beacon; public Transform towerTop; public Door northGate; public ObjectiveDirector objectives; }
+        public class Result { public LampPost[] lamps; public TowerBeacon beacon; public Transform towerTop; public Door northGate, schoolGate; public Transform generator, key; public ObjectiveDirector objectives; }
 
         public static Result Build(Transform root, StoryGen.Story story, LevelWorld.Camp camp, Transform tower, RisingWater water)
         {
@@ -152,19 +152,21 @@ namespace Yanki.EditorTools
                 Lamp(t, "Ninemin lambası", -1.6f, 67.2f, 270, 17, 90), Lamp(t, "Okul lambası", -42.5f, 18.5f, 100, 18.5f, 110)
             };
             // Kapılar
-            r.northGate = Gate(t, "Yukari Mahalle Kapisi", TerrainGen.At(6, 36.6f, -0.05f), 0, 4f, 3.1f, true, "", "", false);
-            Gate(t, "Okul Kapisi", TerrainGen.At(-34, 12, -0.02f), 90, 1.75f, 2.5f, false, "okul", "Kilitli. Okulun anahtarı ninemde olmalı", true);
+            r.northGate = Gate(t, "Yukari Mahalle Kapisi", TerrainGen.At(6, 36.6f, -0.05f), 0, 4f, 3.1f, true, "", "Elektrikle kilitli. Ampullü kabloyu izle: enerji bekçi kampından geliyor", true, story.gateLocked);
+            GateLock(t, r.northGate); PowerLine(t, camp); Signs(t); HouseLight(t);
+            r.schoolGate = Gate(t, "Okul Kapisi", TerrainGen.At(-34, 12, -0.02f), 90, 1.75f, 2.5f, false, "okul", "Kilitli. Okulun anahtarı ninenin evinde");
             GateFrame(t);
             // Jeneratör
             var gen = Props.Place(t, "portable_generator", camp.generator, Quaternion.Euler(0, 200, 0), 1.5f, Era.Always, Hit.None, "", GameLayers.Interactable, 0); gen.name = "Jenerator"; Touch(gen, 0.6f, Vector3.up * 0.4f);
             var gb = new GameObject("Carpisma") { layer = GameLayers.World }; gb.transform.SetParent(gen.transform, false); var gbc = gb.AddComponent<BoxCollider>(); gbc.center = Vector3.up * 0.3f; gbc.size = new Vector3(0.85f, 0.6f, 0.6f);
-            Wire.Set(gen.AddComponent<GeneratorSwitch>(), ("poweredLights", camp.lights.ToArray()), ("poweredLamps", camp.lamps.ToArray()), ("gate", r.northGate), ("engine", ActorGen.Source(gen.transform, "Motor", Vector3.up * 0.4f, 0.8f, 3, 38, true, StoryGen.Clip("Ambience/generator"), 1, true)), ("stopClip", StoryGen.Clip("Sfx/generator_stop")));
+            r.generator = gen.transform;
+            Wire.Set(gen.AddComponent<GeneratorSwitch>(), ("poweredLights", camp.lights.ToArray()), ("poweredLamps", camp.lamps.ToArray()), ("gate", r.northGate), ("engine", ActorGen.Source(gen.transform, "Motor", Vector3.up * 0.4f, 0.8f, 3, 38, true, StoryGen.Clip("Ambience/generator"), 1, true)), ("stopClip", StoryGen.Clip("Sfx/generator_stop")), ("offLines", story.generatorOff));
             Bell(t);
             // Fener gazı, taş, anahtar, mektup
             var p = LevelWorld.Group(t, "Toplananlar");
             foreach (var (h, x, z) in new[] { ("Kayikhane", 1.0f, 0.4f), ("Balikci Evi", -0.6f, 1.2f), ("Sokak Evi Dogu", -1.8f, 0.8f), ("Firin", -1.4f, 1.0f), ("Yukari Ev 2", 1.2f, 0.4f), ("Yukari Ev 3", -1.0f, 0.5f) }) Pick<OilPickup>(p, "Gaz tenekesi", "metal_jerrycan", In(h, x, z, 0.04f), 30 + x * 50, 0.75f, "Fener gazı al", "pickup");
             foreach (var (x, z) in new[] { (3.9f, -78.5f), (-5f, -66f), (10f, -57f), (3.2f, -49f), (-3.2f, -19f), (4.4f, -6.5f), (-7f, 0.5f), (11.5f, 8.4f), (-24f, 14.5f), (26f, 21f), (31f, 26.5f), (4.2f, 30f), (8.6f, 44f), (3f, 55f), (8f, 72f), (3.6f, 86f), (-37f, 24f) }) Pick<StonePickup>(p, "Tas", "stone_01", TerrainGen.At(x, z, 0.02f), x * 40, 1.7f, "Taş al", "stone_hit_0", "stone_01_LOD0");
-            var key = Pick<KeyPickup>(p, "Okul anahtari", null, In("Ninenin Evi", -1.2f, 1.75f, 0.60f), 40, 1, "Okulun anahtarını al", "keys"); Wire.Set(key, ("keyId", "okul"), ("foundText", "Yankı İlkokulu'nun anahtarı")); KeyMesh(key.transform);
+            var key = Pick<KeyPickup>(p, "Okul anahtari", null, In("Ninenin Evi", -1.2f, 1.75f, 0.60f), 40, 1, "Okulun anahtarını al", "keys"); Wire.Set(key, ("keyId", "okul"), ("foundText", "Yankı İlkokulu'nun anahtarı"), ("foundLines", story.keyFound)); r.key = key.transform; KeyMesh(key.transform);
             var L = story.letters;
             Letter(p, L[0], new Vector3(0.55f, -0.24f, -90.5f), 20); Letter(p, L[1], TerrainGen.At(16.3f, -74.6f, 0.03f), 70); Letter(p, L[2], In("Cinaralti Kahvesi", -1.1f, 1.45f, 0.59f), -60); Letter(p, L[3], In("Muhtarin Evi", -1.2f, 1.7f, 0.59f), 120);
             Letter(p, L[4], TerrainGen.At(46.6f, 27.5f, 0.63f), 10); Letter(p, L[5], In("Ninenin Evi", -1.7f, 1.8f, 0.59f), -70); Letter(p, L[6], In("Yanki Ilkokulu", -3.7f, -0.05f, 0.92f), 95); Letter(p, L[7], tower.position + new Vector3(-1.4f, Landmarks.TowerTop + 0.03f, 1.9f), 30);
@@ -175,9 +177,85 @@ namespace Yanki.EditorTools
             Trigger(t, "Camur", new Vector3(0, 1, -71), new Vector3(60, 8, 3), story.mud); Trigger(t, "Kopru", new Vector3(0, 2, -48.5f), new Vector3(16, 8, 3), story.bridge); Trigger(t, "Kamp", new Vector3(28, 4, 22), new Vector3(3, 8, 14), story.camp);
             // Akış
             var od = LevelWorld.Group(root, "Hedefler").gameObject.AddComponent<ObjectiveDirector>();
-            var texts = new[] { "İskelenin başındaki lambayı yak", "Köprüdeki lambayı bul", "Meydandaki lambayı yak", "Ninemin evindeki lambayı yak", "Okulun bahçesindeki lambayı yak" }; var lit = new[] { story.lamp1, story.lamp2, story.lamp3, story.lamp4, story.lamp5 };
-            Wire.Set(od, ("steps", r.lamps.Select((l, i) => new ObjectiveDirector.LampStep { lamp = l, objective = texts[i], onLit = lit[i] }).ToArray()), ("beacon", r.beacon), ("elifFoundLines", story.elif), ("floodLines", story.flood), ("water", water)); r.objectives = od;
+            var steps = new ObjectiveDirector.LampStep[]
+            {
+                new() { objective = "İskelenin başındaki lambayı yak", how = "Yaklaş ve E tuşuna basılı tut", onLit = story.lamp1 },
+                new() { objective = "Köprüdeki lambayı bul", how = "Yoldan yukarı, dere yatağına yürü. Yolunu kaybedersen Q ile seslen", onLit = story.lamp2 },
+                new() { objective = "Meydandaki lambayı yak", how = "Köprüyü geç, köy sokağını izle", onLit = story.lamp3 },
+                new() { objective = "Ninenin evindeki lambayı yak", how = "Açılan kapıdan yukarı çık. Ev solda, kapısında fener yanıyor", onLit = story.lamp4,
+                        gate = r.northGate, unlocker = r.generator, unlockObjective = "Bekçi kampındaki jeneratörü kapat", unlockHow = "Yukarı mahallenin kapısı elektrikle kilitli. Meydanın sağındaki projektörlere git" },
+                new() { objective = "Okulun bahçesindeki lambayı yak", how = "Elif yanında. Lamba okulun önünde",
+                        gate = r.schoolGate, unlocker = r.key, unlockObjective = "Okulun anahtarını al", unlockHow = "Ninenin evinde, masanın üstünde" }
+            };
+            for (int i = 0; i < steps.Length; i++) steps[i].lamp = r.lamps[i];
+            Wire.Set(od, ("steps", steps), ("beacon", r.beacon), ("elifFoundLines", story.elif), ("floodLines", story.flood), ("water", water)); r.objectives = od;
             return r;
+        }
+
+        // ------------------------------------------------------------------ yol gösteren işaretler
+
+        /// <summary>Kapı ayağındaki elektrik kutusu: kilitliyken kırmızı, açılınca yeşil lamba; altında uyarı levhası.</summary>
+        static void GateLock(Transform t, Door gate)
+        {
+            float y = TerrainGen.Height(6, 36.3f); var steel = Mats.Plain("PanoSaci", new Color(0.30f, 0.33f, 0.34f), 0.45f, 0.6f);
+            var k = new MeshKit(); k.Box(steel, new Vector3(8.2f, y + 1.55f, 35.77f), new Vector3(0.38f, 0.55f, 0.18f)); k.Box(steel, new Vector3(8.2f, y + 1.85f, 35.77f), new Vector3(0.44f, 0.04f, 0.24f)); k.Build("Kilit panosu", t, GameLayers.World, "landmarks");
+            var bulb = GameObject.CreatePrimitive(PrimitiveType.Sphere); Object.DestroyImmediate(bulb.GetComponent<Collider>()); bulb.name = "Durum lambasi"; bulb.transform.SetParent(t, false); bulb.transform.position = new Vector3(8.2f, y + 1.98f, 35.72f); bulb.transform.localScale = Vector3.one * 0.12f;
+            var mr = bulb.GetComponent<MeshRenderer>(); mr.sharedMaterial = Mats.Plain("DurumLambasi", Color.black, 0.8f, 0, Era.Always, new Color(40, 3, 1)); mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            var l = LightingGen.Punctual(bulb.transform, "Isik", Vector3.zero, new Color(1f, 0.08f, 0.03f), 26f, 7f, false); l.transform.position = new Vector3(8.0f, y + 2.0f, 35.3f);
+            Wire.Set(gate, ("statusLamp", mr), ("statusLight", l));
+            Board(t, "sign_warning", new Vector3(3.78f, y + 1.75f, 35.82f), 180, 0.62f, 0.434f);
+        }
+
+        /// <summary>Kapıdan jeneratöre uzanan ampullü kablo. Oyuncu bunu izleyerek kampı bulur; jeneratör susunca söner.</summary>
+        static void PowerLine(Transform t, LevelWorld.Camp camp)
+        {
+            var root = LevelWorld.Group(t, "Ampullu kablo"); var wood = Mats.Surface("bark_brown_02", Era.Always); var rubber = Mats.Plain("KabloLastigi", new Color(0.015f, 0.015f, 0.015f), 0.35f); var glow = Mats.Plain("KabloAmpulu", Color.black, 0.7f, 0, Era.Always, new Color(520, 290, 95));
+            var poles = new Vector2[] { new(9.2f, 35.2f), new(15.5f, 34.2f), new(22f, 33.4f), new(28.5f, 32.6f), new(34.5f, 32.6f), new(40.5f, 32.8f), new(46.5f, 32.4f), new(50.2f, 30.9f) };
+            var tops = poles.Select((p, i) => TerrainGen.At(p.x, p.y, i == poles.Length - 1 ? 1.1f : 2.75f)).ToArray();
+            var k = new MeshKit { Rng = new System.Random(8) }; var b = new MeshKit();
+            for (int i = 0; i < poles.Length; i++)
+            {
+                if (i < poles.Length - 1)
+                {
+                    k.Tube(wood, new[] { TerrainGen.At(poles[i].x, poles[i].y, -0.3f), tops[i] + new Vector3(k.R(-.05f, .05f), 0.12f, k.R(-.05f, .05f)) }, new[] { 0.055f, 0.04f }, 8, true);
+                    var c = new GameObject("Direk") { layer = GameLayers.World }; c.transform.SetParent(root, false); c.transform.position = TerrainGen.At(poles[i].x, poles[i].y); var cc = c.AddComponent<CapsuleCollider>(); cc.radius = 0.07f; cc.height = 3f; cc.center = Vector3.up * 1.4f;
+                }
+                Vector3 a = i == 0 ? new Vector3(8.2f, TerrainGen.Height(6, 36.3f) + 1.85f, 35.75f) : tops[i - 1], z = tops[i]; float len = Vector3.Distance(a, z); int n = Mathf.Max(4, Mathf.RoundToInt(len / 0.4f)); var path = new Vector3[n + 1]; var rad = new float[n + 1];
+                for (int j = 0; j <= n; j++) { float u = j / (float)n; path[j] = Vector3.Lerp(a, z, u) + Vector3.down * (Mathf.Sin(u * Mathf.PI) * len * 0.055f); rad[j] = 0.012f; }
+                k.Tube(rubber, path, rad, 5);
+                for (int j = 2; j < n; j += 3) { var p = path[j]; k.Tube(rubber, new[] { p, p + Vector3.down * 0.06f }, new[] { 0.014f, 0.016f }, 6); b.Tube(glow, new[] { p + Vector3.down * 0.055f, p + Vector3.down * 0.075f, p + Vector3.down * 0.105f, p + Vector3.down * 0.13f }, new[] { 0.012f, 0.028f, 0.030f, 0.008f }, 8, true); }
+            }
+            k.Build("Kablo", root, GameLayers.World, "landmarks"); var bulbs = b.Build("Ampuller", root, GameLayers.World, "landmarks", false, false);
+            camp.lamps.Add(bulbs.GetComponent<MeshRenderer>());
+            foreach (int i in new[] { 0, 2, 4, 6 }) camp.lights.Add(LightingGen.Punctual(root, "Kablo isigi", tops[i] + Vector3.down * 0.35f - root.position, new Color(1f, 0.66f, 0.34f), 34f, 11f, false));
+        }
+
+        static void Board(Transform t, string image, Vector3 at, float yaw, float w, float h, float post = 0)
+        {
+            var m = Mats.NewLit(); m.SetTexture("_BaseColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Mats.Art + $"Ui/{image}.png")); m.SetFloat("_AlphaCutoffEnable", 1); m.SetFloat("_AlphaCutoff", 0.5f); m.SetFloat("_DoubleSidedEnable", 1); m.SetFloat("_Smoothness", 0.25f);
+            m = Mats.Finish(m, image, Era.Always, 0); var k = new MeshKit { Rng = new System.Random(image.Length) }; var q = Quaternion.Euler(0, yaw, 0); Vector3 x = q * Vector3.right * w / 2, y = Vector3.up * h / 2, f = q * Vector3.forward * 0.012f;
+            // Ön ve arka yüz aynı yöne okunur
+            k.Quad(m, at + f + x - y, at + f + x + y, at + f - x + y, at + f - x - y, new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0));
+            if (post > 0) k.Beam(Mats.Surface("medieval_wood", Era.Always), at - q * Vector3.forward * 0.05f + Vector3.down * post, at - q * Vector3.forward * 0.05f + Vector3.up * (h / 2 + 0.1f), 0.09f, 0.09f, 0.004f);
+            k.Build("Levha " + image, t, GameLayers.World, "landmarks");
+        }
+
+        static void Signs(Transform t)
+        {
+            // Meydandaki yön direği: güneyden gelen oyuncuya bakar
+            var at = TerrainGen.At(2.4f, 7.6f); var k = new MeshKit { Rng = new System.Random(4) }; k.Beam(Mats.Surface("medieval_wood", Era.Always), at + Vector3.down * 0.4f, at + Vector3.up * 2.75f, 0.13f, 0.13f, 0.006f); k.Build("Yon diregi", t, GameLayers.World, "landmarks");
+            var c = new GameObject("Yon diregi carpisma") { layer = GameLayers.World }; c.transform.SetParent(t, false); c.transform.position = at + Vector3.up * 1.3f; var cc = c.AddComponent<CapsuleCollider>(); cc.radius = 0.1f; cc.height = 2.8f;
+            Board(t, "sign_yukari", at + new Vector3(0.12f, 2.45f, -0.09f), 176, 1.25f, 0.26f); Board(t, "sign_okul", at + new Vector3(-0.28f, 2.12f, -0.09f), 184, 1.1f, 0.23f); Board(t, "sign_kamp", at + new Vector3(0.26f, 1.8f, -0.09f), 172, 1.2f, 0.25f);
+        }
+
+        /// <summary>Ninenin kapısında yanan fener: yukarı mahallede ışığı olan tek ev.</summary>
+        static void HouseLight(Transform t)
+        {
+            var at = In("Ninenin Evi", 1.35f, -4.35f, 2.15f); var g = Empty(t, "Kapi feneri", at);
+            var lan = Props.Place(g, "Lantern_01", Vector3.zero, Quaternion.identity, 1.5f, Era.Always, Hit.None, "", GameLayers.World, 0); lan.transform.localPosition = new Vector3(0, -0.4f, 0); lan.transform.localRotation = Quaternion.identity; foreach (var r in lan.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            var fl = GameObject.CreatePrimitive(PrimitiveType.Sphere); Object.DestroyImmediate(fl.GetComponent<Collider>()); fl.name = "Alev"; fl.transform.SetParent(g, false); fl.transform.localPosition = new Vector3(0, -0.24f, 0); fl.transform.localScale = new Vector3(0.05f, 0.09f, 0.05f);
+            var fr = fl.GetComponent<MeshRenderer>(); fr.sharedMaterial = Mats.Plain("KapiFeneriAlevi", Color.black, 0.1f, 0, Era.Always, new Color(900, 420, 120)); fr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            LightingGen.Punctual(g, "Isik", new Vector3(0, -0.2f, 0), new Color(1f, 0.62f, 0.3f), 95f, 17f, true, 0, 512, 0.8f);
         }
 
         static void KeyMesh(Transform t)
@@ -218,10 +296,12 @@ namespace Yanki.EditorTools
 
         // ------------------------------------------------------------------ NPC'ler
 
-        public static ElifBrain Npcs(Transform root, StoryGen.Configs cfg, ActorGen.Controllers ctrl, Result r)
+        public static ElifBrain Npcs(Transform root, StoryGen.Configs cfg, ActorGen.Controllers ctrl, Result r, StoryGen.Story story)
         {
             var t = LevelWorld.Group(root, "NPC"); int id = 0;
-            void S(float x, float z, int kind, bool dormant, string act) { ActorGen.Suskun(t, TerrainGen.At(x, z), x * 37 + z * 11, kind, dormant, act, cfg, ctrl, ++id); }
+            var men = new Queue<string>(new[] { "SAATÇİ NURİ", "BALIKÇI HASAN", "KAHVECİ RIFAT", "DEMİRCİ OSMAN", "FIRINCI HALİL", "ÇOBAN YUSUF", "MARANGOZ ALİ", "NALBANT İSMAİL", "TERZİ HÜSEYİN", "DEĞİRMENCİ SALİH", "ARICI VELİ", "MUHTAR KEMAL", "KAYIKÇI DURSUN" });
+            var women = new Queue<string>(new[] { "EBE FATMA", "ÖĞRETMEN NERMİN", "DOKUMACI HATİCE", "GELİN AYŞE" });
+            void S(float x, float z, int kind, bool dormant, string act) { ActorGen.Suskun(t, TerrainGen.At(x, z), x * 37 + z * 11, kind, dormant, act, cfg, ctrl, ++id, story, (kind == 2 ? women : men).Dequeue()); }
             // Göl dibi
             S(-6.5f, -64, 0, true, "Work"); S(7.5f, -58, 2, true, "Wave"); S(-19, -55, 1, false, "Talk"); S(19, -66, 0, true, "Work"); S(14, -47.5f, 1, false, "Work");
             // Köy sokağı ve meydan
@@ -229,10 +309,14 @@ namespace Yanki.EditorTools
             // Yukarı mahalle, okul, kule tepesi
             S(9.5f, 57, 0, false, "Wave"); S(-4, 73.5f, 1, false, "Work"); S(13, 71, 2, true, "Talk"); S(-41, 25, 0, false, "Wave"); S(-39, 7, 2, true, "Wave"); S(1, 88, 1, false, "Talk"); S(12, 92, 0, true, "Work");
             int g = 0; var ex = Empty(t, "Tahliye noktasi", TerrainGen.At(57, 27));
-            void G(params Vector2[] pts) { var route = pts.Select((p, i) => Empty(t, $"Durak {g + 1}.{i + 1}", TerrainGen.At(p.x, p.y))).ToArray(); ActorGen.Guard(t, route[0].position, route, ex, cfg, ctrl, ++g); }
+            void G(params Vector2[] pts) { var route = pts.Select((p, i) => Empty(t, $"Durak {g + 1}.{i + 1}", TerrainGen.At(p.x, p.y))).ToArray(); ActorGen.Guard(t, route[0].position, route, ex, cfg, ctrl, ++g, story); }
             G(new(39, 18), new(47, 15), new(52, 23), new(44, 25)); G(new(36, 22), new(27, 22), new(13, 21), new(9, 26), new(24, 25)); G(new(47.6f, 23.5f), new(53, 25.2f), new(49, 21)); G(new(9, 47), new(9.5f, 62), new(3.5f, 78), new(9, 84));
             var el = In("Yanki Ilkokulu", 0.7f, 0.9f, 0.05f);
-            return ActorGen.Elif(t, el, 90, cfg, ctrl, r.objectives, r.towerTop);
+            var elif = ActorGen.Elif(t, el, 90, cfg, ctrl, r.objectives, r.towerTop, story); Wire.Set(r.objectives, ("elif", elif));
+            // Nine: her lambada biraz daha genç
+            var farewell = Empty(t, "Nine veda", TerrainGen.At(3.2f, 7.2f), 200); var spots = new Vector2[] { new(0.2f, -79.6f), new(-0.4f, -48.2f), new(2.0f, 1.0f), new(-4.3f, 65.2f), new(-45.2f, 15.6f) };
+            for (int i = 0; i < 5; i++) ActorGen.Nine(t, i, TerrainGen.At(spots[i].x, spots[i].y), r.lamps[i], cfg, ctrl, r.objectives, story.nine[i], i == 4 ? elif : null, i == 3 ? farewell : null);
+            return elif;
         }
     }
 }

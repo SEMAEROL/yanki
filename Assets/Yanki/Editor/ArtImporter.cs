@@ -10,6 +10,14 @@ namespace Yanki.EditorTools
         const string Root = "Assets/Yanki/Art/";
         bool Mine => assetPath.StartsWith(Root);
 
+        /// <summary>Konuşmalar bellekte sıkışık durur: yüz altmış cümle, açılmış hâlinin onda biri kadar yer tutar.</summary>
+        void OnPreprocessAudio()
+        {
+            if (!assetPath.Contains("/Audio/Voice/")) return;
+            var a = (AudioImporter)assetImporter; a.loadInBackground = true;
+            var d = a.defaultSampleSettings; d.loadType = AudioClipLoadType.CompressedInMemory; d.compressionFormat = AudioCompressionFormat.Vorbis; d.quality = 0.72f; d.preloadAudioData = true; a.defaultSampleSettings = d;
+        }
+
         void OnPreprocessTexture()
         {
             if (!Mine) return;
@@ -19,7 +27,7 @@ namespace Yanki.EditorTools
             ti.mipmapEnabled = true;
             ti.streamingMipmaps = true;
             ti.anisoLevel = assetPath.Contains("/Textures/") ? 8 : 4;
-            ti.maxTextureSize = character && !n.StartsWith("f007") && !n.StartsWith("m171") ? 1024 : 2048;
+            ti.maxTextureSize = character && !n.StartsWith("f007") && !n.StartsWith("m171") && !n.EndsWith("_head_color") && !assetPath.Contains("/Nine/") ? 1024 : 2048;
             if (assetPath.Contains("/Sky/"))
             {
                 ti.textureShape = TextureImporterShape.TextureCube;
