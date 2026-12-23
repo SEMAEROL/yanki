@@ -75,7 +75,8 @@ namespace Yanki.EditorTools
             var solid = mid.Build("Orta Aciklik (gecmis)", root, GameLayers.World, "landmarks", true);
             Object.DestroyImmediate(solid.GetComponent<MeshRenderer>());
             solid.AddComponent<SurfaceTag>().kind = SurfaceKind.Stone;
-            var ob = solid.AddComponent<UnityEngine.AI.NavMeshObstacle>();
+            // Engel ayrı nesnede durur: NavMeshSurface, NavMeshObstacle taşıyan nesneyi yürünebilir saymaz.
+            var ob = new GameObject("Yol engeli").AddComponent<UnityEngine.AI.NavMeshObstacle>(); ob.transform.SetParent(solid.transform, false);
             ob.shape = UnityEngine.AI.NavMeshObstacleShape.Box; ob.carving = true; ob.carveOnlyStationary = false;
             ob.center = new Vector3(0, 2f, BridgeMid); ob.size = new Vector3(4f, 3.5f, GapHalf * 2f);
             var probe = new GameObject("Olcum").transform; probe.SetParent(solid.transform, false); probe.position = new Vector3(0, 2f, BridgeMid);

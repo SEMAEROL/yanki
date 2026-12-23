@@ -274,7 +274,17 @@ def misc():
     save('Sfx/breath_run', loop(x[:int(2.9 * SR)], .1), .4, True)
     for v, (f, w) in enumerate(((560, 'a'), (640, 'e'))): save(f'Sfx/elif_gasp_{v}', voice(f, .38, w, v, f * .75, .6), .5, True)
 
-ALL = [call, m_theme, m_explore, m_danger, m_finale, m_ending, m_hum, a_night, a_water, a_memory, a_fire, a_gen, a_flood, a_siren, steps, suskun, misc]
+def props():
+    for v in range(3):   # boş tahta kova / tabure
+        n = int(.7 * SR); t = np.arange(n) / SR; k = 1 + v * .11
+        x = sum(np.sin(2 * np.pi * f * k * t) * env(n, .001, d) * g for f, d, g in ((212, .075, 1), (388, .05, .7), (655, .03, .5), (1120, .015, .3))) + bp(noise(.7, v + 80), 500, 3500, 1) * env(n, .0006, .016) * .8
+        add(x, x[:14000].copy(), .16 + v * .03, .4); add(x, x[:9000].copy(), .29 + v * .02, .18); save(f'Sfx/prop_wood_{v}', rev(x, 1.0, .25, 5), .8, True)
+    for v in range(3):   # bakır tencere, güğüm
+        n = int(1.3 * SR); t = np.arange(n) / SR; k = 1 + v * .09
+        x = sum(np.sin(2 * np.pi * f * k * t + i) * env(n, .0008, d) * g for i, (f, d, g) in enumerate(((612, .32, 1), (1187, .24, .8), (1743, .18, .6), (2610, .11, .5), (3925, .06, .35)))) + bp(noise(1.3, v + 90), 2500, 9000, 1) * env(n, .0004, .01)
+        add(x, x[:22000].copy(), .14 + v * .03, .45); add(x, x[:16000].copy(), .25 + v * .04, .22); save(f'Sfx/prop_metal_{v}', rev(x, 1.3, .3, 6), .7, True)
+
+ALL = [call, m_theme, m_explore, m_danger, m_finale, m_ending, m_hum, a_night, a_water, a_memory, a_fire, a_gen, a_flood, a_siren, steps, suskun, misc, props]
 def run(i): ALL[i](); return ALL[i].__name__
 if __name__ == '__main__':
     want = sys.argv[1:]                      # örnek: python make_audio.py call misc

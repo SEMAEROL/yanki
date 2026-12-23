@@ -1,0 +1,78 @@
+# YANKI
+
+**CSE 4213 Game Programming, dönem projesi · 3B parkur · Unity 6.3 LTS (6000.3.31f1), HDRP**
+
+1971'de baraj suyu altında kalan Yankı köyü, su bir geceliğine çekilince ortaya çıkar. Defne, ninesinin son isteği için köye iner: beş lambayı yakacak, elli yıldır orada bekleyen küçük Elif'i bulacak ve su geri gelmeden saat kulesine çıkacaktır. Yanan her lambanın çevresinde dünya 1971'e döner: evler onarılır, ot biter, güneş açar.
+
+Üçüncü şahıs gizlilik ve keşif oyunu. Bir oynanış yaklaşık 8–12 dakika sürer.
+
+## Çalıştırma
+
+- **Oyun:** `Build/YANKI.exe` (Windows 64 bit). Build depoya konmaz, ayrıca teslim edilir.
+- **Proje:** Unity Hub'da klasörü 6000.3.31f1 ile aç, `Assets/Yanki/Scenes/Yanki.unity` sahnesini oynat. Dokular Git LFS ile saklanır; klonladıktan sonra `git lfs pull` gerekir.
+- **Kod anlatımı:** [KOD_REHBERI.md](KOD_REHBERI.md)
+
+## Kontroller
+
+| Tuş | İş |
+|---|---|
+| W A S D, fare | Yürü, bak |
+| Shift | Koş (gürültülü) |
+| Ctrl veya C | Eğil (sessiz) |
+| Boşluk | Zıpla |
+| E (basılı tut) | Lamba yak, kapı aç, eşya al, konuş |
+| F | Feneri aç, kapat (Suskunları ürkütür, Bekçiler görür) |
+| Q | Seslen: birkaç saniye 1971'i gösterir, yolu söyler, herkes duyar |
+| Sağ fare tuşu (basılı tut, bırak) | Taş at |
+| Tab / Esc | Mektuplar / Duraklat |
+
+## Oynanış
+
+1. Lambaları yak. Her lamba aynı zamanda kayıt noktasıdır ve içinde canın yenilenir.
+2. **Suskunlar** görmez, duyar. Eğil, taşla şaşırt ya da fenerle geri it.
+3. **Bekçiler** duymaktan çok görür. Suskunlardan korkarlar; ikisini birbirine düşürebilirsin.
+4. Köprü yalnız 1971'de sağlamdır; önce yanındaki lamba yanmalıdır.
+5. Bekçi kampındaki jeneratör yukarı mahallenin, ninenin evindeki anahtar okulun kapısını açar.
+6. Elif'i bul, son lambayı yak, sudan önce kulenin tepesine çık ve işaret ateşini yak.
+
+**Kazanma:** işaret ateşini yakmak. **Kaybetme:** üç canı bitirmek ya da boğulmak.
+
+## Rubrik karşılıkları
+
+Yollar `Assets/Yanki/Scripts/` altındadır.
+
+| Ölçüt | Projedeki karşılığı | Dosyalar |
+|---|---|---|
+| **NPC ve düşman yapay zekâsı (25)** | Üç NPC türü, hepsi `NavMeshAgent`. Bekçi 8 durum (Patrol, Suspicious, Investigate, Chase, Attack, Search, Flee, Stagger), Suskun 9 durum, Elif 6 durum. Görüş konisi ve `Linecast` ile görme, gürültü sistemiyle duyma, alarmla haberleşme, takılma kurtarma. Yürüyüş animasyonu ajanın gerçek hızını izler | `AI/` |
+| **Oyuncu ve kamera (15)** | Input System, `CharacterController`; yürüme, koşma, eğilme, zıplama, yokuş ve kayma. Cinemachine üçüncü şahıs kamera, duvar çözücü, nişan ve koşu mesafesi | `Player/PlayerMotor.cs`, `Player/CameraRig.cs`, `Data/Kontroller.inputactions` |
+| **Oyun döngüsü (10)** | Ana menü, giriş, oyun, duraklatma, yenilgi, son; kayıt noktasından devam ve baştan başlama tek yöneticiden geçer | `Core/GameManager.cs`, `Core/ObjectiveDirector.cs` |
+| **Bölüm tasarımı (10)** | Tek kesintisiz bölüm: iskele ve göl dibi, dere ve köprü, meydan, bekçi kampı, yukarı mahalle, okul, saat kulesi. Lambalar yolu gösterir, NavMesh köyün tamamını ve kule merdivenini kapsar | `Scenes/Yanki.unity`, `Editor/World/` |
+| **Fizik ve etkileşim (8)** | Rigidbody taş; itilince devrilip ses çıkaran 17 eşya (Suskunlar duyar), tetik alanları, katmanlar, ışın sorguları. Etkileşimler: lamba, kapı, jeneratör, çan, anahtar, mektup, gaz, taş, işaret ateşi. Dere akıntısı ve yükselen su | `Interaction/`, `World/NoisyProp.cs`, `World/RiverCurrent.cs`, `World/RisingWater.cs` |
+| **Arayüz (7)** | Olaylarla güncellenen HUD, NPC başı üstü ve etkileşim ipucu dünya uzayında, ayarlar, mektup defteri | `UI/` |
+| **Animasyon ve geri bildirim (8)** | Blend tree yürüyüş, eylem durumları, ters kinematik (uzanma, yüz kapama, bakış), hasar sarsıntısı, kıvılcım, alev, post-process hacimleri | `AI/NpcAnimator.cs`, `Player/PlayerAnimator.cs`, `UI/ScreenEffects.cs` |
+| **Ses (5)** | Duruma göre geçişen müzik katmanları, 3B ses kaynakları, zemine göre ayak sesi, ses ve müzik ayarı | `Audio/` |
+| **Kod mimarisi (7)** | Küçük bileşenler, `ScriptableObject` ayarları, `GameEvents` olayları, arayüzler (`IInteractable`, `IDamageable`, `IAlertable`), adımları izlenebilen Git geçmişi | hepsi |
+| **Build ve performans (5)** | Windows build; ölçümler aşağıda | `World/QualityController.cs` |
+
+Denge sayıları kod değişmeden Inspector'dan ayarlanır: `Assets/Yanki/Data/` içindeki `Oyuncu`, `Bekci`, `Suskun`, `Elif` dosyaları.
+
+## Performans
+
+<!--PERF-->
+
+## Yapay zekâ kullanımı
+
+Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış kodu, **NPC yapay zekâsı dahil**, bölüm kurucu araçlar, shader'lar ve ses üretici betik Claude (Anthropic) ile yazıldı. Hikâye, "Karasu: Su Çekilince" adlı tarayıcı oyunundan (maymunakli.com/oyunlar/karasu-opus) esinlenir; ondan kod, görsel ya da ses alınmadı. Kodun nasıl çalıştığı [KOD_REHBERI.md](KOD_REHBERI.md) dosyasında anlatılır.
+
+## Kullanılan varlıklar
+
+| Varlık | Kaynak | Lisans |
+|---|---|---|
+| Modeller, yüzey dokuları, gökyüzü (`qwantani_moonrise_puresky`) | [Poly Haven](https://polyhaven.com) | CC0 |
+| Karakterler ve hareket kayıtları | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) | MIT (`Art/Characters/ROCKETBOX_LICENSE.md`) |
+| Alegreya, Barlow Condensed yazı tipleri | [Google Fonts](https://fonts.google.com) | SIL OFL 1.1 (`Art/Fonts/`) |
+| Unity paketleri: HDRP, Cinemachine, AI Navigation, Input System, TextMesh Pro | Unity | Unity Companion License |
+
+Poly Haven modelleri: Assets/Yanki/Art/Models klasöründeki her klasör, sitedeki aynı adlı varlıktır. Dokular da dosya adlarıyla aynıdır.
+
+Hazır şablon veya oyun kiti kullanılmadı. Arazi, evler, kule, köprü, çeşme, sandal, ağaçlar ve otlar `Assets/Yanki/Editor/World/` içindeki kodla; bütün ses ve müzik `Tools/make_audio.py` ile; alev ve arayüz simgeleri `Tools/make_flame.py` ve `Tools/make_icons.py` ile üretildi.

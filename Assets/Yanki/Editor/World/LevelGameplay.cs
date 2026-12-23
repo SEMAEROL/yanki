@@ -65,6 +65,26 @@ namespace Yanki.EditorTools
             var m = g.main; m.maxParticles = 14;
         }
 
+        // İtilince devrilen, ses çıkaran eşya. Konum yerden biraz yukarıda verilir, fizik yerine oturtur.
+        static void Loose(Transform parent, string model, Vector3 at, float yaw, float mass, bool metal = false, float scale = 1f)
+        {
+            var go = Props.Place(parent, model, at + Vector3.up * 0.03f, Quaternion.Euler(0, yaw, 0), scale, Era.Always, Hit.Convex, "", GameLayers.Interactable, 0.5f); go.name = "Esya - " + model;
+            var rb = go.AddComponent<Rigidbody>(); rb.mass = mass; rb.interpolation = RigidbodyInterpolation.Interpolate; rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic; rb.angularDamping = 0.6f;
+            var src = go.AddComponent<AudioSource>(); src.playOnAwake = false; src.spatialBlend = 1f; src.minDistance = 2f; src.maxDistance = 30f; src.rolloffMode = AudioRolloffMode.Linear;
+            string k = metal ? "Sfx/prop_metal_" : "Sfx/prop_wood_"; Wire.Set(go.AddComponent<NoisyProp>(), ("clips", new[] { StoryGen.Clip(k + 0), StoryGen.Clip(k + 1), StoryGen.Clip(k + 2) }));
+        }
+
+        static void LooseProps(Transform parent)
+        {
+            void W(string model, float x, float z, float yaw, float mass, bool metal = false, float scale = 1f) => Loose(parent, model, TerrainGen.At(x, z), yaw, mass, metal, scale);
+            W("wooden_bucket_01", 1.6f, -68.5f, 20, 2.5f); W("wicker_basket_01", -3.4f, -58.2f, 70, 1.2f); W("wooden_bucket_01", 4.6f, -53.5f, 130, 2.5f);
+            W("wooden_stool_01", 3.6f, -3.5f, 40, 3f); W("jug_01", -4.2f, 6.8f, 10, 1.6f, true, 1.3f); W("wooden_bucket_01", 8.4f, 9.6f, 80, 2.5f); W("brass_pot_01", 12.2f, 13.4f, 0, 1.4f, true);
+            W("brass_pot_01", 41.5f, 22.6f, 30, 1.4f, true); W("wooden_bucket_01", 48.2f, 26.0f, 0, 2.5f); W("wooden_stool_01", 45.4f, 18.2f, 200, 3f);
+            W("wooden_bucket_01", 4.2f, 52.5f, 60, 2.5f); W("jug_01", 7.6f, 68.8f, 0, 1.6f, true, 1.3f); W("wicker_basket_01", 2.4f, 81.5f, 15, 1.2f);
+            W("wooden_stool_01", -38.4f, 15.2f, 110, 3f); W("brass_pot_01", -36.8f, 20.6f, 0, 1.4f, true);
+            Loose(parent, "wooden_stool_01", In("Ninenin Evi", 0.9f, -0.4f, 0.04f), 35, 3f); Loose(parent, "wooden_stool_01", In("Yanki Ilkokulu", 1.8f, -0.6f, 0.04f), 75, 3f);
+        }
+
         static void Letter(Transform parent, LetterData data, Vector3 at, float yaw)
         {
             var go = new GameObject("Mektup - " + data.title) { layer = GameLayers.Interactable }; go.transform.SetParent(parent, false); go.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
@@ -148,6 +168,7 @@ namespace Yanki.EditorTools
             var L = story.letters;
             Letter(p, L[0], new Vector3(0.55f, -0.24f, -90.5f), 20); Letter(p, L[1], TerrainGen.At(16.3f, -74.6f, 0.03f), 70); Letter(p, L[2], In("Cinaralti Kahvesi", -1.1f, 1.45f, 0.59f), -60); Letter(p, L[3], In("Muhtarin Evi", -1.2f, 1.7f, 0.59f), 120);
             Letter(p, L[4], TerrainGen.At(46.6f, 27.5f, 0.63f), 10); Letter(p, L[5], In("Ninenin Evi", -1.7f, 1.8f, 0.59f), -70); Letter(p, L[6], In("Yanki Ilkokulu", -3.7f, -0.05f, 0.92f), 95); Letter(p, L[7], tower.position + new Vector3(-1.4f, Landmarks.TowerTop + 0.03f, 1.9f), 30);
+            LooseProps(LevelWorld.Group(root, "Devrilen esyalar"));
             // Kulenin tepesindeki işaret ateşi
             r.towerTop = Empty(tower, "Kule tepesi", tower.position + new Vector3(-1.7f, Landmarks.TowerTop + 0.02f, -1.4f), 180); r.beacon = Beacon(tower);
             // Hikâye tetikleri
