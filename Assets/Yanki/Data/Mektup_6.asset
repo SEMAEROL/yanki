@@ -18,3 +18,4 @@ MonoBehaviour:
     Kamyon kalk\u0131nca sayd\u0131k, bir ki\u015Fi eksiktik.\n\nGeri d\xF6nd\xFCm.
     Su bah\xE7eye gelmi\u015Fti. Sana seslendim, yaln\u0131zca da\u011F cevap verdi.\n\nOkulun
     anahtar\u0131 h\xE2l\xE2 bende. Bir g\xFCn gelirsem kap\u0131y\u0131 ben a\xE7aca\u011F\u0131m."
+  voice: {fileID: 8300000, guid: 79ba0d5278da795448f7bf613a020658, type: 3}

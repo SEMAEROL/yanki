@@ -12,11 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Lamba4
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: DEFNE
     text: "Ninemin evi. \xC7\u0131kr\u0131\u011F\u0131 h\xE2l\xE2 pencerenin \xF6n\xFCnde."
     seconds: 4.128
-  - speaker: DEFNE
-    text: "Mektubunda okulun anahtar\u0131ndan s\xF6z ediyor. Elif o sabah okula
-      gitmi\u015F."
-    seconds: 5.678
+    voice: {fileID: 8300000, guid: 63c3bfd59e1cec84a8fa232fc901f1cc, type: 3}

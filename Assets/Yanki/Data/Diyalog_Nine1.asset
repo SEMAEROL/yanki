@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Nine1
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: "N\u0130NE"
+    text: "Defne'm... Lambay\u0131 yakt\u0131n demek."
+    seconds: 3.3839998
+    voice: {fileID: 8300000, guid: 2d1b7d7d07023154d92596807d0604f3, type: 3}
+  - speaker: DEFNE
+    text: "Nine? Ama sen... Biz seni ge\xE7en ay topra\u011Fa verdik."
+    seconds: 4.5
+    voice: {fileID: 8300000, guid: 3fe06eebc56cc8f4890c19b94c972760, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Verdiniz yavrum, do\u011Fru. Ama buras\u0131 1971. Burada daha kimse \xF6lmedi."
+    seconds: 5.492
+    voice: {fileID: 8300000, guid: faa43d3b00b40c54798665b71ff77229, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Bu k\xF6y\xFC suya verdiler. Baraj dediler, bir gecede kapatt\u0131lar
+      kapaklar\u0131."
+    seconds: 5.74
+    voice: {fileID: 8300000, guid: d54cd2cb131d99b4085fd4d8d2962cdb, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Karde\u015Fim Elif i\xE7eride kald\u0131. Dokuz ya\u015F\u0131ndayd\u0131.
+      Elli y\u0131ld\u0131r birinin onu \xE7a\u011F\u0131rmas\u0131n\u0131 bekliyor."
+    seconds: 7
+    voice: {fileID: 8300000, guid: 8e5fb31f62576524a9c8cbc5a0155293, type: 3}
+  - speaker: "N\u0130NE"
+    text: "I\u015F\u0131k nerede biterse ben de orada biterim. Sen \u0131\u015F\u0131ktan
+      \u0131\u015F\u0131\u011Fa y\xFCr\xFC. K\xF6pr\xFCde beni bul."
+    seconds: 6.546
+    voice: {fileID: 8300000, guid: 78969ad3f48fcdf469f0ad5b98dc3e7f, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Yolunu \u015Fa\u015F\u0131r\u0131rsan seslen. K\xF6y sana cevap verir."
+    seconds: 4.314
+    voice: {fileID: 8300000, guid: ce22004c6e460d3468b16d779f038c29, type: 3}

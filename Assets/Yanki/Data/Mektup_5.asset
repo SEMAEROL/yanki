@@ -18,3 +18,4 @@ MonoBehaviour:
     izleri var. \xC7izme izi de\u011Fil. \xC7\u0131plak ayak.\n02.40  \u0130zler
     k\xF6yden d\u0131\u015Far\u0131 de\u011Fil, k\xF6ye do\u011Fru gidiyor.\n03.17 
     Kuledeki saat elli y\u0131ld\u0131r duruyordu. Az \xF6nce bir kez vurdu."
+  voice: {fileID: 8300000, guid: cea51d26cf5325a4cbc35c809ef1773a, type: 3}

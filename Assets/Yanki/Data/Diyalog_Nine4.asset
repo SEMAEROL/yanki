@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Nine4
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: "N\u0130NE"
+    text: "Evime ho\u015F geldin Defne. Kusura bakma, biraz su alm\u0131\u015F."
+    seconds: 4.686
+    voice: {fileID: 8300000, guid: 24725351e41919c4b812bafaf18a6c7a, type: 3}
+  - speaker: DEFNE
+    text: "Nine? Sen... Benim ya\u015F\u0131mdas\u0131n."
+    seconds: 3.26
+    voice: {fileID: 8300000, guid: 4002d5b0234b08b4d989e7a59008b994, type: 3}
+  - speaker: "N\u0130NE"
+    text: "On dokuzunday\u0131m. Bak hele, sen bana benziyorsun k\u0131z."
+    seconds: 4.624
+    voice: {fileID: 8300000, guid: 74046a2d762f74447b45da717c2845d1, type: 3}
+  - speaker: "N\u0130NE"
+    text: "O g\xFCn geri d\xF6nd\xFCm. Su bah\xE7eye gelmi\u015Fti. Elif diye ba\u011F\u0131rd\u0131m.
+      Bir tek da\u011F cevap verdi."
+    seconds: 6.608
+    voice: {fileID: 8300000, guid: f15d3b1eccbdfcb498d5230895e3d5ee, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Me\u011Fer defterini almaya okula d\xF6nm\xFC\u015F. Kap\u0131y\u0131
+      da \xFCst\xFCne kilitlemi\u015Fler."
+    seconds: 5.6159997
+    voice: {fileID: 8300000, guid: 000ea8ecf13c31149bd5126b53949a66, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Okulun anahtar\u0131 evde, masan\u0131n \xFCst\xFCnde. Elli y\u0131l saklad\u0131m.
+      Elim bir kere bile varmad\u0131."
+    seconds: 6.67
+    voice: {fileID: 8300000, guid: e9307880c6addb54aadcc4bdf2484c77, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Al onu, okula git. Elif'e de ki: Ablan seni b\u0131rakmad\u0131. Her gece
+      sayd\u0131."
+    seconds: 5.74
+    voice: {fileID: 8300000, guid: 179f810d77fc4804a961f2fcbb7c3b13, type: 3}

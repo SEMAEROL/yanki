@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Nine3Jenerator
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: "N\u0130NE"
+    text: "Jenerat\xF6r bek\xE7i kamp\u0131nda, projekt\xF6rlerin arkas\u0131nda.
+      Ampull\xFC kabloyu izle, seni oraya g\xF6t\xFCr\xFCr."
+    seconds: 7
+    voice: {fileID: 8300000, guid: 37ede9cc13e5aef4eaacf3ab4fa8fdcb, type: 3}

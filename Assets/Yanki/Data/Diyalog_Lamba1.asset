@@ -12,13 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Lamba1
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: DEFNE
     text: "G\xFCne\u015F... \xC7i\xE7ekler... Buras\u0131 1971."
     seconds: 3.4459999
-  - speaker: DEFNE
-    text: "Ninem hakl\u0131ym\u0131\u015F. Lamba yan\u0131nca k\xF6y hat\u0131rl\u0131yor."
-    seconds: 4.252
-  - speaker: DEFNE
-    text: Bir de seslensem? Belki Elif duyar.
-    seconds: 3.57
+    voice: {fileID: 8300000, guid: 0dfab8b6212e08348b21013fa1bb92ba, type: 3}

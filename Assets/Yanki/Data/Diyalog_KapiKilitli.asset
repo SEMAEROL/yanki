@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_KapiKilitli
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: DEFNE
+    text: "Kilitli. \u015Eu ampull\xFC kablo bek\xE7i kamp\u0131na gidiyor."
+    seconds: 4.376
+    voice: {fileID: 8300000, guid: 554a9c6f4de4ad34b8c789473ca3d685, type: 3}
+  - speaker: DEFNE
+    text: "Orada bir jenerat\xF6r olmal\u0131. Kapat\u0131rsam kap\u0131 a\xE7\u0131l\u0131r."
+    seconds: 4.562
+    voice: {fileID: 8300000, guid: 6398fd1ca5cf06e4c97ef3360dfc63f0, type: 3}

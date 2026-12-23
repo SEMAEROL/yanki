@@ -18,3 +18,4 @@ MonoBehaviour:
     Bir ay daha istiyoruz. Hasat yerde, ya\u015Fl\u0131lar yolda, \xE7ocuklar okulda.\n\nSaat
     kulemiz var, \xE7an\u0131m\u0131z var. Kapaklar kapanmadan hi\xE7 olmazsa haber
     verin de \xE7alal\u0131m.\n\nCevab\u0131n\u0131z\u0131 bekliyorum."
+  voice: {fileID: 8300000, guid: b2421b7f82f765a4a81a6c34b5f1dc56, type: 3}

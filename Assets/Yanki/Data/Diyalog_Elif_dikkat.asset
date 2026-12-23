@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Elif_dikkat
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: Abla, dikkat et!
+    seconds: 2.392
+    voice: {fileID: 8300000, guid: cb39a3680de8ecc4aa28a715974a816a, type: 3}
+  - speaker: 
+    text: "Biri var! E\u011Fil!"
+    seconds: 2.33
+    voice: {fileID: 8300000, guid: aac90986142c96044aee87b7b237f6ff, type: 3}
+  - speaker: 
+    text: Sus! Bizi duyar.
+    seconds: 2.392
+    voice: {fileID: 8300000, guid: dbc9c5f417fc5a84094f1c7dfd61c120, type: 3}

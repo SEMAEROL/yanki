@@ -18,3 +18,4 @@ MonoBehaviour:
     da\u011Fa ba\u011F\u0131r\u0131nca da\u011F da sana ba\u011F\u0131r\u0131r.\n\nAblam
     dedi ki, birine seslenirsen ve o cevap vermezse, belki sesin daha yoldad\u0131r.\n\nBen
     b\xFCy\xFCy\xFCnce hep cevap verece\u011Fim."
+  voice: {fileID: 8300000, guid: 6748ed63228d6f247a1fefe8c2a434fb, type: 3}

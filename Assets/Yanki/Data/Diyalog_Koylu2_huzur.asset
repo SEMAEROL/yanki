@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Koylu2_huzur
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: "\xC7i\xE7ekler a\xE7m\u0131\u015F. Bah\xE7em duruyor."
+    seconds: 3.322
+    voice: {fileID: 8300000, guid: 67b32bd65cb240845b728a2bb515573e, type: 3}
+  - speaker: 
+    text: Eve geldim. Eve geldim!
+    seconds: 2.826
+    voice: {fileID: 8300000, guid: d78cd03ff60c71c45b905f2be40f4d22, type: 3}
+  - speaker: 
+    text: "Biri bizi hat\u0131rlad\u0131."
+    seconds: 2.6399999
+    voice: {fileID: 8300000, guid: 9214ee54339fbb64397318464f60672e, type: 3}

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Koylu0_huzur
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: "Hat\u0131rlad\u0131m! Ad\u0131m\u0131 hat\u0131rlad\u0131m!"
+    seconds: 3.198
+    voice: {fileID: 8300000, guid: 65a5036465465af41b647ccb39751e27, type: 3}
+  - speaker: 
+    text: Sesim... Sesim geri geldi!
+    seconds: 3.0119998
+    voice: {fileID: 8300000, guid: 99bbe277858cccc4fab28d25ec9130fe, type: 3}
+  - speaker: 
+    text: "Allah raz\u0131 olsun senden k\u0131z\u0131m."
+    seconds: 3.26
+    voice: {fileID: 8300000, guid: fa13711fef5ed824586eb1258a7706a7, type: 3}

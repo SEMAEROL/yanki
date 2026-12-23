@@ -18,3 +18,4 @@ MonoBehaviour:
     \"Baba, sular gelince daha \xE7ok bal\u0131k olur\" diyor. Bilmiyor ki bal\u0131\u011F\u0131
     da, bizi de tan\u0131yan kalmayacak.\n\nK\xFCre\u011Fi evin duvar\u0131na ast\u0131m.
     Belki bir g\xFCn biri al\u0131r."
+  voice: {fileID: 8300000, guid: 404da2d3ea83b0e449f6a634e7f17417, type: 3}

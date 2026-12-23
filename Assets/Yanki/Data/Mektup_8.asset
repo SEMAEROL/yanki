@@ -17,3 +17,4 @@ MonoBehaviour:
   body: "Saati ben durdurdum. 03.17. Su o dakikada meydana girdi.\n\nTepeye bir ate\u015F
     yeri yapt\u0131m. Bir g\xFCn biri k\xF6y\xFC ararsa buradan yaks\u0131n. I\u015F\u0131\u011F\u0131
     g\xF6ren d\xF6ner.\n\nSaat\xE7i Nuri"
+  voice: {fileID: 8300000, guid: 3e1ffabca323c144cb74f9e216cc8afd, type: 3}

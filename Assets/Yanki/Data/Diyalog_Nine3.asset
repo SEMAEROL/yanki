@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Nine3
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: "N\u0130NE"
+    text: "Canavar de\u011Filler Defne. Yaln\u0131zca unutulmu\u015Flar."
+    seconds: 4.252
+    voice: {fileID: 8300000, guid: aaa7cedd0b2cbf44cb7fc16f83cd3e73, type: 3}
+  - speaker: "N\u0130NE"
+    text: "O sabah \xE7an \xFC\xE7 kere \xE7ald\u0131. Herkes kamyonlara ko\u015Ftu."
+    seconds: 4.562
+    voice: {fileID: 8300000, guid: 28e91f252ce7f014ca25b67fe12a3de7, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Ben Elif'i okulda sand\u0131m. Okuldakiler benim yan\u0131mda sand\u0131.
+      Kamyon kalk\u0131nca sayd\u0131k. Bir ki\u015Fi eksiktik."
+    seconds: 7
+    voice: {fileID: 8300000, guid: 57d3d488edef97d499da2ec60d45146d, type: 3}
+  - speaker: DEFNE
+    text: "Bunu bize hi\xE7 anlatmad\u0131n."
+    seconds: 2.95
+    voice: {fileID: 8300000, guid: cc1621e63608fb24d8c9bbc85b318e62, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Anlatamad\u0131m. \u0130nsan baz\u0131 \u015Feyleri ancak \u0131\u015F\u0131kta
+      s\xF6yleyebiliyor."
+    seconds: 5.12
+    voice: {fileID: 8300000, guid: 903688ef9697bc349b7817e5d1df1902, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Evim yukar\u0131 mahallede. Ama bek\xE7iler kap\u0131y\u0131 elektrikle
+      kilitledi."
+    seconds: 5.368
+    voice: {fileID: 8300000, guid: 9a3fa46bb4c86f74a8d70c86a833bdde, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Projekt\xF6rlerin orada bir jenerat\xF6r var. Ampull\xFC kabloyu izle,
+      onu sustur. Kap\u0131 kendili\u011Finden a\xE7\u0131l\u0131r."
+    seconds: 7
+    voice: {fileID: 8300000, guid: cd8b8b966b77e09499743d8b5a1f37e9, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Fenerini s\xF6nd\xFCr, e\u011Fil. Bek\xE7iler \u0131\u015F\u0131\u011F\u0131
+      uzaktan g\xF6r\xFCr."
+    seconds: 4.624
+    voice: {fileID: 8300000, guid: 35ea001e5b6199a41948477606b71f4c, type: 3}

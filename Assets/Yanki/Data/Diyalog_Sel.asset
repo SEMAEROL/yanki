@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Sel
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 1
   lines:
   - speaker: "TELS\u0130Z"
     text: "Defne! Kapaklar\u0131 erken kapatt\u0131lar! Su geliyor!"
     seconds: 4.252
+    voice: {fileID: 8300000, guid: 4c33986b5ee08f94c9e57faad229d1cf, type: 3}
   - speaker: "TELS\u0130Z"
     text: "Kuleye \xE7\u0131k\u0131n! Tepedeki ate\u015Fi yak, sizi oradan al\u0131r\u0131m!"
     seconds: 4.686
+    voice: {fileID: 8300000, guid: ac65fb81fbb88a64fa4dd044f7524f25, type: 3}
   - speaker: "EL\u0130F"
     text: "Elimi b\u0131rakma abla!"
     seconds: 2.578
+    voice: {fileID: 8300000, guid: d0a38e37e3be374499bbd35eccfb4088, type: 3}

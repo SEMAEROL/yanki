@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f271d81f252505c41a22f151fb61b052, type: 3}
+  m_Name: Nine
+  m_EditorClassIdentifier: Yanki::Yanki.NpcConfig
+  walkSpeed: 0.95
+  investigateSpeed: 1.75
+  chaseSpeed: 2.6
+  viewDistance: 0
+  viewAngle: 95
+  detectSeconds: 1.1
+  hearing: 0
+  investigateSeconds: 4
+  loseSightSeconds: 2.6
+  searchSeconds: 14
+  attackRange: 1.5
+  attackWindup: 0.45
+  attackRecover: 1.3
+  damage: 1
+  alertRadius: 26
+  touchRadius: 1.6
+  lightFearRadius: 5.5
+  courageSeconds: 7
+  wanderRadius: 11

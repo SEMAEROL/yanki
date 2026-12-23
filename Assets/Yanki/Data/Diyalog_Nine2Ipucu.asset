@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Nine2Ipucu
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: "N\u0130NE"
+    text: "K\xF6pr\xFCy\xFC ge\xE7, sokaktan yukar\u0131 y\xFCr\xFC. Meydandaki lambay\u0131
+      yak."
+    seconds: 4.996
+    voice: {fileID: 8300000, guid: 5810f82d9f882ec4eaef30d2679d0e10, type: 3}
+  - speaker: "N\u0130NE"
+    text: "I\u015F\u0131k de\u011Fen kom\u015Fu sana dokunmaz. Lambay\u0131 yak,
+      onlar\u0131 da kurtar."
+    seconds: 5.244
+    voice: {fileID: 8300000, guid: 14969037fd7260d48a5e8fcb09636bf4, type: 3}

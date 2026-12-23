@@ -12,13 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Son1
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: "EL\u0130F"
     text: "Bak abla... Hepsi \u0131\u015F\u0131\u011F\u0131 g\xF6rd\xFC."
     seconds: 3.26
+    voice: {fileID: 8300000, guid: e4d8d1c1ed910934eba37e08054f0d9b, type: 3}
   - speaker: DEFNE
     text: "K\xF6y... B\xFCt\xFCn k\xF6y burada."
     seconds: 2.888
+    voice: {fileID: 8300000, guid: 494dcc5b923548d4988a44fc26d33338, type: 3}
   - speaker: "EL\u0130F"
-    text: "Ninene s\xF6yle, defterimi buldum."
-    seconds: 3.322
+    text: "Ablam da orada. El sall\u0131yor."
+    seconds: 3.136
+    voice: {fileID: 8300000, guid: e3e895ae71b86564e841e96be99a474d, type: 3}
+  - speaker: "EL\u0130F"
+    text: "S\xF6yle ona, art\u0131k saymas\u0131na gerek yok."
+    seconds: 3.694
+    voice: {fileID: 8300000, guid: 096f8fd140e31de4390c3cc4a6b9e87f, type: 3}

@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Son2
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: DEFNE
     text: Elif?
-    seconds: 2.4
+    seconds: 2.2
+    voice: {fileID: 8300000, guid: 6e14100474af7cc44be61504e346c74c, type: 3}
   - speaker: "EL\u0130F"
     text: "Art\u0131k karanl\u0131k de\u011Fil abla."
     seconds: 3.0119998
+    voice: {fileID: 8300000, guid: 918bb5318dab5234a8295ef80bc0d99e, type: 3}
   - speaker: 
     text: "Su, k\xF6y\xFC geri ald\u0131. Ama o geceden sonra kimse susmad\u0131."
     seconds: 4.748
+    voice: {fileID: 8300000, guid: c2c00b4a760785a47847f116e4d23847, type: 3}

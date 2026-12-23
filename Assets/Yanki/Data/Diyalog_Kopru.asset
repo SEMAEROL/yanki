@@ -12,10 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Kopru
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: DEFNE
     text: "K\xF6pr\xFC y\u0131k\u0131lm\u0131\u015F. Kar\u015F\u0131ya ge\xE7emem."
     seconds: 3.3839998
+    voice: {fileID: 8300000, guid: 501fbc60436d8fd4a9107857e0f3d0f4, type: 3}
   - speaker: DEFNE
-    text: "\u015Eurada bir lamba var. 1971'de bu k\xF6pr\xFC sa\u011Flamd\u0131..."
-    seconds: 4.5
+    text: "\u015Eurada bir lamba var. 1971'de bu k\xF6pr\xFC sa\u011Flamd\u0131."
+    seconds: 4.376
+    voice: {fileID: 8300000, guid: 7c84d8b1c9198b24182e534d9f1ddd94, type: 3}

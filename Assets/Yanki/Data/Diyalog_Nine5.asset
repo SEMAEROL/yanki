@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Nine5
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: "EL\u0130F"
+    text: Abla!
+    seconds: 2.2
+    voice: {fileID: 8300000, guid: 3dca447446de9644cb012e789435bb67, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Elif! Elif'im... Ge\xE7 kald\u0131m. \xC7ok ge\xE7 kald\u0131m."
+    seconds: 4.128
+    voice: {fileID: 8300000, guid: 4915078429c1b1f4ebaafe6e4f2cdf96, type: 3}
+  - speaker: "EL\u0130F"
+    text: "Ge\xE7 kalmad\u0131n ki. Zil daha yeni \xE7ald\u0131."
+    seconds: 3.694
+    voice: {fileID: 8300000, guid: fe15d6d22cf48784cad2b65b6d8dee13, type: 3}
+  - speaker: "N\u0130NE"
+    text: "O sabah sa\xE7\u0131n\u0131 bile \xF6rmemi\u015Ftim."
+    seconds: 3.322
+    voice: {fileID: 8300000, guid: ce1c1cb58aa0efb4e893eb74ce692c8b, type: 3}
+  - speaker: "EL\u0130F"
+    text: "Defterimi ald\u0131m bak. Hepsini yazd\u0131m."
+    seconds: 3.632
+    voice: {fileID: 8300000, guid: d8595ae9f971c554987ae094609160fe, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Defne, onu yukar\u0131 \xE7\u0131kar. Suyun yeti\u015Femeyece\u011Fi yere.
+      Bu sefer kimse geride kalmas\u0131n."
+    seconds: 6.546
+    voice: {fileID: 8300000, guid: 8adc6432a0922dc4f8659c29d14c0bb4, type: 3}

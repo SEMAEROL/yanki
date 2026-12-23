@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Koylu0_sohbet
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: "Elli y\u0131l a\u011Fz\u0131m\u0131 a\xE7sam su doldu. \u015Eimdi \xE7ay
+      i\xE7iyorum, bak."
+    seconds: 4.8719997
+    voice: {fileID: 8300000, guid: 4fa4b0fa5ac49824fb5f8604f540a72f, type: 3}
+  - speaker: 
+    text: "Bek\xE7iler jenerat\xF6rle u\u011Fra\u015F\u0131p duruyor. O sussa, yukar\u0131n\u0131n
+      kap\u0131s\u0131 da a\xE7\u0131l\u0131r."
+    seconds: 5.988
+    voice: {fileID: 8300000, guid: 32d6eaeae4251bb4f9b06092223d4701, type: 3}
+  - speaker: 
+    text: "Saat\xE7i kulenin tepesine odun y\u0131\u011Fm\u0131\u015Ft\u0131. H\xE2l\xE2
+      duruyordur."
+    seconds: 4.81
+    voice: {fileID: 8300000, guid: b5d04a4addd82b84795fc96e4d26d544, type: 3}

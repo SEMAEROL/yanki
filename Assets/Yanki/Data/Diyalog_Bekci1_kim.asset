@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Bekci1_kim
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: Hey! Kim o?
+    seconds: 2.2
+    voice: {fileID: 8300000, guid: 7f4b823898d9b9346a30310f5087c83e, type: 3}
+  - speaker: 
+    text: "Bir \u015Fey mi k\u0131p\u0131rdad\u0131?"
+    seconds: 2.702
+    voice: {fileID: 8300000, guid: 09e6c97a441bc7d41a07f7c1cf408782, type: 3}

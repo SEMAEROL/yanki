@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Kamp
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: "TELS\u0130Z"
     text: "Merkez, jenerat\xF6r tamam. Yukar\u0131 mahallenin kap\u0131s\u0131 elektrikle
       kilitli."
     seconds: 5.678
+    voice: {fileID: 8300000, guid: 7f68c000c7240784da7fd34d3f0dd44e, type: 3}
   - speaker: DEFNE
     text: "Jenerat\xF6r\xFC kapat\u0131rsam kap\u0131 a\xE7\u0131l\u0131r."
     seconds: 3.508
+    voice: {fileID: 8300000, guid: 66230677b1a268344ba0a5cdd11312d6, type: 3}

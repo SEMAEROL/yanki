@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Bekci0_telsiz
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: "Merkez, buras\u0131 sakin."
+    seconds: 2.702
+    voice: {fileID: 8300000, guid: 03876a311578d1d40bf215a2d4b5e4e3, type: 3}
+  - speaker: 
+    text: "Jenerat\xF6r durursa yukar\u0131n\u0131n kap\u0131s\u0131 a\xE7\u0131l\u0131r.
+      G\xF6z\xFCn\xFCz \xFCst\xFCnde olsun."
+    seconds: 5.43
+    voice: {fileID: 8300000, guid: a50b66c698ab5d94092634ee6aad7d4a, type: 3}

@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Riza3
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: RIZA KAPTAN
     text: "Yukar\u0131da baraj bek\xE7ileri var. Seni duymasalar da fenerini g\xF6r\xFCrler."
     seconds: 5.554
+    voice: {fileID: 8300000, guid: 42924e9a29577454499500192dd8b6ed, type: 3}
   - speaker: RIZA KAPTAN
-    text: "Bek\xE7iler de Suskunlardan korkar. Akl\u0131nda olsun."
-    seconds: 4.314
+    text: "Kampta bir jenerat\xF6r \xE7al\u0131\u015Ft\u0131r\u0131yorlar. Yukar\u0131
+      mahallenin kap\u0131s\u0131n\u0131 onunla kilitlediler."
+    seconds: 6.67
+    voice: {fileID: 8300000, guid: 5f04e1cb425453c43b811e9ac8163ad8, type: 3}

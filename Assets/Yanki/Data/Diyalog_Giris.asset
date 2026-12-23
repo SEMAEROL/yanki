@@ -12,16 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Giris
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: RIZA KAPTAN
     text: "K\u0131rk y\u0131ld\u0131r bu g\xF6lde k\xFCrek \xE7ekerim. Dibini ilk
       kez g\xF6r\xFCyorum."
     seconds: 5.1819997
+    voice: {fileID: 8300000, guid: e6c82e3180da82540bc79d845078d15d, type: 3}
   - speaker: RIZA KAPTAN
     text: "Baraj\u0131 bir geceli\u011Fine bo\u015Faltt\u0131lar. Sabaha kapaklar
       kapan\u0131r, k\xF6y yine suya g\xF6m\xFCl\xFCr."
     seconds: 6.4839997
+    voice: {fileID: 8300000, guid: ccd0b97cd1fd0884c9b9a52b8051051c, type: 3}
   - speaker: DEFNE
     text: "Bir gece yeter. Ninem giderken tek bir \u015Fey s\xF6yledi: \"Elif'i bul.
       Be\u015F lambay\u0131 yak, yolu g\xF6rs\xFCn.\""
     seconds: 7
+    voice: {fileID: 8300000, guid: 5a50af19d4a1a3e4e924e5cab5b1b9dc, type: 3}

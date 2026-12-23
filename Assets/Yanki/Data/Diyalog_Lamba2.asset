@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Lamba2
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: DEFNE
-    text: "K\xF6pr\xFC yerinde!"
-    seconds: 2.4
-  - speaker: DEFNE
-    text: "Ge\xE7mi\u015Fte sa\u011Flamsa, \u015Fimdi de ta\u015F\u0131r beni."
-    seconds: 3.8179998
+    text: "K\xF6pr\xFC yerinde! Ge\xE7mi\u015Fte sa\u011Flamsa, \u015Fimdi de ta\u015F\u0131r
+      beni."
+    seconds: 4.748
+    voice: {fileID: 8300000, guid: ea79a48032128874d98179125966baa6, type: 3}

@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Lamba3
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: DEFNE
     text: "Bana sald\u0131ranlar... \xC7\u0131nar\u0131n alt\u0131nda \xE7ay i\xE7iyorlar."
     seconds: 4.5
-  - speaker: DEFNE
-    text: "Canavar de\u011Filler. Sadece unutulmu\u015Flar."
-    seconds: 3.756
+    voice: {fileID: 8300000, guid: 32f2d5376958d074087984a81948ed40, type: 3}

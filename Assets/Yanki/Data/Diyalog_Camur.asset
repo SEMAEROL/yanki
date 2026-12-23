@@ -12,10 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Camur
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: DEFNE
-    text: "\xC7amurda diz \xE7\xF6km\xFC\u015F biri var... K\u0131p\u0131rdam\u0131yor."
-    seconds: 4.128
+    text: "\xC7amurda diz \xE7\xF6km\xFC\u015F biri var. K\u0131p\u0131rdam\u0131yor."
+    seconds: 4.0039997
+    voice: {fileID: 8300000, guid: a4c90a4aafb32b842bf0e80234beddbe, type: 3}
   - speaker: DEFNE
     text: "Sessiz olmal\u0131y\u0131m."
     seconds: 2.454
+    voice: {fileID: 8300000, guid: 7c02842e4bc265e40918f76010b0da0f, type: 3}

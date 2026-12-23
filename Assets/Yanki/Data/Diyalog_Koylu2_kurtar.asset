@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Koylu2_kurtar
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: "Kurtar bizi k\u0131z\u0131m!"
+    seconds: 2.516
+    voice: {fileID: 8300000, guid: 4eda9c1d668d8e84ca999a30832fe120, type: 3}
+  - speaker: 
+    text: "Sesimi duyan var m\u0131?"
+    seconds: 2.6399999
+    voice: {fileID: 8300000, guid: bf682ce7f16713f4f868a2f14774c4e0, type: 3}
+  - speaker: 
+    text: Gitme! Ne olur gitme!
+    seconds: 2.702
+    voice: {fileID: 8300000, guid: bfb485411a8ed5948ae62020c7aa6e4b, type: 3}

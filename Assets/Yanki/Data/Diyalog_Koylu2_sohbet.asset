@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Koylu2_sohbet
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: "Elif'i en son okulun bah\xE7esinde g\xF6rd\xFCm. Defterine bir \u015Fey
+      yaz\u0131yordu."
+    seconds: 5.6159997
+    voice: {fileID: 8300000, guid: 421b5614266d3eb48ad243b8b1df2fa7, type: 3}
+  - speaker: 
+    text: "Ninen her gece g\xF6l\xFCn k\u0131y\u0131s\u0131na gelirdi. Biz a\u015Fa\u011F\u0131dan
+      duyard\u0131k."
+    seconds: 5.1819997
+    voice: {fileID: 8300000, guid: da538cf8ce2f3e242b642acea4849e69, type: 3}
+  - speaker: 
+    text: "Zehra'n\u0131n evi yukar\u0131da, solda. Kap\u0131s\u0131ndaki feneri
+      hi\xE7 s\xF6nd\xFCrmedi."
+    seconds: 5.43
+    voice: {fileID: 8300000, guid: 69fcc29f5988d5b4fbab5d5e04f72792, type: 3}

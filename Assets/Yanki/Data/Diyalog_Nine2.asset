@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Nine2
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: "N\u0130NE"
+    text: "Yerinde ya. Bu k\xF6pr\xFCden gelin de ge\xE7irdik, cenaze de."
+    seconds: 4.686
+    voice: {fileID: 8300000, guid: a1f5098e16e95fb4f9a7d34b39c1b0f6, type: 3}
+  - speaker: DEFNE
+    text: "Nine... Sa\xE7lar\u0131n. Gen\xE7le\u015Fmi\u015Fsin."
+    seconds: 3.3839998
+    voice: {fileID: 8300000, guid: a5b2df687e8567c46bc8a13e1556a086, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Elif'e yakla\u015Ft\u0131k\xE7a, onun beni b\u0131rakt\u0131\u011F\u0131
+      ya\u015Fa d\xF6n\xFCyorum."
+    seconds: 4.81
+    voice: {fileID: 8300000, guid: ae53780a501d26543894d76717d1cf6c, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Karanl\u0131kta gezenler var ya, hani Suskunlar... Onlar bizim kom\u015Fular\u0131m\u0131zd\u0131."
+    seconds: 5.926
+    voice: {fileID: 8300000, guid: d9bd383e1ff36fd4db23b70ec47814b0, type: 3}
+  - speaker: "N\u0130NE"
+    text: "Adlar\u0131n\u0131 anan kalmay\u0131nca sesleri de gitti. Korkarsan kork,
+      ama k\u0131zma onlara."
+    seconds: 6.112
+    voice: {fileID: 8300000, guid: 34b0aa9f08dd8144eb795cb5be0d9792, type: 3}
+  - speaker: "N\u0130NE"
+    text: "K\xF6pr\xFCy\xFC ge\xE7, soka\u011F\u0131 izle. Meydanda, \xE7\u0131nar\u0131n
+      alt\u0131nda beklerim seni."
+    seconds: 5.492
+    voice: {fileID: 8300000, guid: 448b00f0ac5dc3647ad345afc427da94, type: 3}

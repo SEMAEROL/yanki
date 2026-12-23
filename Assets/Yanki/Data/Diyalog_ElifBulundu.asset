@@ -12,13 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_ElifBulundu
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: "EL\u0130F"
-    text: Abla? Sen... ablama benziyorsun.
+    text: Abla? Sen... Ablama benziyorsun.
     seconds: 3.3839998
+    voice: {fileID: 8300000, guid: 4237673bdb1c05149a399a33c7f80852, type: 3}
   - speaker: DEFNE
-    text: Ben onun torunuyum Elif. Seni almaya geldim.
-    seconds: 4.128
+    text: "Ben onun torunuyum Elif. Ablan seni b\u0131rakmad\u0131. Her gece sayd\u0131."
+    seconds: 5.244
+    voice: {fileID: 8300000, guid: 3ef695b027d7dff4590af3bb01dd845b, type: 3}
+  - speaker: "EL\u0130F"
+    text: "Biliyorum. Hep duydum. Ama benim sesim yolda kald\u0131."
+    seconds: 4.562
+    voice: {fileID: 8300000, guid: 33da0840b5764c74fab5d90420bb81f9, type: 3}
   - speaker: "EL\u0130F"
     text: "Bah\xE7edeki lambay\u0131 yakarsan hepsi eve d\xF6ner."
     seconds: 4.066
+    voice: {fileID: 8300000, guid: dfaf449b84ad9904c92c452109904e09, type: 3}

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Seslen
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: DEFNE
+    text: Elif!
+    seconds: 2.2
+    voice: {fileID: 8300000, guid: cd0cc42164d958c4aa82a194bc4c14dd, type: 3}
+  - speaker: DEFNE
+    text: Elif! Neredesin?
+    seconds: 2.392
+    voice: {fileID: 8300000, guid: 1ccca72e128ce5541a60c6a52dc8ab7a, type: 3}
+  - speaker: DEFNE
+    text: Elif! Ses ver!
+    seconds: 2.268
+    voice: {fileID: 8300000, guid: 9f54373a39c7bcb46860df4a15a56572, type: 3}

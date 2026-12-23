@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Koylu1_selam
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: Kolay gelsin yavrum.
+    seconds: 2.6399999
+    voice: {fileID: 8300000, guid: f5d85ba950fc9dc4a891e26a814f8c20, type: 3}
+  - speaker: 
+    text: "Zehra'n\u0131n torunu de\u011Fil misin sen?"
+    seconds: 3.4459999
+    voice: {fileID: 8300000, guid: a00dba39d7acb4a47a5c6676a1c56705, type: 3}

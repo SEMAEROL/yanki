@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Koylu2_selam
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
+  lines:
+  - speaker: 
+    text: "Elif'i g\xF6rd\xFCn m\xFC k\u0131z\u0131m?"
+    seconds: 2.826
+    voice: {fileID: 8300000, guid: 71a497a3690ccec4fabfdecbd2c71fb1, type: 3}
+  - speaker: 
+    text: Ne kadar da Zehra'ya benziyorsun.
+    seconds: 3.4459999
+    voice: {fileID: 8300000, guid: cc8ce0d4e2119c949a7427d042e44432, type: 3}

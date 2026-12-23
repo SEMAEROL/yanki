@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
   m_Name: Diyalog_Riza2
   m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  urgent: 0
   lines:
   - speaker: RIZA KAPTAN
     text: "Suskun derler onlara. G\xF6zleri g\xF6rmez ama kulaklar\u0131 keskindir.
       E\u011Filerek y\xFCr\xFC."
     seconds: 6.112
+    voice: {fileID: 8300000, guid: ee8c260e9fb6cd14e9455eb49d18a88b, type: 3}
   - speaker: RIZA KAPTAN
     text: "Fenerden de \xE7ekinirler. Ama uzun s\xFCre de\u011Fil."
     seconds: 4.128
+    voice: {fileID: 8300000, guid: b6ccf1ad79209b64c9fa90bc04605177, type: 3}

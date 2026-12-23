@@ -17,3 +17,4 @@ MonoBehaviour:
   body: "Muhtar: 14 \xE7ay, 3 kahve\nSaat\xE7i Nuri: 22 \xE7ay\n\xD6\u011Fretmen
     Han\u0131m: 6 \xE7ay (alma, \xE7ocuklara defter ald\u0131)\n\nHepsini sildim.
     Giden k\xF6y\xFCn borcu olmaz."
+  voice: {fileID: 8300000, guid: 6ccfc6e8e51f00048aa5ad999e717143, type: 3}
