@@ -23,7 +23,7 @@ namespace Yanki
             var cam = Camera.main.transform;
             transform.position = brain.transform.position + Vector3.up * height;
             transform.rotation = cam.rotation;
-            transform.localScale = Vector3.one * (0.0011f * Mathf.Max(2.5f, Vector3.Distance(cam.position, transform.position)));
+            transform.localScale = Vector3.one * (0.0008f * Mathf.Max(0.8f, Vector3.Distance(cam.position, transform.position)));
         }
     }
 }

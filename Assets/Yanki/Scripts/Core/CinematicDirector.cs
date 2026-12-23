@@ -82,15 +82,26 @@ namespace Yanki
             StartCoroutine(Ending());
         }
 
+        // Kuleye kadar kovalayan Suskunlar kendi yerlerine döner; veda Defne ile Elif baş başa geçer.
+        static void SendVillagersHome()
+        {
+            foreach (var npc in NpcBrain.All)
+            {
+                if (npc is not SuskunBrain s) continue;
+                if (Vector3.Distance(s.transform.position, PlayerStealth.Instance.transform.position) < 12f) s.ResetToStart();
+                if (s.Mood != NpcMood.Peaceful) s.ComeHome(s.HomePosition, 6f);
+            }
+        }
+
         // Işık bütün gölü kaplar, köy son bir kez 1971'e döner; sonra sular kapanır ve gün doğar.
         IEnumerator Ending()
         {
             GameEvents.RaiseSubtitle(endingLines);
             Coroutine first = StartCoroutine(RunShot(ending[0], false));
+            SendVillagersHome();
             yield return new WaitForSeconds(2.5f);
             MemoryField.Instance.AddSphere(beaconCenter, 230f, 13f);
             water.MoveTo(water.StartLevel, 9f);
-            foreach (var npc in NpcBrain.All) if (npc is SuskunBrain s && s.Mood != NpcMood.Peaceful) s.ComeHome(s.transform.position, 6f);
             yield return first;
             yield return RunShot(ending[1], false);
             yield return RunShot(ending[2], false);

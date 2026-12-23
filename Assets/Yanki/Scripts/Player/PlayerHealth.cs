@@ -56,7 +56,8 @@ namespace Yanki
         {
             bool under = motor.WaterDepth > config.drownDepth;
             Breath = Mathf.Clamp01(Breath + Time.deltaTime * (under ? -1f / config.breathSeconds : 0.5f));
-            if (Breath > 0f) return;
+            bool fell = transform.position.y < -25f;      // haritanın altına düşerse kayıt noktasına dönebilsin
+            if (Breath > 0f && !fell) return;
             Current = 0;
             GameEvents.RaiseHealth(0, config.maxHealth);
             GameEvents.RaiseDied();

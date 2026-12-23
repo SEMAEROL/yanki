@@ -8,7 +8,7 @@ namespace Yanki.EditorTools
     /// <summary>Gökyüzü, ay, sis, su ve görüntü işleme (post-process) profilleri.</summary>
     public static class LightingGen
     {
-        public const float NightEV = 3.0f;
+        public const float NightEV = 2.6f;
 
         static VolumeProfile Profile(string name)
         {
@@ -93,8 +93,8 @@ namespace Yanki.EditorTools
             rig.memory = MakeVolume(parent, "Hatira", memory, 5, 0);
 
             var danger = Profile("Tehlike");
-            var dv = Add<Vignette>(danger); dv.intensity.Override(0.42f); dv.color.Override(new Color(0.05f, 0f, 0f));
-            var dc = Add<ColorAdjustments>(danger); dc.saturation.Override(-28f); dc.contrast.Override(20f);
+            var dv = Add<Vignette>(danger); dv.intensity.Override(0.34f); dv.color.Override(new Color(0.05f, 0f, 0f));
+            var dc = Add<ColorAdjustments>(danger); dc.saturation.Override(-22f); dc.contrast.Override(8f);
             var da = Add<ChromaticAberration>(danger); da.intensity.Override(0.28f);
             rig.danger = MakeVolume(parent, "Tehlike", danger, 10, 0);
 
@@ -116,7 +116,7 @@ namespace Yanki.EditorTools
             var dcg = Add<ColorAdjustments>(dawn); dcg.saturation.Override(8f); dcg.colorFilter.Override(new Color(1f, 0.93f, 0.85f)); dcg.contrast.Override(4f);
             rig.dawn = MakeVolume(parent, "Safak", dawn, 8, 0);
 
-            rig.moon = Directional(parent, "Ay", new Color(0.62f, 0.76f, 1f), 17f, new Vector3(33f, 38f, 0f));
+            rig.moon = Directional(parent, "Ay", new Color(0.62f, 0.76f, 1f), 28f, new Vector3(33f, 38f, 0f));
             rig.sun = Directional(parent, "Safak gunesi", new Color(1f, 0.68f, 0.42f), 34f, new Vector3(6f, 188f, 0f));
             rig.sun.enabled = false;
             rig.lake = Lake(parent);

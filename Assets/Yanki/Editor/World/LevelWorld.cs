@@ -98,7 +98,7 @@ namespace Yanki.EditorTools
                 k.M = Matrix4x4.TRS(a, Quaternion.LookRotation(d) * Quaternion.Euler(0, -90, 0), Vector3.one);
                 k.Wall(m, m, cap, d.magnitude, 0.45f, new List<MeshKit.Opening>(), x => top + 0.16f * Mathf.PerlinNoise(x * 0.6f, x0), 0.7f);
             }
-            Line(-34, 3, -34, 10.9f); Line(-34, 13.1f, -34, 29); Line(-34, 29, -46, 29); Line(-46, 29, -58, 29); Line(-34, 3, -46, 3); Line(-46, 3, -58, 3);
+            Line(-34, 3, -34, 10.9f); Line(-34, 13.1f, -34, 29); Line(-34, 29, -46, 29); Line(-46, 29, -58, 29); Line(-34, 3, -46, 3); Line(-46, 3, -58, 3); Line(-58, 3, -58, 16); Line(-58, 16, -58, 29);
             foreach (float z in new[] { 10.75f, 13.25f }) { k.M = Matrix4x4.Translate(TerrainGen.At(-34, z)); k.Box(m, new Vector3(0, 1.35f, 0), new Vector3(0.75f, 3.2f, 0.75f), null, 1, 0.01f); k.Box(cap, new Vector3(0, 3.02f, 0), new Vector3(0.95f, 0.18f, 0.95f)); }
             k.Build("Okul Duvari", t, GameLayers.World, "landmarks", true).AddComponent<SurfaceTag>();
         }

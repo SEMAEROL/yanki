@@ -63,7 +63,7 @@ namespace Yanki
             flame.intensity = flameCandela * level * flicker;
             sun.intensity = sunCandela * level * level;
             glass.GetPropertyBlock(block);
-            block.SetColor(EmissiveId, new Color(1f, 0.55f, 0.2f) * (1600f * level * flicker));
+            block.SetColor(EmissiveId, new Color(1f, 0.55f, 0.2f) * (420f * level * flicker));
             glass.SetPropertyBlock(block);
         }
 

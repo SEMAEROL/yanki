@@ -101,14 +101,14 @@ Material:
     - _ZTestTransparent: 4
     - _ZWrite: 0
     m_Colors:
-    - _Color: {r: 34.000008, g: 14.280002, b: 3.4000003, a: 34}
+    - _Color: {r: 7.0000005, g: 2.94, b: 0.7, a: 7}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissiveColor: {r: 0, g: 0, b: 0, a: 1}
     - _EmissiveColorLDR: {r: 0, g: 0, b: 0, a: 1}
-    - _UnlitColor: {r: 34, g: 14.28, b: 3.4, a: 34}
+    - _UnlitColor: {r: 7, g: 2.9399998, b: 0.7, a: 7}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &1774893478640174063
+--- !u!114 &4877702909226594125
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}

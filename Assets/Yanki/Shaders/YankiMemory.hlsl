@@ -125,6 +125,38 @@ void YBlend(inout YGround a, YGround b, float w)
     a.c = lerp(a.c, b.c, t); a.n = lerp(a.n, b.n, t); a.ao = lerp(a.ao, b.ao, t); a.h = lerp(a.h, b.h, t); a.s = lerp(a.s, b.s, t);
 }
 
+// Dik yüzeyde doku yukarıdan izdüşürülünce uzar; bu yüzden kaya, baktığı yöne göre yandan örneklenir.
+YGround YRock(float3 ws, float3 n)
+{
+    float w = smoothstep(0.35, 0.65, abs(n.x) / (abs(n.x) + abs(n.z) + 0.001) + (YNoise(ws * 0.35) - 0.5) * 0.3);
+    YGround a = YSample(3, ws.xy * 0.17), b = YSample(3, ws.zy * 0.17);
+    YBlend(a, b, w);
+    float3 big = lerp(SAMPLE_TEXTURE2D_ARRAY(_YankiGroundBC, yanki_trilinear_repeat_aniso8_sampler, ws.xy * 0.031, 3).rgb,
+                      SAMPLE_TEXTURE2D_ARRAY(_YankiGroundBC, yanki_trilinear_repeat_aniso8_sampler, ws.zy * 0.031, 3).rgb, w);
+    a.c *= lerp(0.55, 1.5, saturate(dot(big, float3(0.6, 1.0, 0.4)) * 1.1));   // uzaktan da okunan iri kırıklar
+    return a;
+}
+
+// Boşalan barajın kıyı izi: eski su çizgisinin altı çıplak ve yatay çizgili, üstü çalılık.
+void YShoreline(float3 ws, float slope, inout YGround g)
+{
+    const float full = 22.5;
+    float y = ws.y + (YNoise(ws * 0.05) - 0.5) * 1.2 + (YNoise(ws * 0.5) - 0.5) * 0.35;
+    float side = smoothstep(60.0, 70.0, abs(ws.x)) + smoothstep(116.0, 128.0, ws.z);
+    float below = (1.0 - smoothstep(full - 0.25, full + 0.25, y)) * saturate(side);
+    float above = smoothstep(full + 0.2, full + 2.2, y) * saturate(side);
+    float bands = YNoise(float3(ws.x * 0.015, y * 1.35, ws.z * 0.015)) * 0.6 + YNoise(float3(ws.x * 0.03, y * 4.2, ws.z * 0.03)) * 0.4;
+    float crust = smoothstep(full - 4.5, full - 0.4, y) * below;                // en son açılan şerit en açık renkli
+    float grain = dot(g.c, float3(0.3, 0.6, 0.1));
+    float3 silt = float3(0.36, 0.31, 0.245) * (0.45 + grain * 2.6) * lerp(0.62, 1.28, bands) * (1.0 + crust * 0.45);
+    g.c = lerp(g.c, silt, below * 0.85);
+    g.s = lerp(g.s, 0.28, below);
+    float bush = smoothstep(0.30, 0.62, YNoise(ws * 0.22) * 0.65 + YNoise(ws * 0.9) * 0.35);
+    float3 leaf = lerp(float3(0.035, 0.045, 0.02), float3(0.10, 0.115, 0.045), YNoise(ws * 1.7)) * (0.5 + grain * 2.0);
+    g.c = lerp(g.c, leaf, above * lerp(0.45, 1.0, bush));
+    g.s = lerp(g.s, 0.15, above);
+}
+
 // Zemin katmanları: 0 çamur, 1 çatlak çamur, 2 çakıl, 3 kaya, 4 kaldırım taşı, 5 ot, 6 toprak yol
 void YankiGround(float3 ws, float3 geomN, float memory, inout float3 baseColor, inout float smoothness,
                  inout float metallic, inout float ao, inout float3 normalWS)
@@ -142,8 +174,9 @@ void YankiGround(float3 ws, float3 geomN, float memory, inout float3 baseColor, 
         YBlend(g, YSample(2, uv * 1.1), sp.g);
         YGround cob = YSample(4, uv * 0.95);
         YBlend(g, cob, sp.b * 0.62);                       // taşların arası çamurla dolu
-        YBlend(g, YSample(3, uv * 0.45), slope);
+        if (slope > 0.004) YBlend(g, YRock(ws, geomN), slope);
         g.c *= lerp(0.85, 1.35, macro);
+        YShoreline(ws, slope, g);
         float low = saturate((_YankiWaterLevel + 1.6 - ws.y) * 0.8);
         float wet = saturate(0.45 + (0.55 - macro) + low);
         puddle = smoothstep(0.42, 0.62, sp.a + low * 0.5 - g.h * 0.55) * (1.0 - slope);
@@ -156,7 +189,7 @@ void YankiGround(float3 ws, float3 geomN, float memory, inout float3 baseColor, 
         g.c *= float3(1.0, 1.12, 0.78);
         YBlend(g, YSample(5, uv * 0.9), smoothstep(0.60, 0.85, YNoise(float3(ws.xz * 0.16, 9.0))) * 0.7);   // dökülen yapraklar
         YBlend(g, YSample(4, uv * 0.95), sp.b);
-        YBlend(g, YSample(3, uv * 0.45), slope);
+        if (slope > 0.004) YBlend(g, YRock(ws, geomN), slope * 0.75);
         g.c *= lerp(1.45, 1.95, macro);
     }
     float3 n = normalize(float3(g.n.x, 1.35 * g.n.z, g.n.y));

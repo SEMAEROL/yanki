@@ -44,7 +44,7 @@ namespace Yanki.EditorTools
         public static string Step6Gameplay()
         {
             LevelWorld.Prepare();
-            foreach (var n in new[] { "Oyun", "Isik" }) { var old = GameObject.Find(n); if (old) Object.DestroyImmediate(old); }
+            foreach (var old in EditorSceneManager.GetActiveScene().GetRootGameObjects()) if (old.name is "Oyun" or "Isik") Object.DestroyImmediate(old);
             var oldCamp = World.Find("Bekci Kampi"); if (oldCamp) Object.DestroyImmediate(oldCamp.gameObject);
             var story = StoryGen.Build(); var cfg = StoryGen.BuildConfigs(); var ctrl = ActorGen.BuildControllers();
             var lightRoot = new GameObject("Isik").transform; var rig = LightingGen.Build(lightRoot);
@@ -54,7 +54,7 @@ namespace Yanki.EditorTools
 
             var sys = LevelWorld.Group(game, "Sistemler"); var go = sys.gameObject;
             Wire.Set(go.AddComponent<MemoryField>(), ("sunDirection", LevelGameplay.SunDir));
-            var water = Wire.Set(go.AddComponent<RisingWater>(), ("surface", rig.lake.transform), ("finalLevel", 18.5f), ("riseSeconds", 150f), ("roar", ActorGen.Source(sys, "Sel sesi", Vector3.zero, 0, 1, 500, true, StoryGen.Clip("Ambience/flood"), 0)));
+            var water = Wire.Set(go.AddComponent<RisingWater>(), ("surface", rig.lake.transform), ("finalLevel", 18.5f), ("riseSeconds", 112f), ("roar", ActorGen.Source(sys, "Sel sesi", Vector3.zero, 0, 1, 500, true, StoryGen.Clip("Ambience/flood"), 0)));
             go.AddComponent<DangerMonitor>();
             var dawn = Wire.Set(go.AddComponent<DawnController>(), ("moon", rig.moon), ("sun", rig.sun), ("nightVolume", rig.night), ("dawnVolume", rig.dawn), ("sunLux", 34f));
 

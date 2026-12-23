@@ -154,8 +154,8 @@ namespace Yanki.EditorTools
             flameMesh.name = "Alev"; flameMesh.transform.SetParent(lamp, false); flameMesh.transform.localPosition = new Vector3(0, -0.175f, 0); flameMesh.transform.localScale = new Vector3(0.016f, 0.034f, 0.016f); flameMesh.layer = GameLayers.Player;
             var fr = flameMesh.GetComponent<MeshRenderer>(); fr.sharedMaterial = Mats.Plain("Alev", Color.black, 0.1f, 0, Era.Always, new Color(0.01f, 0.01f, 0.01f)); fr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             foreach (var r in model.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var light = LightingGen.Punctual(lamp, "Isik", new Vector3(0, -0.17f, 0), new Color(1f, 0.62f, 0.30f), 40f, 15f, true, 0f, 1024, 0.8f);
-            var lantern = Wire.Set(go.AddComponent<LanternController>(), ("config", cfg.player), ("flame", light), ("glass", fr), ("candela", 42f), ("audioSource", sfx), ("onClip", StoryGen.Clip("Sfx/lantern_on")), ("offClip", StoryGen.Clip("Sfx/lantern_off")));
+            var light = LightingGen.Punctual(lamp, "Isik", new Vector3(0, -0.17f, 0), new Color(1f, 0.62f, 0.30f), 130f, 18f, true, 0f, 1024, 0.45f);
+            var lantern = Wire.Set(go.AddComponent<LanternController>(), ("config", cfg.player), ("flame", light), ("glass", fr), ("candela", 105f), ("audioSource", sfx), ("onClip", StoryGen.Clip("Sfx/lantern_on")), ("offClip", StoryGen.Clip("Sfx/lantern_off")));
             Wire.Set(go.AddComponent<PlayerInventory>(), ("config", cfg.player));
             var interactor = go.AddComponent<PlayerInteractor>();
             Wire.Set(go.AddComponent<PlayerStealth>(), ("config", cfg.player), ("chest", anim.GetBoneTransform(HumanBodyBones.Chest)), ("head", anim.GetBoneTransform(HumanBodyBones.Head)));
@@ -177,8 +177,11 @@ namespace Yanki.EditorTools
 
         public class CameraRigParts { public PlayerMotor motor; public PlayerInputReader input; public StoneThrower thrower; public PlayerInteractor interactor; public PlayerHealth health; }
 
+        static readonly Dictionary<string, Material> glows = new();
+
         public static Material UnlitGlow(string name, Color nits, string icon = null, bool additive = true)
         {
+            if (glows.TryGetValue(name, out var known) && known) return known;   // aynı malzeme birçok parçacıkta ortak
             string path = Mats.Art + "Materials/fx_" + name + ".mat";
             var m = new Material(Shader.Find("HDRP/Unlit")) { name = "fx_" + name };
             HDMaterial.SetSurfaceType(m, true);
@@ -190,7 +193,7 @@ namespace Yanki.EditorTools
             HDMaterial.ValidateMaterial(m);
             AssetDatabase.DeleteAsset(path);
             AssetDatabase.CreateAsset(m, path);
-            return m;
+            return glows[name] = m;
         }
 
         static ThrownStone StonePrefab()
@@ -261,7 +264,7 @@ namespace Yanki.EditorTools
             var torch = new GameObject("El feneri").transform; torch.SetParent(hand, false); torch.localPosition = Vector3.zero; torch.rotation = Quaternion.identity;
             var k = new MeshKit(); k.Tube(Mats.Plain("ElFeneri", new Color(0.02f, 0.02f, 0.02f), 0.55f, 0.5f), new[] { new Vector3(0, 0, -0.08f), new Vector3(0, 0, 0.08f), new Vector3(0, 0, 0.10f), new Vector3(0, 0, 0.14f) }, new[] { 0.017f, 0.017f, 0.03f, 0.03f }, 10, true);
             var tm = k.Build("Govde", torch, GameLayers.Npc, "actors"); tm.transform.localScale = Vector3.one / hand.lossyScale.x;
-            var light = LightingGen.Punctual(torch, "Isik", new Vector3(0, 0, 0.16f / hand.lossyScale.x), new Color(1f, 0.93f, 0.8f), 900f, 24f, true, 46f, 1024, 1.1f);
+            var light = LightingGen.Punctual(torch, "Isik", new Vector3(0, 0, 0.16f / hand.lossyScale.x), new Color(1f, 0.93f, 0.8f), 340f, 24f, true, 46f, 1024, 2.2f);
             var anim = Wire.Set(body.AddComponent<NpcAnimator>(), ("agent", agent), ("lanternArm", true), ("flashlight", torch));
             var eye = new GameObject("Goz").transform; eye.SetParent(go.transform, false); eye.localPosition = new Vector3(0, 1.66f, 0.1f);
             Wire.Set(go.AddComponent<VisionSensor>(), ("config", cfg.guard), ("eye", eye)); Wire.Set(go.AddComponent<HearingSensor>(), ("config", cfg.guard));

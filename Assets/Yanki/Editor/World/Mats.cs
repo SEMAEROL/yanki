@@ -75,6 +75,24 @@ namespace Yanki.EditorTools
             return Finish(m, name, era, silt);
         }
 
+        /// <summary>Badana: sıvanın yalnız kabartmasını alır, düz renge boyar; hafif ışıma odaya giren güneşin yansımasıdır.</summary>
+        public static Material Whitewash(string name, string relief, Color paint, Color bounce)
+        {
+            string key = name + "_Past";
+            if (cache.TryGetValue(key, out var hit) && hit) return hit;
+            float t = tile.TryGetValue(relief, out var v) ? v : 2f;
+            var m = NewLit();
+            m.SetColor("_BaseColor", paint);
+            m.SetTexture("_NormalMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "Textures/" + relief + "_N.jpg"));
+            m.SetFloat("_NormalScale", 0.8f);
+            foreach (var map in new[] { "_BaseColorMap", "_NormalMap" }) m.SetTextureScale(map, Vector2.one / t);
+            m.SetFloat("_Smoothness", 0.18f);
+            SetEmissive(m, bounce);
+            m.SetFloat("_AlphaCutoffEnable", 1f); m.SetFloat("_AlphaCutoff", 0.1f);
+            m.SetFloat("_DoubleSidedEnable", 1f); m.SetFloat("_DoubleSidedNormalMode", 0f);
+            return cache[key] = Finish(m, key, Era.Past, 0f);
+        }
+
         public static Material NewLit() => new(Shader.Find("HDRP/Lit")) { enableInstancing = true };
 
         /// <summary>

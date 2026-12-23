@@ -43,6 +43,8 @@ namespace Yanki.EditorTools
 
         struct WallDef { public Vector3 start; public float yaw, length; public List<Opening> ops; public bool front; public Matrix4x4 Matrix(float y = 0) => Matrix4x4.TRS(start + Vector3.up * y, Quaternion.Euler(0, yaw, 0), Vector3.one); }
 
+        const float DoorTop = 2.6f;   // duvarlar zeminin 0,4 m altından başlar; net geçiş 2,2 m
+
         static List<WallDef> Layout(Spec s)
         {
             float w = s.w, d = s.d, hw = w / 2, hd = d / 2;
@@ -59,15 +61,15 @@ namespace Yanki.EditorTools
                 return l;
             }
             float door = w * s.doorAt, dw = s.doorWidth / 2;
-            var front = new List<Opening> { new(door - dw, door + dw, 0f, 2.15f) };
+            var front = new List<Opening> { new(door - dw, door + dw, 0f, DoorTop) };
             front.AddRange(Windows(w, 0.5f, door - dw - 0.3f));
             front.AddRange(Windows(w, door + dw + 0.3f, w - 0.5f));
             list.Add(new WallDef { start = new(-hw, 0, -hd), yaw = 0, length = w, ops = front, front = true });
             list.Add(new WallDef { start = new(hw, 0, -hd), yaw = -90, length = d, ops = Windows(d, 0.7f, d - 0.7f) });
-            var back = s.backDoor ? new List<Opening> { new(w * 0.5f - 0.6f, w * 0.5f + 0.6f, 0f, 2.15f) } : Windows(w, w * 0.3f, w * 0.7f);
+            var back = s.backDoor ? new List<Opening> { new(w * 0.5f - 0.6f, w * 0.5f + 0.6f, 0f, DoorTop) } : Windows(w, w * 0.3f, w * 0.7f);
             list.Add(new WallDef { start = new(hw, 0, hd), yaw = 180, length = w, ops = back });
             list.Add(new WallDef { start = new(-hw, 0, hd), yaw = 90, length = d, ops = Windows(d, 0.7f, d - 0.7f) });
-            if (s.partition) list.Add(new WallDef { start = new(-hw + w * 0.62f, 0, -hd), yaw = -90, length = d, ops = new List<Opening> { new(d * 0.5f - 0.65f, d * 0.5f + 0.65f, 0, 2.2f) } });
+            if (s.partition) list.Add(new WallDef { start = new(-hw + w * 0.62f, 0, -hd), yaw = -90, length = d, ops = new List<Opening> { new(d * 0.5f - 0.65f, d * 0.5f + 0.65f, 0, DoorTop) } });
             return list;
         }
 
@@ -143,7 +145,7 @@ namespace Yanki.EditorTools
         {
             var k = new MeshKit { Rng = new System.Random(s.seed + 77) };
             var stone = Mats.Surface(s.stone, Era.Past);
-            var plasterIn = Mats.Surface("clay_plaster", Era.Past, new Color(1f, 0.96f, 0.88f));
+            var plasterIn = Mats.Whitewash("KirecSiva", "clay_plaster", new Color(0.86f, 0.80f, 0.68f), new Color(0.42f, 0.33f, 0.21f));
             var plasterOut = Mats.Surface("plastered_stone_wall", Era.Past, s.plaster, 1f, 0f, "_" + ColorUtility.ToHtmlStringRGB(s.plaster));
             var wood = Mats.Surface("medieval_wood", Era.Past, new Color(1f, 0.86f, 0.74f));
             var trim = Mats.Surface("raw_wooden_floor_01", Era.Past, new Color(1f, 0.9f, 0.78f));
@@ -155,12 +157,13 @@ namespace Yanki.EditorTools
                 foreach (var o in wd.ops) WindowOrDoor(k, o, -0.4f, wood, trim, o.y0 < 0.05f, wd.front, Thick);
             }
             k.M = Matrix4x4.identity;
-            k.Box(trim, new Vector3(0, -0.02f, 0), new Vector3(s.w - 0.9f, 0.08f, s.d - 0.9f), null, 0);
+            k.Box(trim, new Vector3(0, -0.02f, 0), new Vector3(s.w - Thick + 0.02f, 0.08f, s.d - Thick + 0.02f), null, 0);
+            k.Box(trim, new Vector3(0, s.h + 0.02f, 0), new Vector3(s.w - Thick + 0.02f, 0.07f, s.d - Thick + 0.02f), null, 0);   // tavan
             // Köşe taşları
             foreach (float sx in new[] { -1f, 1f })
                 foreach (float sz in new[] { -1f, 1f })
                     for (float y = 0.12f; y < s.h - 0.1f; y += 0.36f)
-                        k.Box(stone, new Vector3(sx * (s.w / 2 + 0.02f - 0.12f), y, sz * (s.d / 2 + 0.02f - 0.12f)), new Vector3(0.62f, 0.33f, 0.62f), Quaternion.Euler(0, Mathf.Round(y / 0.36f) % 2 * 90, 0), 1, 0.012f);
+                        k.Box(stone, new Vector3(sx * (s.w / 2 + 0.01f), y, sz * (s.d / 2 + 0.01f)), new Vector3(0.5f, 0.33f, 0.46f), Quaternion.Euler(0, Mathf.Round(y / 0.36f) % 2 * 90, 0), 1, 0.012f);
 
             float roofY = s.h, rw = s.w, rd = s.d, shift = 0f;
             if (s.upper)
@@ -182,7 +185,7 @@ namespace Yanki.EditorTools
         static void WindowOrDoor(MeshKit k, Opening o, float y, Material wood, Material trim, bool door, bool front, float thick)
         {
             float cx = (o.x0 + o.x1) / 2, w = o.x1 - o.x0, y0 = o.y0 + (door ? 0 : y), y1 = o.y1 + y + (door ? 0.4f : 0), h = y1 - y0, zf = -thick / 2;
-            if (door) y1 = 2.15f + y + 0.0f;
+            if (door) y1 = DoorTop + y;
             h = y1 - y0;
             k.Box(wood, new Vector3(cx, y1 + 0.04f, zf - 0.02f), new Vector3(w + 0.3f, 0.16f, 0.14f), null, 0);
             k.Box(wood, new Vector3(o.x0 + 0.02f, y0 + h / 2, zf - 0.01f), new Vector3(0.1f, h, 0.12f));
@@ -226,8 +229,20 @@ namespace Yanki.EditorTools
                     if (side < 0) k.Quad(lace, new(a, y0, za), new(a, y0 + h, za), new(b, y0 + h, zb), new(b, y0, zb));
                     else k.Quad(lace, new(b, y0, zb), new(b, y0 + h, zb), new(a, y0 + h, za), new(a, y0, za));
                 }
-            k.Box(wood, new Vector3(cx, y0 + h / 2, z - 0.05f), new Vector3(0.045f, h, 0.05f));
-            k.Box(wood, new Vector3(cx, y0 + h * 0.62f, z - 0.05f), new Vector3(w, 0.045f, 0.05f), null, 0);
+            foreach (float face in new[] { -0.05f, 0.05f })                              // dış ve iç kayıtlar
+            {
+                k.Box(wood, new Vector3(cx, y0 + h / 2, z + face), new Vector3(0.045f, h, 0.05f));
+                k.Box(wood, new Vector3(cx, y0 + h * 0.62f, z + face), new Vector3(w, 0.045f, 0.05f), null, 0);
+            }
+            // İçeriden görünen tül perde ve denizlik
+            const int folds = 14;
+            for (int i = 0; i < folds; i++)
+            {
+                if (i is > 4 and < 9) continue;
+                float a = cx - w * 0.56f + w * 1.12f * i / folds, b = cx - w * 0.56f + w * 1.12f * (i + 1) / folds, za = z + 0.17f + (i % 2) * 0.045f, zb = z + 0.17f + ((i + 1) % 2) * 0.045f;
+                k.Quad(lace, new(a, y0 - 0.12f, za), new(a, y0 + h + 0.1f, za), new(b, y0 + h + 0.1f, zb), new(b, y0 - 0.12f, zb));
+            }
+            k.Box(wood, new Vector3(cx, y0 + h + 0.12f, z + 0.2f), new Vector3(w * 1.25f, 0.035f, 0.035f), null, 0);
         }
 
         static void UpperFloor(MeshKit k, Spec s, float w, float d, float shift, float y, float h, Material outer, Material inner, Material wood, Material trim)

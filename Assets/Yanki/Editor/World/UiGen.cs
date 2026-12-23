@@ -182,6 +182,7 @@ namespace Yanki.EditorTools
         static void Subtitles(Transform root)
         {
             var r = Rect(root, "Altyazi", new(0.5f, 0), new(0.5f, 0), new(0, 118), new(1250, 150)); var f = Fade(r, false, 0.25f);
+            Img(Rect(r, "Golge", new(0.5f, 0.5f), new(0.5f, 0.5f), new(0, 26), new(1500, 330)), "fx_soft", new Color(0, 0, 0, 0.62f));
             var who = Text(Rect(r, "Kim", new(0.5f, 1), new(0.5f, 1), Vector2.zero, new(1250, 36)), "", sans, 25, Amber, TextAlignmentOptions.Center, 9);
             var line = Text(Rect(r, "Soz", new(0.5f, 1), new(0.5f, 1), new(0, -38), new(1250, 112)), "", serif, 37, Cream, TextAlignmentOptions.Top);
             Wire.Set(r.gameObject.AddComponent<SubtitleView>(), ("fade", f), ("speaker", who), ("line", line));

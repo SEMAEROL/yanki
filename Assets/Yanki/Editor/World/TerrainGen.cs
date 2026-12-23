@@ -107,7 +107,8 @@ namespace Yanki.EditorTools
             float cracked = Mathf.Clamp01(0.5f + Noise(x, z, 0.06f, 71f) * 1.3f) * Smooth(-0.6f, 0.3f, y);
             float gravel = Mathf.Clamp01(shore * 0.75f + Mathf.Clamp01(Noise(x, z, 0.11f, 81f) - 0.25f) * 1.3f);
             float puddle = Mathf.Clamp01(0.33f + Noise(x, z, 0.13f, 91f) * 0.42f + Noise(x, z, 0.4f, 95f) * 0.12f - (z > 40f ? 0.12f : 0f));
-            return new Color(cracked, gravel, street, puddle);
+            float flat = (1f - Smooth(56f, 68f, Mathf.Abs(x))) * (1f - Smooth(114f, 124f, z));   // yamaçta su birikmez, çamur çatlamaz
+            return new Color(cracked * flat, gravel * flat, street, puddle * flat);
         }
 
         // ------------------------------------------------------------------ üretim

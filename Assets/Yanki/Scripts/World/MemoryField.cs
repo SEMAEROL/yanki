@@ -17,7 +17,7 @@ namespace Yanki
 
         [Header("1971 ışığı")]
         [SerializeField, ColorUsage(false, true)] Color sunColor = new(1f, 0.73f, 0.44f);
-        [SerializeField] float sunNits = 26f;
+        [SerializeField] float sunNits = 21f;
         [SerializeField] Vector3 sunDirection = new(-0.55f, 0.62f, -0.56f);
         [Header("Sınır parıltısı")]
         [SerializeField] Color edgeColor = new(1f, 0.5f, 0.15f);

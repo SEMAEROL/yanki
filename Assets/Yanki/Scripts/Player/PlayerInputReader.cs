@@ -23,6 +23,7 @@ namespace Yanki
 
         void Awake()
         {
+            actions = Instantiate(actions);   // sahne yeniden yüklenince eski abonelikler ortak dosyada kalmasın
             map = actions.FindActionMap("Gameplay", true);
             move = map.FindAction("Move", true); look = map.FindAction("Look", true);
             run = map.FindAction("Run", true); crouch = map.FindAction("Crouch", true);
@@ -39,6 +40,7 @@ namespace Yanki
 
         void OnEnable() => map.Enable();
         void OnDisable() => map.Disable();
+        void OnDestroy() => Destroy(actions);
 
         static bool Active => GameManager.Instance.IsPlaying;
 

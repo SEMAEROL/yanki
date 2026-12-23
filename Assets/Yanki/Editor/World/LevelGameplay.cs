@@ -42,7 +42,7 @@ namespace Yanki.EditorTools
             var sparks = ActorGen.Particles(hook, "Kivilcim", ActorGen.UnlitGlow("Kivilcim", new Color(1f, 0.55f, 0.18f) * 60f, "fx_soft"), 0.03f, 1.1f, 2.2f, 0, 0.05f, true, false, 0.25f); var sm = sparks.main; sm.loop = false; sparks.emission.SetBursts(new[] { new ParticleSystem.Burst(0, 45), new ParticleSystem.Burst(0.25f, 30) });
             var dust = ActorGen.Particles(go.transform, "Polen", ActorGen.UnlitGlow("Polen", new Color(1f, 0.82f, 0.5f) * 16f, "fx_soft"), 0.028f, 7f, 0.25f, radius * 3.4f, radius * 0.72f, true); dust.transform.localPosition = Vector3.up * 2f; var ds = dust.shape; ds.scale = new Vector3(1, 0.22f, 1);
             var resp = Empty(go.transform, "Kayit noktasi", TerrainGen.At(x + Mathf.Sin(respawnYaw * Mathf.Deg2Rad) * 1.6f, z + Mathf.Cos(respawnYaw * Mathf.Deg2Rad) * 1.6f, 0.05f), respawnYaw);
-            return Wire.Set(go.AddComponent<LampPost>(), ("displayName", name), ("memoryRadius", radius), ("respawnPoint", resp), ("memoryCenter", center), ("flame", flame), ("sun", sun), ("flameCandela", 260f), ("sunCandela", 34f * dist * dist),
+            return Wire.Set(go.AddComponent<LampPost>(), ("displayName", name), ("memoryRadius", radius), ("respawnPoint", resp), ("memoryCenter", center), ("flame", flame), ("sun", sun), ("flameCandela", 260f), ("sunCandela", 27f * dist * dist),
                 ("glass", fr), ("sparks", sparks), ("dust", dust), ("audioSource", ActorGen.Source(go.transform, "Ses", Vector3.up * 2, 1f, 3, 40)), ("memoryAudio", ActorGen.Source(go.transform, "Hatira sesi", Vector3.up, 0.55f, radius * 0.35f, radius * 1.4f, true, StoryGen.Clip("Ambience/memory"))), ("igniteClip", StoryGen.Clip("Sfx/lamp_ignite")));
         }
 
@@ -98,7 +98,7 @@ namespace Yanki.EditorTools
                 for (int i = 1; i < n; i++) { float x = w * i / n; k.Tube(iron, new[] { new Vector3(x, 0.08f, 0), new Vector3(x, height + 0.05f, 0), new Vector3(x, height + 0.2f, 0) }, new[] { 0.013f, 0.013f, 0.002f }, 6); }
                 return k.Build("Kanat", root.transform, GameLayers.World, "landmarks");
             }
-            void Solid(GameObject l, float w) { var b = l.AddComponent<BoxCollider>(); b.center = new Vector3(w / 2, height / 2, 0); b.size = new Vector3(w, height, 0.1f); }
+            void Solid(GameObject l, float w) { var b = l.AddComponent<BoxCollider>(); b.center = new Vector3(w / 2, height / 2, 0); b.size = new Vector3(w, height, 0.1f); l.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true; }   // kapalıyken yolu NavMeshObstacle keser
             float lw = twoLeaves ? width / 2 : width;
             var a = Leaf(lw); a.transform.localPosition = new Vector3(-width / 2, 0, 0); Solid(a, lw);
             var ob = root.AddComponent<NavMeshObstacle>(); ob.shape = NavMeshObstacleShape.Box; ob.center = Vector3.up * height / 2; ob.size = new Vector3(width, height, 0.35f); ob.carving = true;
@@ -189,10 +189,10 @@ namespace Yanki.EditorTools
             var k = new MeshKit { Rng = new System.Random(5) }; var iron = Mats.Plain("MangalDemiri", new Color(0.1f, 0.09f, 0.08f), 0.4f, 0.8f); k.Tube(iron, new[] { new Vector3(0, 0.5f, 0), new Vector3(0, 0.62f, 0), new Vector3(0, 0.85f, 0) }, new[] { 0.28f, 0.42f, 0.55f }, 16); for (int i = 0; i < 4; i++) { float a = i * 1.571f + 0.6f; k.Beam(iron, new Vector3(Mathf.Cos(a) * 0.5f, 0, Mathf.Sin(a) * 0.5f), new Vector3(Mathf.Cos(a) * 0.36f, 0.6f, Mathf.Sin(a) * 0.36f), 0.05f, 0.05f); }
             var wood = Mats.Surface("bark_brown_02", Era.Always); for (int i = 0; i < 11; i++) { float a = i * 0.6f; k.Tube(wood, new[] { new Vector3(Mathf.Cos(a) * 0.4f, 0.7f, Mathf.Sin(a) * 0.4f), new Vector3(-Mathf.Cos(a) * 0.12f, 1.12f + i * 0.015f, -Mathf.Sin(a) * 0.12f) }, new[] { 0.05f, 0.04f }, 7, true); }
             var body = k.Build("Mangal", go.transform, GameLayers.World, "landmarks"); var c = body.AddComponent<CapsuleCollider>(); c.radius = 0.5f; c.height = 1.3f; c.center = Vector3.up * 0.6f; Touch(go, 1.1f, Vector3.up);
-            var fire = ActorGen.Particles(go.transform, "Ates", ActorGen.UnlitGlow("Ates", new Color(1f, 0.42f, 0.1f) * 34f, "fx_smoke"), 0.75f, 0.9f, 0.5f, 70, 0.3f, true, false, -0.32f); fire.transform.localPosition = Vector3.up;
-            var sp = ActorGen.Particles(fire.transform, "Kor", ActorGen.UnlitGlow("Kor", new Color(1f, 0.5f, 0.15f) * 80f, "fx_soft"), 0.05f, 2.6f, 2.4f, 26, 0.3f, true, false, -0.12f); sp.transform.localPosition = Vector3.up * 0.4f;
-            var light = LightingGen.Punctual(go.transform, "Isik", Vector3.up * 1.9f, new Color(1f, 0.58f, 0.25f), 6000, 90, true, 0, 1024, 0.8f);
-            return Wire.Set(go.AddComponent<TowerBeacon>(), ("fireLight", light), ("fire", fire), ("audioSource", ActorGen.Source(go.transform, "Ses", Vector3.up, 0.9f, 4, 60, true, StoryGen.Clip("Ambience/fire"))), ("igniteClip", StoryGen.Clip("Sfx/lamp_ignite")), ("candela", 5200f));
+            var fire = ActorGen.Particles(go.transform, "Ates", ActorGen.UnlitGlow("Ates", new Color(1f, 0.42f, 0.1f) * 7f, "fx_smoke"), 0.75f, 0.9f, 0.5f, 70, 0.3f, true, false, -0.32f); fire.transform.localPosition = Vector3.up;
+            var sp = ActorGen.Particles(fire.transform, "Kor", ActorGen.UnlitGlow("Kor", new Color(1f, 0.5f, 0.15f) * 24f, "fx_soft"), 0.05f, 2.6f, 2.4f, 26, 0.3f, true, false, -0.12f); sp.transform.localPosition = Vector3.up * 0.4f;
+            var light = LightingGen.Punctual(go.transform, "Isik", Vector3.up * 1.9f, new Color(1f, 0.58f, 0.25f), 420, 60, true, 0, 1024, 0.35f);
+            return Wire.Set(go.AddComponent<TowerBeacon>(), ("fireLight", light), ("fire", fire), ("audioSource", ActorGen.Source(go.transform, "Ses", Vector3.up, 0.9f, 4, 60, true, StoryGen.Clip("Ambience/fire"))), ("igniteClip", StoryGen.Clip("Sfx/lamp_ignite")), ("candela", 420f));
         }
 
         // ------------------------------------------------------------------ NPC'ler

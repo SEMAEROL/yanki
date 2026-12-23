@@ -24,6 +24,9 @@ namespace Yanki
 
         void Add(SubtitleSequence s)
         {
+            // Yeni sahne eskisinin bekleyen satırlarını atlar; ekrandaki satır yine de okunacak kadar kalır.
+            if (queue.Count > 0) queue.Clear();
+            until = Mathf.Min(until, Time.time + 1.6f);
             foreach (var l in s.lines) queue.Enqueue(l);
         }
 

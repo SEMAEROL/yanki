@@ -47,7 +47,9 @@ namespace Yanki
             if (HoldProgress < 1f) return;
             HoldProgress = 0f;
             waitRelease = true;
-            Current.Interact(this);
+            var used = Current;
+            Current = null;              // eşya bu karede yok olabilir; ipucu artık ona bakmasın
+            used.Interact(this);
         }
 
         IInteractable FindBest()
