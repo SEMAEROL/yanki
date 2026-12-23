@@ -1,0 +1,1 @@
+{"name":"Yanki","rootNamespace":"Yanki","references":["Unity.RenderPipelines.Core.Runtime","Unity.RenderPipelines.HighDefinition.Runtime","Unity.Cinemachine","Unity.AI.Navigation","Unity.InputSystem","Unity.TextMeshPro","UnityEngine.UI"],"autoReferenced":true}
