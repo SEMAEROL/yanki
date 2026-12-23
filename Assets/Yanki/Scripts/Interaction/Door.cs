@@ -16,29 +16,36 @@ namespace Yanki
         [SerializeField] AudioSource audioSource;
         [SerializeField] AudioClip openClip, lockedClip;
         [SerializeField] float noiseRadius = 9f;
-        [Tooltip("Yalnız jeneratörle açılan kapılar için kapalı bırakılır")] [SerializeField] bool usable = true;
+        [Tooltip("Elektrikli kapıyı oyuncu açamaz; denerse kilitli olduğunu öğrenir, jeneratör açar")] [SerializeField] bool electric;
+        [SerializeField] SubtitleSequence lockedLines;
+        [Tooltip("Kilitliyken kırmızı, açılınca yeşil yanan lamba (isteğe bağlı)")] [SerializeField] Renderer statusLamp;
+        [SerializeField] Light statusLight;
 
         public bool IsOpen { get; private set; }
         Quaternion closed, secondClosed;
-        float t;
+        float t, nextComment;
+
+        public bool IsLockedFor(PlayerInventory bag) => !IsOpen && (electric || !bag.HasKey(keyId));
 
         public string Prompt => "Kapıyı aç";
         public float HoldSeconds => 0.35f;
         public Vector3 PromptPoint => transform.position + Vector3.up * 1.2f;
-        public bool CanInteract(PlayerInteractor player) => usable && !IsOpen;
+        public bool CanInteract(PlayerInteractor player) => !IsOpen;
 
         void Awake()
         {
+            Status(new Color(1f, 0.08f, 0.03f));
             closed = hinge.localRotation;
             if (secondHinge) secondClosed = secondHinge.localRotation;
         }
 
         public void Interact(PlayerInteractor player)
         {
-            if (!player.Inventory.HasKey(keyId))
+            if (IsLockedFor(player.Inventory))
             {
                 audioSource.PlayOneShot(lockedClip);
                 GameEvents.RaiseToast(lockedText);
+                if (Time.time > nextComment) { nextComment = Time.time + 12f; GameEvents.RaiseSubtitle(lockedLines); }
                 NoiseSystem.Emit(transform.position, 5f, NoiseKind.Door, player);
                 return;
             }
@@ -51,7 +58,15 @@ namespace Yanki
             IsOpen = true;
             audioSource.PlayOneShot(openClip);
             if (obstacle) obstacle.enabled = false;
+            Status(new Color(0.1f, 1f, 0.25f));
+            GameEvents.RaiseProgress();
             NoiseSystem.Emit(transform.position, noiseRadius, NoiseKind.Door, this);
+        }
+
+        void Status(Color c)
+        {
+            if (statusLight) statusLight.color = c;
+            if (statusLamp) statusLamp.material.SetColor("_EmissiveColor", c * 40f);
         }
 
         void Update()

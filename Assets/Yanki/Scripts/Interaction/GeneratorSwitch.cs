@@ -10,6 +10,7 @@ namespace Yanki
         [SerializeField] Door gate;
         [SerializeField] AudioSource engine;
         [SerializeField] AudioClip stopClip;
+        [SerializeField] SubtitleSequence offLines;
         [SerializeField] float noiseRadius = 17f;
 
         bool off;
@@ -27,6 +28,7 @@ namespace Yanki
             foreach (var r in poweredLamps) r.material.SetColor("_EmissiveColor", Color.black);
             gate.Open();
             GameEvents.RaiseToast("Işıklar söndü. Yukarı mahallenin kapısı açıldı");
+            GameEvents.RaiseSubtitle(offLines);
             NoiseSystem.Emit(transform.position, noiseRadius, NoiseKind.Door, player);
         }
     }

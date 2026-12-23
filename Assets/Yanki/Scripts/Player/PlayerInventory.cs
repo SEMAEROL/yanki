@@ -33,7 +33,12 @@ namespace Yanki
             return true;
         }
 
-        public void AddKey(string id) => keys.Add(id);
+        public void AddKey(string id)
+        {
+            keys.Add(id);
+            GameEvents.RaiseProgress();
+        }
+
         public bool HasKey(string id) => string.IsNullOrEmpty(id) || keys.Contains(id);
 
         public void AddLetter(LetterData letter)

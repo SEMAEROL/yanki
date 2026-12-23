@@ -13,9 +13,10 @@ namespace Yanki
         [SerializeField] PlayerConfig config;
         [SerializeField] ObjectiveDirector objectives;
         [SerializeField] AudioSource voice;
-        [SerializeField] AudioClip callClip;
+        [SerializeField] SubtitleSequence calls;     // "Elif!", "Elif, neredesin?"
         [SerializeField] AudioSource reply;          // 3B kaynak: hedefin yönüne taşınır
-        [SerializeField] AudioClip replyClip;
+        [SerializeField] SubtitleSequence replies;   // Elif bulunana kadar uzaktan kendi sesi
+        [SerializeField] AudioClip lullaby;          // sonrasında yalnız ninnisi
         [SerializeField] EchoTrail trail;
         [SerializeField] float replyDistance = 11f;
 
@@ -50,11 +51,13 @@ namespace Yanki
             StartCoroutine(CallRoutine());
         }
 
+        static AudioClip Any(SubtitleSequence s) => s.lines[UnityEngine.Random.Range(0, s.lines.Length)].voice;
+
         IEnumerator CallRoutine()
         {
             Called?.Invoke();
             motor.SpeedScale = 0.35f;
-            voice.PlayOneShot(callClip);
+            voice.PlayOneShot(Any(calls));
             yield return new WaitForSeconds(0.35f);
             Vector3 origin = transform.position + Vector3.up * 1.4f;
             MemoryField.Instance.Pulse(origin, config.echoRadius);
@@ -66,7 +69,7 @@ namespace Yanki
             Vector3 target = objectives.CurrentTarget();
             Vector3 dir = target - origin;
             reply.transform.position = origin + Vector3.ClampMagnitude(dir, replyDistance);
-            reply.PlayOneShot(replyClip);
+            reply.PlayOneShot(objectives.ElifFound ? lullaby : Any(replies));
             trail.Play(origin + transform.forward * 1.2f, target);
         }
     }

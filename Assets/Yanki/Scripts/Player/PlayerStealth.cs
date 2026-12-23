@@ -15,12 +15,14 @@ namespace Yanki
         PlayerHealth health;
         LanternController lantern;
         Footsteps steps;
+        PlayerInventory inventory;
 
         public Vector3 ChestPosition => chest.position;
         public Vector3 HeadPosition => head.position;
         public PlayerMotor Motor => motor;
         public LanternController Lantern => lantern;
         public PlayerHealth Health => health;
+        public PlayerInventory Inventory => inventory;
         public bool Targetable => !health.IsDead && GameManager.Instance.IsPlaying;
 
         /// <summary>Görüş menzilini çarpan: karanlıkta eğilirken 0.5, fener açıkken 1.7.</summary>
@@ -42,6 +44,7 @@ namespace Yanki
             health = GetComponent<PlayerHealth>();
             lantern = GetComponent<LanternController>();
             steps = GetComponent<Footsteps>();
+            inventory = GetComponent<PlayerInventory>();
         }
 
         void OnEnable() { steps.Stepped += OnStep; motor.Landed += OnLand; }
