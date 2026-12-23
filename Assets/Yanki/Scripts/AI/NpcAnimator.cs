@@ -21,12 +21,14 @@ namespace Yanki
         public Vector3? LookAt { get; set; }
         /// <summary>Eller bu noktaya uzanır (yakalama).</summary>
         public Vector3? ReachFor { get; set; }
+        /// <summary>Sağ kol bu yönü gösterir.</summary>
+        public Vector3? PointAt { get; set; }
         /// <summary>Işıktan korunmak için kollarla yüzü kapatır.</summary>
         public bool ShieldFace { get; set; }
         public Animator Animator { get; private set; }
 
-        float look, reach, shield, speed;
-        Vector3 lookPoint, reachPoint;
+        float look, reach, shield, point, speed;
+        Vector3 lookPoint, reachPoint, pointDirection;
         bool inAction;
 
         void Awake() => Animator = GetComponent<Animator>();
@@ -39,6 +41,8 @@ namespace Yanki
             look = Mathf.MoveTowards(look, LookAt.HasValue ? lookWeight : 0f, Time.deltaTime * 2f);
             reach = Mathf.MoveTowards(reach, ReachFor.HasValue ? 1f : 0f, Time.deltaTime * 5f);
             shield = Mathf.MoveTowards(shield, ShieldFace ? 1f : 0f, Time.deltaTime * 4f);
+            point = Mathf.MoveTowards(point, PointAt.HasValue ? 1f : 0f, Time.deltaTime * 1.8f);
+            if (PointAt.HasValue) pointDirection = (PointAt.Value - transform.position - Vector3.up * 1.3f).normalized;
             if (LookAt.HasValue) lookPoint = Vector3.Lerp(lookPoint, LookAt.Value, 1f - Mathf.Exp(-8f * Time.deltaTime));
             if (ReachFor.HasValue) reachPoint = ReachFor.Value;
         }
@@ -72,6 +76,12 @@ namespace Yanki
                 {
                     target = head.position + transform.forward * 0.27f + transform.right * (0.10f * sign) + Vector3.up * (0.04f * sign);
                     w = shield * 0.9f;
+                }
+                else if (point > reach && side == 1)
+                {
+                    Vector3 shoulder = Animator.GetBoneTransform(HumanBodyBones.RightUpperArm).position;
+                    target = shoulder + pointDirection * 0.62f;
+                    w = Mathf.SmoothStep(0f, 1f, point);
                 }
                 else if (lanternArm && side == 1 && !inAction && reach < 0.1f)
                 {
