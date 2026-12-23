@@ -132,9 +132,9 @@ namespace Yanki.EditorTools
         public static Speaker Mouth(GameObject go, GameObject body, string name, float height, float max = 34f, float spatial = 1f)
         {
             var all = body.GetComponentsInChildren<Transform>(true);
-            Transform B(string n) => all.FirstOrDefault(t => t.name == "Bip01 " + n);
+            Transform B(string n) => all.FirstOrDefault(t => t.name.StartsWith("Bip0") && t.name.EndsWith(" " + n));     // çocuk iskeleti "Bip02" diye başlar
             return Wire.Set(go.AddComponent<Speaker>(), ("speakerName", name), ("source", Source(go.transform, "Konusma", Vector3.up * height, 1f, 3.5f, max, false, null, spatial)),
-                ("jaw", B("MJaw")), ("lids", new[] { B("REyeBlinkTop"), B("LEyeBlinkTop") }.Where(t => t).ToArray()));
+                ("jaw", B("MJaw")), ("lids", new[] { B("REyeBlinkTop"), B("LEyeBlinkTop") }.Where(t => t).ToArray()), ("lowerLids", new[] { B("REyeBlinkBottom"), B("LEyeBlinkBottom") }.Where(t => t).ToArray()));
         }
 
         /// <summary>Kısa laflar ve başının üstündeki konuşma balonu. <paramref name="polite"/>: hikâye anlatılırken susan havuzlar.</summary>

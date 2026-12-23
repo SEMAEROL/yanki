@@ -42,7 +42,7 @@ namespace Yanki
             bool behind = v.z < 0f;
             Vector2 p = new Vector2(v.x - 0.5f, v.y - 0.5f) * (behind ? -1f : 1f);
             if (behind) p = p.normalized * 2f;
-            Vector2 limit = new(0.44f, 0.33f);
+            Vector2 limit = new(0.44f, p.y > 0f ? 0.24f : 0.33f);          // üstte bildirim yazısının altında kalır
             bool inside = !behind && Mathf.Abs(p.x) < limit.x && Mathf.Abs(p.y) < limit.y;
             if (!inside) p *= Mathf.Min(limit.x / Mathf.Max(0.001f, Mathf.Abs(p.x)), limit.y / Mathf.Max(0.001f, Mathf.Abs(p.y)));
             ((RectTransform)transform).anchoredPosition = p * canvas.rect.size;

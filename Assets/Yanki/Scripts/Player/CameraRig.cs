@@ -50,6 +50,27 @@ namespace Yanki
             float f = thrower.Aiming ? aimFov : motor.Running ? runFov : fov;
             follow.CameraDistance = Mathf.Lerp(follow.CameraDistance, d, k);
             cam.Lens.FieldOfView = Mathf.Lerp(cam.Lens.FieldOfView, f, k);
+            KeepPlayerVisible();
+        }
+
+        /// <summary>Kamera ile Defne'nin arasına giren karakteri gizler. Duvarı engel çözücü hallediyor, yürüyen biri ise görüşü kapatabiliyordu.</summary>
+        void KeepPlayerVisible()
+        {
+            Vector3 eye = Camera.main.transform.position, line = transform.position - eye;
+            line.y = 0f;
+            float length = line.magnitude;
+            Vector3 dir = line / Mathf.Max(0.01f, length);
+            bool playing = GameManager.Instance.IsPlaying;          // ara sahnede kamera başka yere bakar
+            foreach (var npc in NpcBrain.All)
+            {
+                Vector3 to = npc.transform.position - eye;
+                bool sameFloor = to.y < 0.5f && to.y > -3.2f;
+                to.y = 0f;
+                float along = Vector3.Dot(to, dir), aside = Vector3.Cross(dir, to).magnitude;
+                // Çıkış sınırı girişten geniş: sınırda duran biri yanıp sönmesin
+                bool between = along > -0.3f && along < length - 0.5f && aside < (npc.SeenThrough ? 0.65f : 0.45f);
+                npc.SeeThrough(playing && sameFloor && between);
+            }
         }
     }
 }

@@ -43,7 +43,7 @@ namespace Yanki
             waitUntil = Time.time + Random.Range(2.5f, 5f);
             bool radio = Random.value < 0.5f;
             g.Body.PlayAction(radio ? "Radio" : "LookAround");
-            if (radio) g.Barks.Say("telsiz", 0.8f, 2f);
+            if (radio) g.Barks.Say("telsiz", 0.8f, 0.8f);
         }
 
         public override void Exit() => g.Body.StopAction();

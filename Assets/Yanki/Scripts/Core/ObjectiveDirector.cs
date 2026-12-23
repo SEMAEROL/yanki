@@ -27,6 +27,7 @@ namespace Yanki
         [SerializeField] TowerBeacon beacon;
         [SerializeField] string findElifText = "Elif'in ninnisini izle, onu okulda bul";
         [SerializeField] string findElifHow = "Kahvenin arkasındaki yolun sonunda. Demir kapıyı anahtarla aç";
+        [SerializeField] string findElifInside = "Okuldasın. Ninninin geldiği yere yürü";
         [SerializeField] string reunionText = "Köyün bütün lambaları yandı";
         [SerializeField] string reunionHow = "Ninenle Elif'i dinle. Sonra saat kulesine çıkacaksın";
         [SerializeField] ElifBrain elif;
@@ -103,7 +104,7 @@ namespace Yanki
         {
             if (finale) return Two(finaleText, finaleHow);
             if (Blocked) return Two(steps[Step].unlockObjective, steps[Step].unlockHow);
-            if (LookingForElif) return Two(findElifText, findElifHow);
+            if (LookingForElif) return Two(findElifText, steps[^1].gate.IsOpen ? findElifInside : findElifHow);
             return Step < 0 ? Two(reunionText, reunionHow) : Two(steps[Step].objective, steps[Step].how);
         }
 

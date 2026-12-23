@@ -15,15 +15,15 @@ namespace Yanki
         [SerializeField] string speakerName;
         [SerializeField] AudioSource source;
         [SerializeField] Transform jaw;
-        [SerializeField] Transform[] lids;
-        [SerializeField] Vector3 jawAxis = Vector3.forward;
-        [SerializeField] float jawAngle = 11f;
-        [SerializeField] float lidAngle = 22f;
+        [Tooltip("Üst kapaklar ve aynı sırayla altlarındaki kapaklar; göz, üst kapak alttakine inince kapanır")]
+        [SerializeField] Transform[] lids, lowerLids;
+        [SerializeField] Vector3 jawAxis = Vector3.back;
+        [SerializeField] float jawAngle = 8.5f;
 
         readonly float[] samples = new float[256];
         float open, loudest = 0.05f, nextBlink, blink, spatial;
         Quaternion jawRest;
-        Quaternion[] lidRest;
+        Vector3[] lidOpen, lidShut;
 
         public bool Talking => source.isPlaying;
         public float PlayerDistance => Vector3.Distance(transform.position, PlayerStealth.Instance.transform.position);
@@ -32,7 +32,10 @@ namespace Yanki
         {
             spatial = source.spatialBlend;
             if (jaw) jawRest = jaw.localRotation;
-            lidRest = System.Array.ConvertAll(lids ?? new Transform[0], l => l.localRotation);
+            lids ??= new Transform[0];
+            lidOpen = System.Array.ConvertAll(lids, l => l.localPosition);
+            lidShut = new Vector3[lids.Length];
+            for (int i = 0; i < lids.Length; i++) lidShut[i] = lids[i].parent.InverseTransformPoint(lowerLids[i].position);
         }
 
         void OnEnable() => all.Add(this);
@@ -79,11 +82,11 @@ namespace Yanki
             open = Mathf.Lerp(open, target, 1f - Mathf.Exp(-22f * Time.deltaTime));
             if (jaw) jaw.localRotation = jawRest * Quaternion.AngleAxis(jawAngle * open, jawAxis);
 
-            if (lidRest.Length == 0) return;
+            if (lids.Length == 0) return;
             if (Time.time > nextBlink) { nextBlink = Time.time + Random.Range(2.2f, 5.5f); blink = 1f; }
             blink = Mathf.MoveTowards(blink, 0f, Time.deltaTime * 6f);
             float close = Mathf.Sin(blink * Mathf.PI);
-            for (int i = 0; i < lids.Length; i++) lids[i].localRotation = lidRest[i] * Quaternion.AngleAxis(lidAngle * close, jawAxis);
+            for (int i = 0; i < lids.Length; i++) lids[i].localPosition = Vector3.Lerp(lidOpen[i], lidShut[i], close);
         }
     }
 }

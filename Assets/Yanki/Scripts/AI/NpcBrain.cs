@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 namespace Yanki
 {
@@ -34,6 +35,23 @@ namespace Yanki
         public Vector3 HomePosition { get; private set; }
         public Quaternion HomeRotation { get; private set; }
         protected static PlayerStealth Player => PlayerStealth.Instance;
+
+        Renderer[] parts;
+        ShadowCastingMode[] partShadows;
+        /// <summary>Kamera ile Defne'nin arasındayken görünmez; gölgesi yerde kalır.</summary>
+        public bool SeenThrough { get; private set; }
+
+        public void SeeThrough(bool on)
+        {
+            if (on == SeenThrough) return;
+            SeenThrough = on;
+            if (parts == null)
+            {
+                parts = GetComponentsInChildren<Renderer>(true);
+                partShadows = System.Array.ConvertAll(parts, p => p.shadowCastingMode);
+            }
+            for (int i = 0; i < parts.Length; i++) if (parts[i]) parts[i].shadowCastingMode = on ? ShadowCastingMode.ShadowsOnly : partShadows[i];
+        }
 
         protected virtual void Awake()
         {

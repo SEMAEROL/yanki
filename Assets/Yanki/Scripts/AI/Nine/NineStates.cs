@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace Yanki
 {
@@ -9,13 +10,24 @@ namespace Yanki
         protected float Elapsed => n.Machine.TimeInState;
         protected static PlayerStealth Player => PlayerStealth.Instance;
 
+        /// <summary>Kameranın gördüğü yerde, Defne'nin karşısında bir nokta. Nine ekranın dışında konuşmaya başlamasın.</summary>
+        protected Vector3 InView(float distance)
+        {
+            Vector3 ahead = Camera.main.transform.forward; ahead.y = 0f; ahead.Normalize();
+            Vector3 here = n.transform.position - Player.transform.position;
+            float side = Vector3.Dot(Vector3.Cross(Vector3.up, ahead), here) >= 0f ? 1f : -1f;          // hangi yandan geliyorsa o yanda durur
+            Vector3 p = n.InsideLight(Player.transform.position + Quaternion.Euler(0f, 24f * side, 0f) * ahead * distance);
+            return NavMesh.SamplePosition(p, out var hit, 1.2f, NavMesh.AllAreas) ? hit.position : n.transform.position;
+        }
+
         /// <summary>Defne'ye döner; o uzaklaşırsa ışığın sınırına kadar peşinden gelir.</summary>
         protected bool StayWithPlayer(float distance)
         {
             n.Body.LookAt = Player.HeadPosition;
             Vector3 toPlayer = Player.transform.position - n.transform.position; toPlayer.y = 0f;
             Vector3 want = n.InsideLight(Player.transform.position - toPlayer.normalized * distance);
-            if (toPlayer.magnitude > distance + 1.4f && Vector3.Distance(want, n.transform.position) > 0.8f)
+            Vector3 gap = want - n.transform.position; gap.y = 0f;
+            if (toPlayer.magnitude > distance + 1.4f && gap.magnitude > 1.1f)
             {
                 n.GoTo(want, toPlayer.magnitude > 6f ? n.Config.investigateSpeed : n.Config.walkSpeed);
                 return false;
@@ -34,15 +46,23 @@ namespace Yanki
         public override void Tick() => n.Halt();
     }
 
-    /// <summary>Işık açılınca Defne'nin yanına yürür.</summary>
+    /// <summary>Işık açılınca Defne'nin karşısına, ekranda görüneceği yere yürür.</summary>
     public class NineArrive : NineState
     {
+        Vector3 spot;
+        float nextLook;
         public NineArrive(NineBrain b) : base(b) { }
         public override void Tick()
         {
             if (Elapsed < 1.2f) { n.Halt(); n.Face(Player.transform.position, 90f); return; }
-            bool there = StayWithPlayer(2.1f);
-            if ((there && Elapsed > 5f) || Elapsed > 9f) n.Machine.Change(new NineTell(n, n.Tale));
+            // Hedef yarım saniyede bir yenilenir: Defne dönerse Nine de yolunu değiştirir
+            if (Time.time > nextLook) { nextLook = Time.time + 0.5f; spot = InView(2.4f); }
+            n.Body.LookAt = Player.HeadPosition;
+            bool there = Vector3.Distance(n.transform.position, spot) < 0.5f || Elapsed > 11f;
+            if (!there) { n.GoTo(spot, n.PlayerDistance > 6f ? n.Config.investigateSpeed : n.Config.walkSpeed); return; }
+            n.Halt();
+            n.Face(Player.transform.position, 160f);
+            if (Elapsed > 5f) n.Machine.Change(new NineTell(n, n.Tale));
         }
     }
 
@@ -139,6 +159,8 @@ namespace Yanki
     public class NineReunion : NineState
     {
         bool speaking;
+        Vector3 spot;
+        float nextLook, together = -1f;
         public NineReunion(NineBrain b) : base(b) { }
 
         public override void Tick()
@@ -147,12 +169,22 @@ namespace Yanki
             if (!elif.Found) { n.Halt(); n.Face(elif.transform.position, 90f); return; }     // Elif bulunana dek okula bakar
             if (!speaking)
             {
+                // Nine oyuncunun gördüğü bir yere koşar, Elif de ona
+                if (Time.time > nextLook && together < 0f) { nextLook = Time.time + 0.5f; spot = InView(3.6f); }
                 elif.Meet(n.transform);
                 n.Body.LookAt = elif.transform.position + Vector3.up * 1.1f;
-                bool close = Vector3.Distance(n.transform.position, elif.transform.position) < 1.35f;
-                if (!close && Elapsed < 14f)
+                bool there = Vector3.Distance(n.transform.position, spot) < 0.7f, close = Vector3.Distance(n.transform.position, elif.transform.position) < 1.35f;
+                if (together < 0f && !(there && close) && Elapsed < 14f)
                 {
-                    n.GoTo(n.InsideLight(elif.transform.position), n.Config.investigateSpeed, 0.95f);
+                    if (there) { n.Halt(); n.Face(elif.transform.position, 200f); } else n.GoTo(spot, n.Config.investigateSpeed);
+                    return;
+                }
+                if (together < 0f) together = Time.time;
+                if (Time.time - together < 1.6f || Elapsed < 4.5f)            // önce sarılırlar; o sırada ışığa çağrılan köylülerin sesi biter
+                {
+                    n.Halt();
+                    n.Face(elif.transform.position, 200f);
+                    n.Body.ReachFor = elif.transform.position + Vector3.up * 0.95f;
                     return;
                 }
                 speaking = true;
