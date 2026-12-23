@@ -133,6 +133,8 @@ stateDiagram-v2
 
 `AI/StuckRecovery.cs` 0,8 saniyede bir bakar: NPC yürümek istiyor ama ilerlememişse önce yolu yeniden hesaplar, sonra yana kayar, en son en yakın boş noktaya alınır. `Recoveries` sayacı kaç kez gerektiğini gösterir.
 
+**Sahnede kapalı ajanlar:** `NavMeshAgent` bileşenleri sahneye kapalı kaydedilir, `NpcBrain.Start` onları açar. Sebebi Windows sürümünde görülen bir hataydı: ajanlar NavMesh yüklenmeden uyanıyor, yere bağlanamıyor ve bütün NPC'ler duruyordu. Unity içinde bu sorun görünmez, yalnız build'de ortaya çıkar.
+
 `AI/NpcAnimator.cs` yürüyüş karışımına (blend tree) istenen hızı değil, `agent.velocity` ile **gerçek** hızı verir. Ayakların kaymaması bundandır. Uzanma ve yüz kapama hareketleri hazır animasyon değildir, `OnAnimatorIK` içinde ters kinematikle yapılır.
 
 ## 4. Oyuncu
@@ -151,7 +153,7 @@ Sahnede köyün iki hâli de üst üste durur: yıkık bugün ve sağlam 1971. H
 1. `World/MemoryField.cs` yanan lambaların konumunu ve yarıçapını tutar, her karede `Shader.SetGlobalVectorArray` ile bütün shader'lara gönderir.
 2. `Shaders/YankiMemory.hlsl` pikselin en yakın küreye uzaklığını hesaplar. İçerideyse bugünün yüzeyini, dışarıdaysa 1971'in yüzeyini siler (`clip`). Sınırdaki turuncu parıltı aynı uzaklıktan gelir, dalgalı kenar gürültü eklemekle oluşur.
 3. `World/TimeSolid.cs` fiziği buna uydurur. Köprünün orta açıklığının çarpışması yalnız hatıranın içindeyken açılır. `NavMeshObstacle` da aynı anda kalkar, NPC'ler köprüyü o zaman kullanabilir.
-4. `World/PastObject.cs` hiçbir kürenin değmediği 1971 nesnelerinin çizimini kapatır. Performans için gereklidir.
+4. `World/PastObject.cs`, hiçbir kürenin değmediği 1971 nesnelerinin çizimini kapatır. Performans için gereklidir.
 
 ## 6. Su, dere ve fizik
 
@@ -179,6 +181,10 @@ Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Ya
 **`CharacterController` neden, `Rigidbody` neden değil?** Üçüncü şahıs yürüyüşünde anında tepki ve yokuş denetimi istenir. Fizik gerektiren nesneler (taş, eşyalar) Rigidbody kullanır.
 
 **NPC takılırsa ne olur?** `StuckRecovery` üç aşamalı kurtarma yapar (bölüm 3.7).
+
+**Kare hızını nasıl ölçtün?** `YANKI.exe -benchmark` ile oyun köyü kendi kendine gezer, her lambanın önceki ve sonraki kare sürelerini `benchmark.txt` dosyasına yazar (`Core/Benchmark.cs`). Dosya `%USERPROFILE%\AppData\LocalLow\CSE4213\YANKI` klasöründedir. Sunumdan önce Unity'nin Profiler penceresiyle de bir kez bak: Window > Analysis > Profiler.
+
+**İlk lamba yanınca neden takılmıyor?** 1971 nesneleri oyun açılırken altı kare boyunca görünmez biçimde çizdirilir, ekran kartı doku ve gölgelendiricileri o sırada yükler (`MemoryField.Update`).
 
 **Performans için ne yaptın?** 1971 nesneleri yalnız gerektiğinde çizilir, görme denetimi her karede değil saniyede on kez yapılır, ses taraması ayırmasız çalışır, görüntü kalitesi menüden üç kademeli ayarlanır.
 

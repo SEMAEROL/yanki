@@ -4,7 +4,7 @@
 
 1971'de baraj suyu altında kalan Yankı köyü, su bir geceliğine çekilince ortaya çıkar. Defne, ninesinin son isteği için köye iner: beş lambayı yakacak, elli yıldır orada bekleyen küçük Elif'i bulacak ve su geri gelmeden saat kulesine çıkacaktır. Yanan her lambanın çevresinde dünya 1971'e döner: evler onarılır, ot biter, güneş açar.
 
-Üçüncü şahıs gizlilik ve keşif oyunu. Bir oynanış yaklaşık 8–12 dakika sürer.
+Üçüncü şahıs gizlilik ve keşif oyunu. Yolu bilen biri yaklaşık 6 dakikada bitirir; ilk oynayışta 8–12 dakika sürmesi beklenir.
 
 ## Çalıştırma
 
@@ -58,7 +58,17 @@ Denge sayıları kod değişmeden Inspector'dan ayarlanır: `Assets/Yanki/Data/`
 
 ## Performans
 
-<!--PERF-->
+Windows sürümü, 1920×1080, varsayılan kalite, RTX 3060 Laptop (6 GB) ve i7-12700H ile ölçüldü. Ölçümü oyunun kendisi yapar: `YANKI.exe -benchmark`.
+
+| Yer | Ortalama | En yavaş %1 |
+|---|---|---|
+| Ana menü | 121 fps | 93 fps |
+| Beş lamba, gece | 142–167 fps | 58–116 fps |
+| Beş lamba, 1971 görünümü | 120–159 fps | 70–124 fps |
+
+- En uzun tek kare, ilk lamba yandığı anda 135 ms'dir. Diğer duraklarda 35 ms'yi geçmez.
+- En yüksek bellek kullanımı yaklaşık 1,1 GB'tır.
+- Aynı ölçümde 22 NPC'nin tamamı NavMesh üzerindeydi, takılan olmadı ve günlükte hata çıkmadı.
 
 ## Yapay zekâ kullanımı
 
