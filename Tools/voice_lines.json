@@ -1,0 +1,804 @@
+{
+    "lines": [
+        {
+            "id": "Giris_0",
+            "voice": "riza",
+            "text": "Kırk yıldır bu gölde kürek çekerim. Dibini ilk kez görüyorum."
+        },
+        {
+            "id": "Giris_1",
+            "voice": "riza",
+            "text": "Barajı bir geceliğine boşalttılar. Sabaha kapaklar kapanır, köy yine suya gömülür."
+        },
+        {
+            "id": "Giris_2",
+            "voice": "defne",
+            "text": "Bir gece yeter. Ninem giderken tek bir şey söyledi: \"Elif'i bul. Beş lambayı yak, yolu görsün.\""
+        },
+        {
+            "id": "Riza1_0",
+            "voice": "riza",
+            "text": "İskelenin lambasını yak kızım. Bu köyde lambası yanan evin kapısı açıktır derlerdi."
+        },
+        {
+            "id": "Riza2_0",
+            "voice": "riza",
+            "text": "Suskun derler onlara. Gözleri görmez ama kulakları keskindir. Eğilerek yürü."
+        },
+        {
+            "id": "Riza2_1",
+            "voice": "riza",
+            "text": "Fenerden de çekinirler. Ama uzun süre değil."
+        },
+        {
+            "id": "Riza3_0",
+            "voice": "riza",
+            "text": "Yukarıda baraj bekçileri var. Seni duymasalar da fenerini görürler."
+        },
+        {
+            "id": "Riza3_1",
+            "voice": "riza",
+            "text": "Kampta bir jeneratör çalıştırıyorlar. Yukarı mahallenin kapısını onunla kilitlediler."
+        },
+        {
+            "id": "Riza4_0",
+            "voice": "riza",
+            "text": "Ben buradayım. Sular yükselirse saat kulesine bak. Seni oradan alırım."
+        },
+        {
+            "id": "Lamba1_0",
+            "voice": "defne",
+            "text": "Güneş... Çiçekler... Burası 1971."
+        },
+        {
+            "id": "Lamba2_0",
+            "voice": "defne",
+            "text": "Köprü yerinde! Geçmişte sağlamsa, şimdi de taşır beni."
+        },
+        {
+            "id": "Lamba3_0",
+            "voice": "defne",
+            "text": "Bana saldıranlar... Çınarın altında çay içiyorlar."
+        },
+        {
+            "id": "Lamba4_0",
+            "voice": "defne",
+            "text": "Ninemin evi. Çıkrığı hâlâ pencerenin önünde."
+        },
+        {
+            "id": "Nine1_0",
+            "voice": "nine70",
+            "text": "Defne'm... Lambayı yaktın demek."
+        },
+        {
+            "id": "Nine1_1",
+            "voice": "defne",
+            "text": "Nine? Ama sen... Biz seni geçen ay toprağa verdik."
+        },
+        {
+            "id": "Nine1_2",
+            "voice": "nine70",
+            "text": "Verdiniz yavrum, doğru. Ama burası 1971. Burada daha kimse ölmedi."
+        },
+        {
+            "id": "Nine1_3",
+            "voice": "nine70",
+            "text": "Bu köyü suya verdiler. Baraj dediler, bir gecede kapattılar kapakları."
+        },
+        {
+            "id": "Nine1_4",
+            "voice": "nine70",
+            "text": "Kardeşim Elif içeride kaldı. Dokuz yaşındaydı. Elli yıldır birinin onu çağırmasını bekliyor."
+        },
+        {
+            "id": "Nine1_5",
+            "voice": "nine70",
+            "text": "Işık nerede biterse ben de orada biterim. Sen ışıktan ışığa yürü. Köprüde beni bul."
+        },
+        {
+            "id": "Nine1_6",
+            "voice": "nine70",
+            "text": "Yolunu şaşırırsan seslen. Köy sana cevap verir."
+        },
+        {
+            "id": "Nine1Ipucu_0",
+            "voice": "nine70",
+            "text": "Köprü yukarıda, dere yatağının üstünde. Yolu izle, lambası orada."
+        },
+        {
+            "id": "Nine1Ipucu_1",
+            "voice": "nine70",
+            "text": "Çamurdakilerin yanından eğilerek geç. Görmezler ama duyarlar."
+        },
+        {
+            "id": "Nine2_0",
+            "voice": "nine55",
+            "text": "Yerinde ya. Bu köprüden gelin de geçirdik, cenaze de."
+        },
+        {
+            "id": "Nine2_1",
+            "voice": "defne",
+            "text": "Nine... Saçların. Gençleşmişsin."
+        },
+        {
+            "id": "Nine2_2",
+            "voice": "nine55",
+            "text": "Elif'e yaklaştıkça, onun beni bıraktığı yaşa dönüyorum."
+        },
+        {
+            "id": "Nine2_3",
+            "voice": "nine55",
+            "text": "Karanlıkta gezenler var ya, hani Suskunlar... Onlar bizim komşularımızdı."
+        },
+        {
+            "id": "Nine2_4",
+            "voice": "nine55",
+            "text": "Adlarını anan kalmayınca sesleri de gitti. Korkarsan kork, ama kızma onlara."
+        },
+        {
+            "id": "Nine2_5",
+            "voice": "nine55",
+            "text": "Köprüyü geç, sokağı izle. Meydanda, çınarın altında beklerim seni."
+        },
+        {
+            "id": "Nine2Ipucu_0",
+            "voice": "nine55",
+            "text": "Köprüyü geç, sokaktan yukarı yürü. Meydandaki lambayı yak."
+        },
+        {
+            "id": "Nine2Ipucu_1",
+            "voice": "nine55",
+            "text": "Işık değen komşu sana dokunmaz. Lambayı yak, onları da kurtar."
+        },
+        {
+            "id": "Nine3_0",
+            "voice": "nine35",
+            "text": "Canavar değiller Defne. Yalnızca unutulmuşlar."
+        },
+        {
+            "id": "Nine3_1",
+            "voice": "nine35",
+            "text": "O sabah çan üç kere çaldı. Herkes kamyonlara koştu."
+        },
+        {
+            "id": "Nine3_2",
+            "voice": "nine35",
+            "text": "Ben Elif'i okulda sandım. Okuldakiler benim yanımda sandı. Kamyon kalkınca saydık. Bir kişi eksiktik."
+        },
+        {
+            "id": "Nine3_3",
+            "voice": "defne",
+            "text": "Bunu bize hiç anlatmadın."
+        },
+        {
+            "id": "Nine3_4",
+            "voice": "nine35",
+            "text": "Anlatamadım. İnsan bazı şeyleri ancak ışıkta söyleyebiliyor."
+        },
+        {
+            "id": "Nine3_5",
+            "voice": "nine35",
+            "text": "Evim yukarı mahallede. Ama bekçiler kapıyı elektrikle kilitledi."
+        },
+        {
+            "id": "Nine3_6",
+            "voice": "nine35",
+            "text": "Projektörlerin orada bir jeneratör var. Ampullü kabloyu izle, onu sustur. Kapı kendiliğinden açılır."
+        },
+        {
+            "id": "Nine3_7",
+            "voice": "nine35",
+            "text": "Fenerini söndür, eğil. Bekçiler ışığı uzaktan görür."
+        },
+        {
+            "id": "Nine3Jenerator_0",
+            "voice": "nine35",
+            "text": "Jeneratör bekçi kampında, projektörlerin arkasında. Ampullü kabloyu izle, seni oraya götürür."
+        },
+        {
+            "id": "Nine3Ipucu_0",
+            "voice": "nine35",
+            "text": "Kapı açıldı! Evim yukarıda, solda. Kapısında fener yanan ev."
+        },
+        {
+            "id": "Nine4_0",
+            "voice": "nine19",
+            "text": "Evime hoş geldin Defne. Kusura bakma, biraz su almış."
+        },
+        {
+            "id": "Nine4_1",
+            "voice": "defne",
+            "text": "Nine? Sen... Benim yaşımdasın."
+        },
+        {
+            "id": "Nine4_2",
+            "voice": "nine19",
+            "text": "On dokuzundayım. Bak hele, sen bana benziyorsun kız."
+        },
+        {
+            "id": "Nine4_3",
+            "voice": "nine19",
+            "text": "O gün geri döndüm. Su bahçeye gelmişti. Elif diye bağırdım. Bir tek dağ cevap verdi."
+        },
+        {
+            "id": "Nine4_4",
+            "voice": "nine19",
+            "text": "Meğer defterini almaya okula dönmüş. Kapıyı da üstüne kilitlemişler."
+        },
+        {
+            "id": "Nine4_5",
+            "voice": "nine19",
+            "text": "Okulun anahtarı evde, masanın üstünde. Elli yıl sakladım. Elim bir kere bile varmadı."
+        },
+        {
+            "id": "Nine4_6",
+            "voice": "nine19",
+            "text": "Al onu, okula git. Elif'e de ki: Ablan seni bırakmadı. Her gece saydı."
+        },
+        {
+            "id": "Nine4Anahtar_0",
+            "voice": "nine19",
+            "text": "Anahtar içeride, masanın üstünde. Mektubumun yanında."
+        },
+        {
+            "id": "Nine4Ipucu_0",
+            "voice": "nine19",
+            "text": "Okul, kahvenin arkasındaki yolun sonunda. Demir kapıyı anahtarla aç. Ninnisini duyarsın zaten."
+        },
+        {
+            "id": "Nine5_0",
+            "voice": "elif",
+            "text": "Abla!"
+        },
+        {
+            "id": "Nine5_1",
+            "voice": "nine19",
+            "text": "Elif! Elif'im... Geç kaldım. Çok geç kaldım."
+        },
+        {
+            "id": "Nine5_2",
+            "voice": "elif",
+            "text": "Geç kalmadın ki. Zil daha yeni çaldı."
+        },
+        {
+            "id": "Nine5_3",
+            "voice": "nine19",
+            "text": "O sabah saçını bile örmemiştim."
+        },
+        {
+            "id": "Nine5_4",
+            "voice": "elif",
+            "text": "Defterimi aldım bak. Hepsini yazdım."
+        },
+        {
+            "id": "Nine5_5",
+            "voice": "nine19",
+            "text": "Defne, onu yukarı çıkar. Suyun yetişemeyeceği yere. Bu sefer kimse geride kalmasın."
+        },
+        {
+            "id": "Nine5Ipucu_0",
+            "voice": "nine19",
+            "text": "Saat kulesine çıkın. Tepesinde bir ateş yeri var. Işığı gören eve döner."
+        },
+        {
+            "id": "Kopru_0",
+            "voice": "defne",
+            "text": "Köprü yıkılmış. Karşıya geçemem."
+        },
+        {
+            "id": "Kopru_1",
+            "voice": "defne",
+            "text": "Şurada bir lamba var. 1971'de bu köprü sağlamdı."
+        },
+        {
+            "id": "Camur_0",
+            "voice": "defne",
+            "text": "Çamurda diz çökmüş biri var. Kıpırdamıyor."
+        },
+        {
+            "id": "Camur_1",
+            "voice": "defne",
+            "text": "Sessiz olmalıyım."
+        },
+        {
+            "id": "Kamp_0",
+            "voice": "telsiz",
+            "text": "Merkez, jeneratör tamam. Yukarı mahallenin kapısı elektrikle kilitli."
+        },
+        {
+            "id": "Kamp_1",
+            "voice": "defne",
+            "text": "Jeneratörü kapatırsam kapı açılır."
+        },
+        {
+            "id": "KapiKilitli_0",
+            "voice": "defne",
+            "text": "Kilitli. Şu ampullü kablo bekçi kampına gidiyor."
+        },
+        {
+            "id": "KapiKilitli_1",
+            "voice": "defne",
+            "text": "Orada bir jeneratör olmalı. Kapatırsam kapı açılır."
+        },
+        {
+            "id": "JeneratorSustu_0",
+            "voice": "defne",
+            "text": "Sustu. Kapının kilidi düştü. Şimdi ninemin evine."
+        },
+        {
+            "id": "AnahtarBulundu_0",
+            "voice": "defne",
+            "text": "Okulun anahtarı. Dayan Elif, geliyorum."
+        },
+        {
+            "id": "Seslen_0",
+            "voice": "defne",
+            "text": "Elif!"
+        },
+        {
+            "id": "Seslen_1",
+            "voice": "defne",
+            "text": "Elif! Neredesin?"
+        },
+        {
+            "id": "Seslen_2",
+            "voice": "defne",
+            "text": "Elif! Ses ver!"
+        },
+        {
+            "id": "Cevap_0",
+            "voice": "elif",
+            "text": "Abla!"
+        },
+        {
+            "id": "Cevap_1",
+            "voice": "elif",
+            "text": "Buradayım!"
+        },
+        {
+            "id": "Cevap_2",
+            "voice": "elif",
+            "text": "Abla, buradayım!"
+        },
+        {
+            "id": "ElifBulundu_0",
+            "voice": "elif",
+            "text": "Abla? Sen... Ablama benziyorsun."
+        },
+        {
+            "id": "ElifBulundu_1",
+            "voice": "defne",
+            "text": "Ben onun torunuyum Elif. Ablan seni bırakmadı. Her gece saydı."
+        },
+        {
+            "id": "ElifBulundu_2",
+            "voice": "elif",
+            "text": "Biliyorum. Hep duydum. Ama benim sesim yolda kaldı."
+        },
+        {
+            "id": "ElifBulundu_3",
+            "voice": "elif",
+            "text": "Bahçedeki lambayı yakarsan hepsi eve döner."
+        },
+        {
+            "id": "Sel_0",
+            "voice": "rizatelsiz",
+            "text": "Defne! Kapakları erken kapattılar! Su geliyor!"
+        },
+        {
+            "id": "Sel_1",
+            "voice": "rizatelsiz",
+            "text": "Kuleye çıkın! Tepedeki ateşi yak, sizi oradan alırım!"
+        },
+        {
+            "id": "Sel_2",
+            "voice": "elif",
+            "text": "Elimi bırakma abla!"
+        },
+        {
+            "id": "Son1_0",
+            "voice": "elif",
+            "text": "Bak abla... Hepsi ışığı gördü."
+        },
+        {
+            "id": "Son1_1",
+            "voice": "defne",
+            "text": "Köy... Bütün köy burada."
+        },
+        {
+            "id": "Son1_2",
+            "voice": "elif",
+            "text": "Ablam da orada. El sallıyor."
+        },
+        {
+            "id": "Son1_3",
+            "voice": "elif",
+            "text": "Söyle ona, artık saymasına gerek yok."
+        },
+        {
+            "id": "Son2_0",
+            "voice": "defne",
+            "text": "Elif?"
+        },
+        {
+            "id": "Son2_1",
+            "voice": "elif",
+            "text": "Artık karanlık değil abla."
+        },
+        {
+            "id": "Son2_2",
+            "voice": "nine70",
+            "text": "Su, köyü geri aldı. Ama o geceden sonra kimse susmadı."
+        },
+        {
+            "id": "Koylu0_kurtar_0",
+            "voice": "koylu0",
+            "text": "Işık... Kurtar beni!"
+        },
+        {
+            "id": "Koylu0_kurtar_1",
+            "voice": "koylu0",
+            "text": "Beni burada bırakma!"
+        },
+        {
+            "id": "Koylu0_kurtar_2",
+            "voice": "koylu0",
+            "text": "Adımı... Adımı hatırlat bana."
+        },
+        {
+            "id": "Koylu0_huzur_0",
+            "voice": "koylu0",
+            "text": "Hatırladım! Adımı hatırladım!"
+        },
+        {
+            "id": "Koylu0_huzur_1",
+            "voice": "koylu0",
+            "text": "Sesim... Sesim geri geldi!"
+        },
+        {
+            "id": "Koylu0_huzur_2",
+            "voice": "koylu0",
+            "text": "Allah razı olsun senden kızım."
+        },
+        {
+            "id": "Koylu0_selam_0",
+            "voice": "koylu0",
+            "text": "Hoş geldin kızım."
+        },
+        {
+            "id": "Koylu0_selam_1",
+            "voice": "koylu0",
+            "text": "Çay demli, buyur."
+        },
+        {
+            "id": "Koylu0_sohbet_0",
+            "voice": "koylu0",
+            "text": "Elli yıl ağzımı açsam su doldu. Şimdi çay içiyorum, bak."
+        },
+        {
+            "id": "Koylu0_sohbet_1",
+            "voice": "koylu0",
+            "text": "Bekçiler jeneratörle uğraşıp duruyor. O sussa, yukarının kapısı da açılır."
+        },
+        {
+            "id": "Koylu0_sohbet_2",
+            "voice": "koylu0",
+            "text": "Saatçi kulenin tepesine odun yığmıştı. Hâlâ duruyordur."
+        },
+        {
+            "id": "Koylu1_kurtar_0",
+            "voice": "koylu1",
+            "text": "Kurtar beni... Çok karanlık."
+        },
+        {
+            "id": "Koylu1_kurtar_1",
+            "voice": "koylu1",
+            "text": "Eve götür beni!"
+        },
+        {
+            "id": "Koylu1_kurtar_2",
+            "voice": "koylu1",
+            "text": "Üşüyorum. Işığı söndürme!"
+        },
+        {
+            "id": "Koylu1_huzur_0",
+            "voice": "koylu1",
+            "text": "Güneş... Yüzüm ısındı."
+        },
+        {
+            "id": "Koylu1_huzur_1",
+            "voice": "koylu1",
+            "text": "Oğlum, ben geldim!"
+        },
+        {
+            "id": "Koylu1_huzur_2",
+            "voice": "koylu1",
+            "text": "Bitti mi? Gerçekten bitti mi?"
+        },
+        {
+            "id": "Koylu1_selam_0",
+            "voice": "koylu1",
+            "text": "Kolay gelsin yavrum."
+        },
+        {
+            "id": "Koylu1_selam_1",
+            "voice": "koylu1",
+            "text": "Zehra'nın torunu değil misin sen?"
+        },
+        {
+            "id": "Koylu1_sohbet_0",
+            "voice": "koylu1",
+            "text": "Seni kovaladıysam kusura bakma. Bir ses duyunca insan sanıyorduk."
+        },
+        {
+            "id": "Koylu1_sohbet_1",
+            "voice": "koylu1",
+            "text": "Yukarının kapısı kilitli. Ampullü kabloyu izle, elektriği kampta."
+        },
+        {
+            "id": "Koylu1_sohbet_2",
+            "voice": "koylu1",
+            "text": "Karanlıkta kalanlara kızma. Onların da lambası yanacak."
+        },
+        {
+            "id": "Koylu2_kurtar_0",
+            "voice": "koylu2",
+            "text": "Kurtar bizi kızım!"
+        },
+        {
+            "id": "Koylu2_kurtar_1",
+            "voice": "koylu2",
+            "text": "Sesimi duyan var mı?"
+        },
+        {
+            "id": "Koylu2_kurtar_2",
+            "voice": "koylu2",
+            "text": "Gitme! Ne olur gitme!"
+        },
+        {
+            "id": "Koylu2_huzur_0",
+            "voice": "koylu2",
+            "text": "Çiçekler açmış. Bahçem duruyor."
+        },
+        {
+            "id": "Koylu2_huzur_1",
+            "voice": "koylu2",
+            "text": "Eve geldim. Eve geldim!"
+        },
+        {
+            "id": "Koylu2_huzur_2",
+            "voice": "koylu2",
+            "text": "Biri bizi hatırladı."
+        },
+        {
+            "id": "Koylu2_selam_0",
+            "voice": "koylu2",
+            "text": "Elif'i gördün mü kızım?"
+        },
+        {
+            "id": "Koylu2_selam_1",
+            "voice": "koylu2",
+            "text": "Ne kadar da Zehra'ya benziyorsun."
+        },
+        {
+            "id": "Koylu2_sohbet_0",
+            "voice": "koylu2",
+            "text": "Elif'i en son okulun bahçesinde gördüm. Defterine bir şey yazıyordu."
+        },
+        {
+            "id": "Koylu2_sohbet_1",
+            "voice": "koylu2",
+            "text": "Ninen her gece gölün kıyısına gelirdi. Biz aşağıdan duyardık."
+        },
+        {
+            "id": "Koylu2_sohbet_2",
+            "voice": "koylu2",
+            "text": "Zehra'nın evi yukarıda, solda. Kapısındaki feneri hiç söndürmedi."
+        },
+        {
+            "id": "Bekci0_kim_0",
+            "voice": "bekci0",
+            "text": "Kim var orada?"
+        },
+        {
+            "id": "Bekci0_kim_1",
+            "voice": "bekci0",
+            "text": "Ne o ses?"
+        },
+        {
+            "id": "Bekci0_yakala_0",
+            "voice": "bekci0",
+            "text": "Orada! Yakalayın!"
+        },
+        {
+            "id": "Bekci0_yakala_1",
+            "voice": "bekci0",
+            "text": "Dur! Kaçma!"
+        },
+        {
+            "id": "Bekci0_nerede_0",
+            "voice": "bekci0",
+            "text": "Nereye gitti bu?"
+        },
+        {
+            "id": "Bekci0_nerede_1",
+            "voice": "bekci0",
+            "text": "Uzağa gidemez, arayın."
+        },
+        {
+            "id": "Bekci0_vazgec_0",
+            "voice": "bekci0",
+            "text": "Kimse yokmuş."
+        },
+        {
+            "id": "Bekci0_vazgec_1",
+            "voice": "bekci0",
+            "text": "Bu köy sinirlerimi bozuyor."
+        },
+        {
+            "id": "Bekci0_kac_0",
+            "voice": "bekci0",
+            "text": "Suskun! Kaçın!"
+        },
+        {
+            "id": "Bekci0_kac_1",
+            "voice": "bekci0",
+            "text": "Ayakta! Ayakta o!"
+        },
+        {
+            "id": "Bekci0_su_0",
+            "voice": "bekci0",
+            "text": "Su geliyor! Kampı boşaltın!"
+        },
+        {
+            "id": "Bekci0_telsiz_0",
+            "voice": "bekci0",
+            "text": "Merkez, burası sakin."
+        },
+        {
+            "id": "Bekci0_telsiz_1",
+            "voice": "bekci0",
+            "text": "Jeneratör durursa yukarının kapısı açılır. Gözünüz üstünde olsun."
+        },
+        {
+            "id": "Bekci1_kim_0",
+            "voice": "bekci1",
+            "text": "Hey! Kim o?"
+        },
+        {
+            "id": "Bekci1_kim_1",
+            "voice": "bekci1",
+            "text": "Bir şey mi kıpırdadı?"
+        },
+        {
+            "id": "Bekci1_yakala_0",
+            "voice": "bekci1",
+            "text": "Buldum onu! Buraya!"
+        },
+        {
+            "id": "Bekci1_yakala_1",
+            "voice": "bekci1",
+            "text": "Kıpırdama!"
+        },
+        {
+            "id": "Bekci1_nerede_0",
+            "voice": "bekci1",
+            "text": "Az önce buradaydı."
+        },
+        {
+            "id": "Bekci1_nerede_1",
+            "voice": "bekci1",
+            "text": "İzini kaybettim."
+        },
+        {
+            "id": "Bekci1_vazgec_0",
+            "voice": "bekci1",
+            "text": "Yine rüzgâr. Dönüyorum."
+        },
+        {
+            "id": "Bekci1_vazgec_1",
+            "voice": "bekci1",
+            "text": "Boş ver, gidelim."
+        },
+        {
+            "id": "Bekci1_kac_0",
+            "voice": "bekci1",
+            "text": "Onlardan biri! Geri çekil!"
+        },
+        {
+            "id": "Bekci1_kac_1",
+            "voice": "bekci1",
+            "text": "Yaklaşma! Yaklaşma bana!"
+        },
+        {
+            "id": "Bekci1_su_0",
+            "voice": "bekci1",
+            "text": "Kapaklar kapandı! Koşun!"
+        },
+        {
+            "id": "Bekci1_telsiz_0",
+            "voice": "bekci1",
+            "text": "Aşağıda yine ayak izi var. Çıplak ayak."
+        },
+        {
+            "id": "Bekci1_telsiz_1",
+            "voice": "bekci1",
+            "text": "Kapı kilitli, jeneratör çalışıyor. Tamam."
+        },
+        {
+            "id": "Elif_dikkat_0",
+            "voice": "elif",
+            "text": "Abla, dikkat et!"
+        },
+        {
+            "id": "Elif_dikkat_1",
+            "voice": "elif",
+            "text": "Biri var! Eğil!"
+        },
+        {
+            "id": "Elif_dikkat_2",
+            "voice": "elif",
+            "text": "Sus! Bizi duyar."
+        },
+        {
+            "id": "Elif_gel_0",
+            "voice": "elif",
+            "text": "Bu taraftan abla!"
+        },
+        {
+            "id": "Elif_gel_1",
+            "voice": "elif",
+            "text": "Hadi gel, buradan!"
+        },
+        {
+            "id": "Elif_su_0",
+            "voice": "elif",
+            "text": "Su geliyor! Koş!"
+        },
+        {
+            "id": "Elif_su_1",
+            "voice": "elif",
+            "text": "Kuleye! Çabuk abla!"
+        },
+        {
+            "id": "Mektup_1",
+            "voice": "duyuru",
+            "text": "Yankı Köyü halkına:\n\n14 Eylül 1971 günü sabaha karşı baraj kapakları kapatılacaktır. Ev ve tarla bedelleri ödenmiştir.\n\nO saatten sonra köyde kimse kalmayacaktır.\n\nBaraj İnşaat Müdürlüğü"
+        },
+        {
+            "id": "Mektup_2",
+            "voice": "koylu1",
+            "text": "Bu sandalı dere için yapmıştım, göl için değil.\n\nOğlum \"Baba, sular gelince daha çok balık olur\" diyor. Bilmiyor ki balığı da, bizi de tanıyan kalmayacak.\n\nKüreği evin duvarına astım. Belki bir gün biri alır."
+        },
+        {
+            "id": "Mektup_3",
+            "voice": "koylu0",
+            "text": "Muhtar: 14 çay, 3 kahve\nSaatçi Nuri: 22 çay\nÖğretmen Hanım: 6 çay (alma, çocuklara defter aldı)\n\nHepsini sildim. Giden köyün borcu olmaz."
+        },
+        {
+            "id": "Mektup_4",
+            "voice": "muhtar",
+            "text": "Sayın Müdürlük,\n\nÜçüncü kez yazıyorum. Bir ay daha istiyoruz. Hasat yerde, yaşlılar yolda, çocuklar okulda.\n\nSaat kulemiz var, çanımız var. Kapaklar kapanmadan hiç olmazsa haber verin de çalalım.\n\nCevabınızı bekliyorum."
+        },
+        {
+            "id": "Mektup_5",
+            "voice": "bekci1",
+            "text": "01.10  Su çekildi. Her yer çamur.\n02.05  Aşağıda ayak izleri var. Çizme izi değil. Çıplak ayak.\n02.40  İzler köyden dışarı değil, köye doğru gidiyor.\n03.17  Kuledeki saat elli yıldır duruyordu. Az önce bir kez vurdu."
+        },
+        {
+            "id": "Mektup_6",
+            "voice": "nine55",
+            "text": "Elif'im,\n\nBen seni okulda sandım. Okuldakiler seni yanımda sandı. Kamyon kalkınca saydık, bir kişi eksiktik.\n\nGeri döndüm. Su bahçeye gelmişti. Sana seslendim, yalnızca dağ cevap verdi.\n\nOkulun anahtarı hâlâ bende. Bir gün gelirsem kapıyı ben açacağım."
+        },
+        {
+            "id": "Mektup_7",
+            "voice": "elif",
+            "text": "Konu: Köyüm\n\nBenim köyümün adı Yankı. Çünkü dağa bağırınca dağ da sana bağırır.\n\nAblam dedi ki, birine seslenirsen ve o cevap vermezse, belki sesin daha yoldadır.\n\nBen büyüyünce hep cevap vereceğim."
+        },
+        {
+            "id": "Mektup_8",
+            "voice": "saatci",
+            "text": "Saati ben durdurdum. 03.17. Su o dakikada meydana girdi.\n\nTepeye bir ateş yeri yaptım. Bir gün biri köyü ararsa buradan yaksın. Işığı gören döner.\n\nSaatçi Nuri"
+        }
+    ]
+}
