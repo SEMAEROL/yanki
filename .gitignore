@@ -31,3 +31,5 @@ sysinfo.txt
 crashlytics-build.properties
 # Automated test output
 /TestOutput/
+# Gelistirme sirasinda kullanilan gecici komutlar
+/AgentScripts/
