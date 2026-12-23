@@ -50,6 +50,7 @@ namespace Yanki.EditorTools
             var lightRoot = new GameObject("Isik").transform; var rig = LightingGen.Build(lightRoot);
             var game = new GameObject("Oyun").transform;
             var tower = GameObject.Find("Saat Kulesi").transform;
+            foreach (var n in new[] { "Isaret atesi", "Kule tepesi" }) while (tower.Find(n)) Object.DestroyImmediate(tower.Find(n).gameObject);
             var camp = LevelWorld.BuildCamp(World);
 
             var sys = LevelWorld.Group(game, "Sistemler"); var go = sys.gameObject;
@@ -79,6 +80,11 @@ namespace Yanki.EditorTools
             var noise = follow.gameObject.AddComponent<CinemachineBasicMultiChannelPerlin>(); noise.NoiseProfile = AssetDatabase.FindAssets("Handheld_normal_mild t:NoiseSettings").Select(g => AssetDatabase.LoadAssetAtPath<NoiseSettings>(AssetDatabase.GUIDToAssetPath(g))).FirstOrDefault(); noise.AmplitudeGain = 0.45f; noise.FrequencyGain = 0.6f;
             var impulse = rigGo.gameObject.AddComponent<CinemachineImpulseSource>();
             Wire.Set(rigGo.gameObject.AddComponent<CameraRig>(), ("motor", motor), ("input", parts.input), ("thrower", parts.thrower), ("cam", follow), ("follow", tp), ("impulse", impulse));
+
+            // Dere akıntısı
+            var river = new GameObject("Dere akintisi") { layer = 2 }; river.transform.SetParent(game, false); river.transform.position = new Vector3(0, -2.2f, -32);
+            var rz = river.AddComponent<BoxCollider>(); rz.isTrigger = true; rz.size = new Vector3(126, 3.4f, 14);
+            Wire.Set(river.AddComponent<RiverCurrent>(), ("motor", motor), ("health", parts.health), ("water", water), ("audioSource", ActorGen.Source(river.transform, "Ses", Vector3.zero, 0.9f, 1, 60, false, null, 0)), ("splash", StoryGen.Clip("Sfx/splash")));
 
             // NPC'ler, sandal, Rıza Kaptan
             var elif = LevelGameplay.Npcs(game, cfg, ctrl, play);

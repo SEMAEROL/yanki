@@ -81,14 +81,21 @@ namespace Yanki
 
         // ---- Durumların kullandığı hareket yardımcıları ----
 
+        Vector3 goal = Vector3.positiveInfinity;
+        float nextRepath;
+
         public bool GoTo(Vector3 point, float speed, float stop = 0.3f)
         {
             Agent.speed = speed;
             Agent.stoppingDistance = stop;
             Agent.isStopped = false;
             if (!NavMesh.SamplePosition(point, out var hit, 4f, Agent.areaMask)) return false;
-            if ((Agent.destination - hit.position).sqrMagnitude < 0.04f && Agent.hasPath) return true;
-            return Agent.SetDestination(hit.position);
+            // Aynı hedefe her kare yeniden yol istemez; yol yarım kaldıysa varabildiği yerde "ulaştı" sayılır.
+            bool same = (goal - hit.position).sqrMagnitude < 0.04f;
+            if (same && (Agent.hasPath || Agent.pathPending || Time.time < nextRepath)) return true;
+            goal = hit.position;
+            nextRepath = Time.time + 1.5f;
+            return Agent.SetDestination(goal);
         }
 
         public void Halt()

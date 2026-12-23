@@ -18,6 +18,7 @@ namespace Yanki
         Vector3 last;
         float next;
         int strikes;
+        bool wantedLastTime;
 
         void Awake() => agent = GetComponent<NavMeshAgent>();
 
@@ -30,7 +31,10 @@ namespace Yanki
             if (!agent.isOnNavMesh) { Rescue(6f); return; }
             bool wantsToMove = !agent.isStopped && !agent.pathPending && agent.hasPath && agent.speed > 0.1f &&
                                agent.remainingDistance > agent.stoppingDistance + 0.4f;
-            strikes = wantsToMove && moved.magnitude < minProgress ? strikes + 1 : 0;
+            // Durakta bekleyip yeni yola çıkan NPC takılmış sayılmaz: iki denetim arasında hep yürümek istemiş olmalı.
+            bool wantedWhole = wantsToMove && wantedLastTime;
+            wantedLastTime = wantsToMove;
+            strikes = wantedWhole && moved.magnitude < minProgress ? strikes + 1 : 0;
             if (strikes == 0) return;
             Recoveries++;
             Vector3 goal = agent.destination;

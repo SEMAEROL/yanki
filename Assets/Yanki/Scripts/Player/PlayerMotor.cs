@@ -117,8 +117,9 @@ namespace Yanki
             Grounded = (flags & CollisionFlags.Below) != 0;
             if ((flags & CollisionFlags.Above) != 0 && VerticalVelocity > 0f) VerticalVelocity = 0f;
             if (!Grounded) return;
+            bool realFall = Time.time - lastGrounded > 0.3f;   // basamaktan inmek düşme sayılmaz
             lastGrounded = Time.time;
-            if (!wasGrounded && fall < -3f) Landed?.Invoke(-fall);
+            if (!wasGrounded && realFall && fall < -3f) Landed?.Invoke(-fall);
         }
 
         void ResizeCapsule()
@@ -151,6 +152,7 @@ namespace Yanki
             body.enabled = true;
             PlanarVelocity = knock = Vector3.zero;
             VerticalVelocity = 0f;
+            lastGrounded = Time.time;
             Stamina = 1f;
             Physics.SyncTransforms();
         }

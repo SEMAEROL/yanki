@@ -34,7 +34,7 @@ namespace Yanki.EditorTools
             var fl = GameObject.CreatePrimitive(PrimitiveType.Sphere); Object.DestroyImmediate(fl.GetComponent<Collider>()); fl.name = "Alev"; fl.transform.SetParent(hook, false); fl.transform.localPosition = new Vector3(0, -0.29f, 0); fl.transform.localScale = new Vector3(0.03f, 0.07f, 0.03f);
             var fr = fl.GetComponent<MeshRenderer>(); fr.sharedMaterial = Mats.Plain("Alev", Color.black, 0.1f, 0, Era.Always, new Color(0.01f, 0.01f, 0.01f)); fr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             Touch(go, 0.7f, Vector3.up * 1.2f);
-            var flame = LightingGen.Punctual(hook, "Alev isigi", new Vector3(0, -0.27f, 0), new Color(1f, 0.64f, 0.32f), 260f, 24f, true, 0, 512, 0.7f);
+            var flame = LightingGen.Punctual(hook, "Alev isigi", new Vector3(0, -0.27f, 0), new Color(1f, 0.64f, 0.32f), 120f, 24f, true, 0, 512, 0.22f);
             var center = Empty(go.transform, "Hatira merkezi", go.transform.position + Vector3.up * 1.5f);
             Vector3 dir = SunDir; float dist = radius * 2.6f;
             var sun = LightingGen.Punctual(go.transform, "1971 gunesi", Vector3.zero, new Color(1f, 0.74f, 0.46f), 1, dist + radius * 2.4f, true, Mathf.Atan(radius * 1.02f / dist) * Mathf.Rad2Deg * 2f, 2048, 0.35f);
@@ -42,7 +42,7 @@ namespace Yanki.EditorTools
             var sparks = ActorGen.Particles(hook, "Kivilcim", ActorGen.UnlitGlow("Kivilcim", new Color(1f, 0.55f, 0.18f) * 60f, "fx_soft"), 0.03f, 1.1f, 2.2f, 0, 0.05f, true, false, 0.25f); var sm = sparks.main; sm.loop = false; sparks.emission.SetBursts(new[] { new ParticleSystem.Burst(0, 45), new ParticleSystem.Burst(0.25f, 30) });
             var dust = ActorGen.Particles(go.transform, "Polen", ActorGen.UnlitGlow("Polen", new Color(1f, 0.82f, 0.5f) * 16f, "fx_soft"), 0.028f, 7f, 0.25f, radius * 3.4f, radius * 0.72f, true); dust.transform.localPosition = Vector3.up * 2f; var ds = dust.shape; ds.scale = new Vector3(1, 0.22f, 1);
             var resp = Empty(go.transform, "Kayit noktasi", TerrainGen.At(x + Mathf.Sin(respawnYaw * Mathf.Deg2Rad) * 1.6f, z + Mathf.Cos(respawnYaw * Mathf.Deg2Rad) * 1.6f, 0.05f), respawnYaw);
-            return Wire.Set(go.AddComponent<LampPost>(), ("displayName", name), ("memoryRadius", radius), ("respawnPoint", resp), ("memoryCenter", center), ("flame", flame), ("sun", sun), ("flameCandela", 260f), ("sunCandela", 27f * dist * dist),
+            return Wire.Set(go.AddComponent<LampPost>(), ("displayName", name), ("memoryRadius", radius), ("respawnPoint", resp), ("memoryCenter", center), ("flame", flame), ("sun", sun), ("flameCandela", 120f), ("sunCandela", 27f * dist * dist),
                 ("glass", fr), ("sparks", sparks), ("dust", dust), ("audioSource", ActorGen.Source(go.transform, "Ses", Vector3.up * 2, 1f, 3, 40)), ("memoryAudio", ActorGen.Source(go.transform, "Hatira sesi", Vector3.up, 0.55f, radius * 0.35f, radius * 1.4f, true, StoryGen.Clip("Ambience/memory"))), ("igniteClip", StoryGen.Clip("Sfx/lamp_ignite")));
         }
 
@@ -209,7 +209,7 @@ namespace Yanki.EditorTools
             S(9.5f, 57, 0, false, "Wave"); S(-4, 73.5f, 1, false, "Work"); S(13, 71, 2, true, "Talk"); S(-41, 25, 0, false, "Wave"); S(-39, 7, 2, true, "Wave"); S(1, 88, 1, false, "Talk"); S(12, 92, 0, true, "Work");
             int g = 0; var ex = Empty(t, "Tahliye noktasi", TerrainGen.At(57, 27));
             void G(params Vector2[] pts) { var route = pts.Select((p, i) => Empty(t, $"Durak {g + 1}.{i + 1}", TerrainGen.At(p.x, p.y))).ToArray(); ActorGen.Guard(t, route[0].position, route, ex, cfg, ctrl, ++g); }
-            G(new(39, 18), new(47, 15), new(52, 23), new(44, 25)); G(new(36, 22), new(27, 22), new(13, 21), new(9, 26), new(24, 25)); G(new(48, 28.8f), new(52.5f, 28), new(49, 24)); G(new(9, 47), new(9.5f, 62), new(3.5f, 78), new(9, 84));
+            G(new(39, 18), new(47, 15), new(52, 23), new(44, 25)); G(new(36, 22), new(27, 22), new(13, 21), new(9, 26), new(24, 25)); G(new(47.6f, 23.5f), new(53, 25.2f), new(49, 21)); G(new(9, 47), new(9.5f, 62), new(3.5f, 78), new(9, 84));
             var el = In("Yanki Ilkokulu", 0.7f, 0.9f, 0.05f);
             return ActorGen.Elif(t, el, 90, cfg, ctrl, r.objectives, r.towerTop);
         }
