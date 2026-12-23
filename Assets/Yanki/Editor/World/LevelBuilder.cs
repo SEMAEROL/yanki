@@ -81,6 +81,8 @@ namespace Yanki.EditorTools
             var impulse = rigGo.gameObject.AddComponent<CinemachineImpulseSource>();
             Wire.Set(rigGo.gameObject.AddComponent<CameraRig>(), ("motor", motor), ("input", parts.input), ("thrower", parts.thrower), ("cam", follow), ("follow", tp), ("impulse", impulse));
 
+            Wire.Set(go.AddComponent<Benchmark>(), ("motor", motor), ("rig", rigGo.GetComponent<CameraRig>()), ("player", motor.GetComponent<PlayerInteractor>()), ("objectives", play.objectives));
+
             // Dere akıntısı
             var river = new GameObject("Dere akintisi") { layer = 2 }; river.transform.SetParent(game, false); river.transform.position = new Vector3(0, -2.2f, -32);
             var rz = river.AddComponent<BoxCollider>(); rz.isTrigger = true; rz.size = new Vector3(126, 3.4f, 14);

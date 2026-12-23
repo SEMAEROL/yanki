@@ -1,0 +1,196 @@
+# YANKI kod rehberi
+
+Bu rehber, projeyi hocaya canlı anlatabilmen için yazıldı. Sırayla oku: önce genel yapı, sonra yapay zekâ, sonra diğer sistemler. Her bölümün sonunda açıp bakman gereken dosya var. En sonda sorulabilecek sorular ve elini alıştıracak küçük denemeler bulunur.
+
+Yollar `Assets/Yanki/Scripts/` altındadır.
+
+## 1. Genel yapı
+
+Kod altı klasöre ayrılır:
+
+| Klasör | Görevi |
+|---|---|
+| `Core` | Oyunun durumu, hedef sırası, olaylar, ara sahneler |
+| `Player` | Hareket, kamera, can, fener, taş, seslenme |
+| `AI` | NPC duyuları, durum makinesi, Bekçi, Suskun, Elif |
+| `World` | Hatıra (1971) alanı, su, dere, devrilen eşyalar |
+| `Interaction` | Lamba, kapı, jeneratör, çan, toplanan eşyalar |
+| `UI`, `Audio` | Göstergeler, menüler, müzik ve ayak sesi |
+
+Üç kural her yerde geçerlidir:
+
+1. **Her bileşen tek iş yapar.** `PlayerMotor` yalnız bedeni yürütür, ses çıkarmayı ya da canı bilmez.
+2. **Sistemler birbirini doğrudan çağırmaz, olay yayınlar.** `PlayerHealth` canın değiştiğini `GameEvents.RaiseHealth` ile duyurur. HUD bu olayı dinler. `PlayerHealth`, HUD'un var olduğunu bile bilmez.
+3. **Sayılar kodda değil, ayar dosyalarındadır.** `Assets/Yanki/Data/` içindeki `Oyuncu`, `Bekci`, `Suskun` ve `Elif` birer `ScriptableObject`'tir. Hızı değiştirmek için kod derlemek gerekmez.
+
+## 2. Oyun durumu
+
+`Core/GameManager.cs` oyunun hangi aşamada olduğunu tutar:
+
+```mermaid
+stateDiagram-v2
+    Menu --> Intro: Köye in
+    Intro --> Playing: süre doldu ya da Esc
+    Playing --> Paused: Esc
+    Paused --> Playing: Esc
+    Playing --> GameOver: can bitti ya da boğuldu
+    GameOver --> Playing: son lambadan devam
+    Playing --> Ending: işaret ateşi yandı
+    Paused --> Menu: ana menüye dön
+```
+
+Bütün geçişler `SetState` metodundan geçer. Bu metot zamanı durdurur (`Time.timeScale`), fare imlecini açar ya da kilitler ve `StateChanged` olayını yayınlar. Menüler, HUD ve müzik bu olayı dinleyip kendini ayarlar.
+
+`Core/ObjectiveDirector.cs` hikâyenin sırasını bilir: beş lambanın listesi, her birinin hedef yazısı ve altyazısı. Beşinci lamba yanınca 11 saniye bekler, seli başlatır ve kulenin ateşini kullanıma açar.
+
+**Kayıt noktası:** Lamba yanınca `GameManager.OnLampLit` o lambanın yanındaki noktayı saklar. `ContinueFromCheckpoint` oyuncuyu oraya koyar, canını doldurur, suyu geri çeker ve NPC'leri başlangıç yerlerine yollar. Yanan lambalar sönmez.
+
+## 3. Yapay zekâ
+
+Projenin en önemli kısmı burasıdır (25 puan). Beş parçadan oluşur.
+
+### 3.1 Durum makinesi (`AI/StateMachine.cs`)
+
+Her davranış ayrı bir sınıftır ve üç metodu vardır: `Enter` (duruma girerken bir kez), `Tick` (her kare), `Exit` (çıkarken bir kez). `StateMachine` aynı anda tek durumu çalıştırır.
+
+`Change` çağrıldığında geçiş hemen yapılmaz, `pending` alanında bekler ve bir sonraki `Tick` başında uygulanır. Böylece bir durum kendi `Tick`'inin ortasında silinmez.
+
+### 3.2 Ortak gövde (`AI/NpcBrain.cs`)
+
+Bekçi, Suskun ve Elif bu sınıftan türer. İçinde `NavMeshAgent`, duyular ve durum makinesi vardır. Her karede iki şey yapar:
+
+- `Think()`: durumdan bağımsız, öncelikli kararlar. Örneğin bekçi hangi durumda olursa olsun yakınında Suskun görürse kaçar.
+- `Machine.Tick()`: o anki durumun davranışı.
+
+Durumlar yürümek için `GoTo`, durmak için `Halt`, dönmek için `Face` kullanır. `GoTo` hedefi önce `NavMesh.SamplePosition` ile yürünebilir en yakın noktaya çeker.
+
+### 3.3 Duyular
+
+**Görme** (`AI/VisionSensor.cs`) saniyede on kez şu sırayla denetler:
+
+1. Oyuncu menzilde mi? Menzil `viewDistance * Visibility` kadardır. Eğilmek görünürlüğü yarıya indirir, yanan fener 1,7 katına çıkarır.
+2. Görüş konisinin içinde mi? Bakış yönüyle oyuncuya giden yön arasındaki açı ölçülür (`Vector3.Angle`).
+3. Arada duvar var mı? Göğse ve başa birer `Physics.Linecast` atılır.
+
+Sonuç 0 ile 1 arasında bir güçtür. Yakın ve tam karşıdaki oyuncu yüksek değer verir.
+
+**Farkındalık** (`Awareness`): Bekçi seni görür görmez kovalamaz. Görüş gücü biriktikçe gösterge dolar. 0,3'ü geçince şüphelenir, 1 olunca kovalar. Görmediğinde yavaşça boşalır. Başının üstündeki işaret bu değeri gösterir.
+
+**Duyma** (`AI/NoiseSystem.cs`, `AI/HearingSensor.cs`): Gürültü çıkaran her şey `NoiseSystem.Emit(konum, yarıçap, tür, kaynak)` çağırır. Menzildeki kulaklar haber alır. Arada duvar varsa menzil %60'a düşer. Adımın yarıçapı eğilirken 1,6 m, yürürken 6,5 m, koşarken 15 m'dir.
+
+**Haberleşme** (`AI/AlertNetwork.cs`): Bir bekçi seni bulunca düdük çalar, `alertRadius` içindeki diğer bekçilere yerini bildirir. Düdük aynı zamanda gürültüdür, yani Suskunları da çeker.
+
+### 3.4 Bekçi: görerek avlanır (`AI/Guard/`)
+
+```mermaid
+stateDiagram-v2
+    Patrol --> Suspicious: farkındalık > 0,3 ya da ses
+    Suspicious --> Chase: farkındalık = 1
+    Suspicious --> Investigate: emin olamadı
+    Investigate --> Patrol: bir şey yok
+    Investigate --> Chase: gördü
+    Chase --> Attack: yeterince yakın
+    Attack --> Chase: hamle bitti
+    Chase --> Search: gözden kaybetti
+    Search --> Chase: yeniden gördü
+    Search --> Patrol: süre doldu
+    Patrol --> Flee: Suskun gördü ya da su geliyor
+    Flee --> Patrol: tehlike geçti
+    Stagger --> Investigate: taş yedikten sonra
+```
+
+- **Attack** hazırlık süresiyle başlar (`attackWindup`, 0,5 sn). Oyuncu bu sürede uzaklaşırsa darbe boşa gider.
+- **Chase** oyuncuyu gözden kaybettikten sonra 0,8 saniye boyunca yerini bilmeye devam eder; köşeyi döner dönmez iz kaybolmasın diye.
+
+### 3.5 Suskun: duyarak avlanır (`AI/Suskun/`)
+
+Suskun görmez (`viewDistance` 0'dır), onun yerine sesi izler.
+
+```mermaid
+stateDiagram-v2
+    Dormant --> Investigate: yeterince yakın ses
+    Wander --> Investigate: ses
+    Wander --> Chase: çok yakın adım sesi
+    Investigate --> Wander: ses kesildi
+    Chase --> Attack: yakın
+    Attack --> Chase: hamle bitti
+    Chase --> Investigate: oyuncu sustu
+    Wander --> Recoil: fener ışığı
+    Recoil --> Investigate: ışık uzaklaştı
+    Recoil --> Chase: cesaret doldu
+    Wander --> Homecoming: yakında lamba yandı
+    Homecoming --> Peace: lambaya vardı
+```
+
+- **Cesaret:** Fener Suskunu geri iter ama ışıkta kaldıkça `Courage` artar. 8 saniyede dolar ve Suskun ışığa rağmen saldırır. Bu yüzden fener kalıcı çözüm değildir.
+- **Homecoming ve Peace:** Lamba yandığında yakındaki Suskunlar düşman olmaktan çıkar, 1971'deki gündelik işlerine döner. Oyunun ana fikri budur: düşmanı öldürmezsin, eve çağırırsın.
+
+### 3.6 Elif: yoldaş (`AI/Elif/`)
+
+`Hidden` (okulda bekler), `Follow` (yanında yürür), `Lead` (6 saniye durursan hedefe doğru koşup el sallar), `Hide` (tehlikede arkana saklanır), `Panic` (su gelince kuleye koşar), `Farewell` (son sahne). 20 metreden geride kalırsa kameranın görmediği bir noktaya ışınlanır, böylece kaybolmaz.
+
+### 3.7 Takılmama ve animasyon
+
+`AI/StuckRecovery.cs` 0,8 saniyede bir bakar: NPC yürümek istiyor ama ilerlememişse önce yolu yeniden hesaplar, sonra yana kayar, en son en yakın boş noktaya alınır. `Recoveries` sayacı kaç kez gerektiğini gösterir.
+
+`AI/NpcAnimator.cs` yürüyüş karışımına (blend tree) istenen hızı değil, `agent.velocity` ile **gerçek** hızı verir. Ayakların kaymaması bundandır. Uzanma ve yüz kapama hareketleri hazır animasyon değildir, `OnAnimatorIK` içinde ters kinematikle yapılır.
+
+## 4. Oyuncu
+
+- `PlayerInputReader`: Input System'dan tuşları okuyan tek sınıf. Diğerleri buradan alır.
+- `PlayerMotor`: `CharacterController` ile hareket. Yön kameraya göre hesaplanır. **Yokuş:** hız, zeminin normaline yansıtılır (`Vector3.ProjectOnPlane`), böylece yokuş aşağı sekmez; `slopeLimit`'ten dik yüzeyde kayar. **Coyote time:** kenardan düştükten sonra 0,12 saniye daha zıplayabilirsin.
+- `CameraRig`: Fareyle yalnız hedef noktayı döndürür. Duvara girmeyi Cinemachine'in `ThirdPersonFollow` bileşenindeki engel çözücü önler. Nişanda yaklaşır, koşarken uzaklaşır.
+- `PlayerInteractor`: Çevredeki `IInteractable` nesneler arasından mesafe ve bakış yönüne göre en uygununu seçer.
+- `EchoCaller` (Q): Hatıra halkasını başlatır, 24 metre yarıçaplı gürültü çıkarır ve hedefin yönünden Elif'in cevabını çalar. Yardım ister ama yerini de ele verir.
+- `StoneThrower`: Atışın yayını adım adım hesaplayıp `Linecast` ile düşeceği yeri bulur.
+
+## 5. Hatıra sistemi: 1971 nasıl görünüyor?
+
+Sahnede köyün iki hâli de üst üste durur: yıkık bugün ve sağlam 1971. Hangisinin görüneceğine her piksel için ekran kartı karar verir.
+
+1. `World/MemoryField.cs` yanan lambaların konumunu ve yarıçapını tutar, her karede `Shader.SetGlobalVectorArray` ile bütün shader'lara gönderir.
+2. `Shaders/YankiMemory.hlsl` pikselin en yakın küreye uzaklığını hesaplar. İçerideyse bugünün yüzeyini, dışarıdaysa 1971'in yüzeyini siler (`clip`). Sınırdaki turuncu parıltı aynı uzaklıktan gelir, dalgalı kenar gürültü eklemekle oluşur.
+3. `World/TimeSolid.cs` fiziği buna uydurur. Köprünün orta açıklığının çarpışması yalnız hatıranın içindeyken açılır. `NavMeshObstacle` da aynı anda kalkar, NPC'ler köprüyü o zaman kullanabilir.
+4. `World/PastObject.cs` hiçbir kürenin değmediği 1971 nesnelerinin çizimini kapatır. Performans için gereklidir.
+
+## 6. Su, dere ve fizik
+
+- `RisingWater`: Suyun yüksekliğini bir eğriyle artırır. `RisingWater.DepthAt(nokta)` herkesin ortak ölçüsüdür: oyuncu yavaşlar, boğulur, Elif kaçar.
+- `RiverCurrent`: Dereye giren oyuncuyu sürükler, bir can alır ve son bastığı kuru yere bırakır.
+- `NoisyProp`: İtilebilen kova, tabure ve tencereler. Sert çarparsa `NoiseSystem` üzerinden ses yayar.
+- `ThrownStone`: Rigidbody taş. İlk çarpmada gürültü çıkarır, `IDamageable` bir şeye çarptıysa sersemletir.
+
+## 7. Bölüm nasıl kuruldu?
+
+Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Yanki > 2 - Bölümü baştan kur** komutuyla araziyi, evleri, kuleyi, bitkileri, oynanış nesnelerini ve NavMesh'i üretir. Bu kod yalnız Editor'de çalışır, oyunun içinde yoktur.
+
+> Dikkat: Bu komut sahneyi sıfırdan kurar. Sahnede elle yaptığın değişiklik varsa silinir. Küçük ayarları `Data` dosyalarından yap.
+
+## 8. Sorulabilecek sorular
+
+**Neden davranış ağacı değil durum makinesi?** Davranış sayısı az ve geçişler belli. Her durum ayrı sınıf olduğu için okumak ve hata ayıklamak kolay.
+
+**Olaylar yerine doğrudan çağırsan ne olurdu?** `PlayerHealth` HUD'a, sese ve ekran efektine bağlanırdı. Birini kaldırınca kod derlenmezdi.
+
+**`OnEnable`/`OnDisable` içinde neden abone olup çıkıyorsun?** Sahne yeniden yüklenince yok olmuş nesneler olay almaya devam ederse hata oluşur.
+
+**`Linecast` neden iki kez atılıyor?** Göğüs siperin arkasındayken baş görünebilir. İkisi de kapalıysa oyuncu gerçekten saklıdır.
+
+**`CharacterController` neden, `Rigidbody` neden değil?** Üçüncü şahıs yürüyüşünde anında tepki ve yokuş denetimi istenir. Fizik gerektiren nesneler (taş, eşyalar) Rigidbody kullanır.
+
+**NPC takılırsa ne olur?** `StuckRecovery` üç aşamalı kurtarma yapar (bölüm 3.7).
+
+**Performans için ne yaptın?** 1971 nesneleri yalnız gerektiğinde çizilir, görme denetimi her karede değil saniyede on kez yapılır, ses taraması ayırmasız çalışır, görüntü kalitesi menüden üç kademeli ayarlanır.
+
+## 9. Elini alıştıracak denemeler
+
+Bunları sunumdan önce kendin yap. Kodu gerçekten öğrenmenin en kısa yolu budur.
+
+1. `Data/Suskun` dosyasında `hearing` değerini 1,35'ten 2,5'e çıkar. Oyun nasıl değişti?
+2. `Data/Bekci` içinde `viewAngle` değerini 95'ten 180'e çıkar, sahnede bekçiyi seçip çizilen koniye bak.
+3. `GuardSearch` içindeki arama yarıçapını (`8f`) `NpcConfig`'e yeni bir alan olarak taşı.
+4. `SuskunWander`'a yeni bir kural ekle: su yükseliyorsa kuleye doğru yürüsün.
+5. `NoiseKind`'a yeni bir ses türü ekle ve onu çıkaran bir `IInteractable` yaz.
+6. Kendi durumunu yaz: bekçi, arkadaşı sersemlemişse yanına gitsin (`GuardHelp`).
+
+3, 4 ve 6 numaralı denemeler NPC kodunun bir bölümünü kendi emeğin hâline getirir. Rubrik NPC mantığını senin yazmanı istediği için bunları yapıp ayrı ayrı commit etmen önemlidir.
