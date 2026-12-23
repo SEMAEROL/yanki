@@ -197,7 +197,7 @@ namespace Yanki.EditorTools
 
         static void Journal(Transform root, Ui ui, PlayerInputReader input, AudioSource audio)
         {
-            var r = Rect(root, "Mektup", new(1, 0.5f), new(1, 0.5f), new(-96, 30), new(560, 760)); var f = Fade(r, false, 0.3f);
+            var r = Rect(root, "Mektup", new(1, 0.5f), new(1, 0.5f), new(-96, 76), new(560, 740)); var f = Fade(r, false, 0.3f);
             var paper = Img(r, "ui_paper", new Color(0.93f, 0.9f, 0.84f)); paper.preserveAspect = false;
             Color ink = new(0.14f, 0.10f, 0.07f);
             var title = Text(Rect(r, "Baslik", new(0.5f, 1), new(0.5f, 1), new(0, -52), new(440, 60)), "", serif, 40, ink, TextAlignmentOptions.TopLeft);
