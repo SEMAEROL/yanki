@@ -88,6 +88,7 @@ namespace Yanki
             SetState(GameState.Intro);
             GameEvents.RaiseSubtitle(introLines);
             yield return new WaitForSeconds(introSeconds);
+            while (State == GameState.Intro && DialogueDirector.Instance.Busy) yield return null;    // son cümle yarıda kalmasın
             if (State == GameState.Intro) SetState(GameState.Playing);
         }
 

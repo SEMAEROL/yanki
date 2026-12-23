@@ -25,6 +25,9 @@ namespace Yanki
         public static event Action<LampPost> LampLit;
         public static event Action<Vector3> EchoCalled;
         public static event Action<SubtitleSequence> SubtitleRequested;
+        public static event Action<SubtitleLine> LineSpoken;         // altyazı ekrana gelirken
+        public static event Action LineEnded;                         // sırada replik kalmadı
+        public static event Action ProgressMade;                      // kapı açıldı, anahtar bulundu...
         public static event Action<LetterData> LetterFound;
         public static event Action<string> Toast;
         public static event Action<DangerLevel> DangerChanged;
@@ -45,6 +48,9 @@ namespace Yanki
         public static void RaiseLampLit(LampPost l) => LampLit?.Invoke(l);
         public static void RaiseEcho(Vector3 p) => EchoCalled?.Invoke(p);
         public static void RaiseSubtitle(SubtitleSequence s) { if (s != null) SubtitleRequested?.Invoke(s); }
+        public static void RaiseLine(SubtitleLine l) => LineSpoken?.Invoke(l);
+        public static void RaiseLineEnded() => LineEnded?.Invoke();
+        public static void RaiseProgress() => ProgressMade?.Invoke();
         public static void RaiseLetter(LetterData l) => LetterFound?.Invoke(l);
         public static void RaiseToast(string t) => Toast?.Invoke(t);
         public static void RaiseDanger(DangerLevel d) => DangerChanged?.Invoke(d);
@@ -59,7 +65,7 @@ namespace Yanki
             StateChanged = null; HealthChanged = null; PlayerHurt = null; PlayerDied = null; OilChanged = null;
             StaminaChanged = null; EchoCooldownChanged = null; StonesChanged = null; PromptChanged = null;
             ObjectiveChanged = null; LampLit = null; EchoCalled = null; SubtitleRequested = null; LetterFound = null;
-            Toast = null; DangerChanged = null; ElifFound = null; FloodStarted = null; BeaconLit = null;
+            Toast = null; LineSpoken = null; LineEnded = null; ProgressMade = null; DangerChanged = null; ElifFound = null; FloodStarted = null; BeaconLit = null;
         }
     }
 }

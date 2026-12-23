@@ -9,5 +9,6 @@ namespace Yanki
         public string title;
         public string origin;
         [TextArea(4, 12)] public string body;
+        [Tooltip("Mektubu yazanın sesinden okunuşu")] public AudioClip voice;
     }
 }

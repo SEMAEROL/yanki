@@ -59,11 +59,12 @@ namespace Yanki
         {
             bool playing = state is GameState.Playing or GameState.Paused;
             bool hunted = danger == DangerLevel.Hunted;
-            Fade(theme, state is GameState.Menu or GameState.Intro ? 0.8f : 0f, 0.35f);
-            Fade(explore, playing && !flood && !hunted ? 0.5f : 0f, 0.4f);
+            float duck = DialogueDirector.Instance.Busy ? 0.45f : 1f;                 // konuşma anlaşılsın diye müzik geri çekilir
+            Fade(theme, state is GameState.Menu or GameState.Intro ? 0.8f * duck : 0f, 0.35f);
+            Fade(explore, playing && !flood && !hunted ? 0.5f * duck : 0f, 0.4f);
             Fade(dangerTrack, playing && !flood && hunted ? 0.75f : 0f, 1.2f);
-            Fade(finale, playing && flood ? 0.85f : 0f, 0.6f);
-            Fade(ending, state == GameState.Ending ? 0.9f : 0f, 0.5f);
+            Fade(finale, playing && flood ? 0.85f * Mathf.Sqrt(duck) : 0f, 0.6f);
+            Fade(ending, state == GameState.Ending ? 0.9f * Mathf.Sqrt(duck) : 0f, 0.5f);
             night.volume = Mathf.MoveTowards(night.volume, MemoryField.Instance.IsInMemory(transform.position) ? 0.12f : 0.55f, Time.deltaTime * 0.3f);
             float lake = Mathf.Clamp01(1f - Mathf.Abs(transform.position.y - RisingWater.Level) / 9f);
             water.volume = Mathf.MoveTowards(water.volume, lake * 0.45f, Time.deltaTime * 0.3f);
