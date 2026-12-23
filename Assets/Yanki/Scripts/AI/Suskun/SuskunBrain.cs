@@ -7,18 +7,34 @@ namespace Yanki
     /// 1971'deki kendisi olur ve artık kimseye zarar vermez.
     /// Durumlar: Dormant, Wander, Investigate, Chase, Attack, Recoil, Homecoming, Peace, Stagger.
     /// </summary>
-    public class SuskunBrain : NpcBrain, IAlertable, IDamageable
+    public class SuskunBrain : NpcBrain, IAlertable, IDamageable, IInteractable
     {
         [SerializeField] bool startDormant;
         [SerializeField] Footsteps steps;
         [Tooltip("Hatırada yapacağı hareket: Wave, Talk, Work, Sit")] [SerializeField] string pastAction = "Talk";
 
+        [SerializeField] Barks barks;
+        [Tooltip("Unutulmuş adı; ışığa kavuşunca konuşma balonunda görünür")] [SerializeField] string personName;
+
         public string PastAction => pastAction;
+        public Barks Barks => barks;
+        public string PersonName => personName;
         public float LastHeardPlayer { get; private set; } = -99f;
         public float Courage { get; private set; }
         public Vector3 HomeLamp { get; private set; }
         public float HomeRadius { get; private set; }
         bool flood;
+
+        // Işığa kavuşan köylüyle konuşulabilir.
+        public string Prompt => personName + " ile konuş";
+        public float HoldSeconds => 0.2f;
+        public Vector3 PromptPoint => transform.position + Vector3.up * 1.3f;
+        public bool CanInteract(PlayerInteractor player) => Machine.Is<SuskunPeace>() && !DialogueDirector.Instance.Busy && !barks.Talking;
+        public void Interact(PlayerInteractor player)
+        {
+            barks.Say("sohbet", 0f, 6f);
+            body.PlayAction("Talk");
+        }
 
         protected override NpcState InitialState() => startDormant && !flood ? new SuskunDormant(this) : new SuskunWander(this);
 

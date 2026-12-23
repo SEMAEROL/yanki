@@ -41,7 +41,9 @@ namespace Yanki
             if (reachable && !g.Arrived) return;
             waiting = true;
             waitUntil = Time.time + Random.Range(2.5f, 5f);
-            g.Body.PlayAction(Random.value < 0.35f ? "Radio" : "LookAround");
+            bool radio = Random.value < 0.5f;
+            g.Body.PlayAction(radio ? "Radio" : "LookAround");
+            if (radio) g.Barks.Say("telsiz", 0.8f, 2f);
         }
 
         public override void Exit() => g.Body.StopAction();
@@ -55,7 +57,7 @@ namespace Yanki
         public override void Enter()
         {
             g.Mood = NpcMood.Curious;
-            g.Voice.Mutter();
+            if (!g.Barks.Say("kim", 0f, 1f)) g.Voice.Mutter();
         }
 
         public override void Tick()
@@ -91,7 +93,9 @@ namespace Yanki
                 return;
             }
             g.Halt();
-            if (Time.time - arrivedAt > g.Config.investigateSeconds) g.Machine.Change(new GuardPatrol(g));
+            if (Time.time - arrivedAt <= g.Config.investigateSeconds) return;
+            g.Barks.Say("vazgec", 0f, 2f);
+            g.Machine.Change(new GuardPatrol(g));
         }
 
         public override void Exit() { g.Body.StopAction(); g.Body.LookAt = null; }
@@ -161,12 +165,13 @@ namespace Yanki
             g.Mood = NpcMood.Curious;
             g.Awareness = 0.6f;
             point = g.Interest;
+            g.Barks.Say("nerede", 0.4f, 2f);
         }
 
         public override void Tick()
         {
             if (g.Awareness >= 1f) { g.Machine.Change(new GuardChase(g)); return; }
-            if (Elapsed > g.Config.searchSeconds) { g.Awareness = 0f; g.Machine.Change(new GuardPatrol(g)); return; }
+            if (Elapsed > g.Config.searchSeconds) { g.Barks.Say("vazgec", 0.5f, 2f); g.Awareness = 0f; g.Machine.Change(new GuardPatrol(g)); return; }
             if (Time.time < pauseUntil) { g.Halt(); return; }
             g.Body.LookAt = null;
             if (g.GoTo(point, g.Config.investigateSpeed * 1.25f, 0.6f) && !g.Arrived) return;
@@ -185,6 +190,7 @@ namespace Yanki
         {
             g.Mood = NpcMood.Afraid;
             g.Voice.Alert();
+            g.Barks.Say(g.Evacuating ? "su" : "kac", 0.5f, 2f);
             g.Body.LookAt = null;
         }
 

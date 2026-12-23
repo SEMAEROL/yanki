@@ -13,10 +13,12 @@ namespace Yanki
         [SerializeField] Transform towerTop;
         [SerializeField] AudioSource hum;
         [SerializeField] Collider touch;
+        [SerializeField] Barks barks;
         [SerializeField] float dangerRadius = 10f;
         [SerializeField] float auraRadius = 2.3f;
 
         public ObjectiveDirector Objectives => objectives;
+        public Barks Barks => barks;
         public Transform TowerTop => towerTop;
         public bool Found { get; private set; }
         public NpcBrain Danger { get; private set; }
@@ -41,6 +43,10 @@ namespace Yanki
 
         protected override void OnEnable() { base.OnEnable(); GameEvents.BeaconLit += OnBeacon; }
         protected override void OnDisable() { base.OnDisable(); GameEvents.BeaconLit -= OnBeacon; }
+        /// <summary>Okulun lambasında ablasına koşar ve sözleri bitene dek yanında kalır.</summary>
+        public void Meet(Transform sister) { if (!Machine.Is<ElifReunion>()) Machine.Change(new ElifReunion(this, sister)); }
+        public void LetGo() { if (Machine.Is<ElifReunion>()) Machine.Change(new ElifFollow(this)); }
+
         void OnBeacon() => Machine.Change(new ElifFarewell(this));
 
         protected override void Think()

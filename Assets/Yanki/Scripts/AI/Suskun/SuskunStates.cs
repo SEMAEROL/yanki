@@ -171,6 +171,7 @@ namespace Yanki
     public class SuskunHomecoming : SuskunState
     {
         Vector3 spot;
+        bool crossed;
         public SuskunHomecoming(SuskunBrain b) : base(b) { }
 
         public override void Enter()
@@ -180,12 +181,19 @@ namespace Yanki
             s.Body.LookAt = s.HomeLamp + Vector3.up * 2f;
             s.Voice.IdleEnabled = false;
             s.Voice.Calm();
+            s.Barks.Say("kurtar", Random.Range(0.3f, 1.2f), 9f);          // karanlıktan ışığa ilk söz
             Vector2 r = Random.insideUnitCircle.normalized * Random.Range(4.5f, Mathf.Max(6f, s.HomeRadius * 0.6f));
             spot = s.RandomPoint(s.HomeLamp + new Vector3(r.x, 0f, r.y), 2.5f);
         }
 
         public override void Tick()
         {
+            if (!crossed && Elapsed > 4f && MemoryField.Instance.IsInMemory(s.transform.position, 0.6f))
+            {
+                crossed = true;
+                s.Barks.Named = s.PersonName;                                         // adını hatırladı
+                s.Barks.Say("huzur", 0.4f, 40f);
+            }
             if (Elapsed < 1.6f) { s.Halt(); s.Face(s.HomeLamp, 120f); return; }
             if (s.GoTo(spot, s.Config.walkSpeed) && !s.Arrived && Elapsed < 40f) return;
             s.Machine.Change(new SuskunPeace(s));
@@ -195,8 +203,9 @@ namespace Yanki
     /// <summary>1971'deki gündelik hayatına döner; Defne geçerken ona bakar.</summary>
     public class SuskunPeace : SuskunState
     {
-        float nextAction;
+        float nextAction, nextGreeting = 0f;
         public SuskunPeace(SuskunBrain b) : base(b) { }
+        public override void Enter() { s.Barks.Named = s.PersonName; nextGreeting = Time.time + 12f; }
 
         public override void Tick()
         {
@@ -204,6 +213,11 @@ namespace Yanki
             bool near = s.PlayerDistance < 5f;
             s.Body.LookAt = near ? Player.HeadPosition : s.HomeLamp + Vector3.up * 1.6f;
             if (near) s.Face(Player.transform.position, 70f);
+            if (near && Time.time > nextGreeting && !DialogueDirector.Instance.Busy)
+            {
+                nextGreeting = Time.time + Random.Range(35f, 60f);
+                s.Barks.Say("selam", 0f, 3f);
+            }
             if (Time.time < nextAction) return;
             nextAction = Time.time + Random.Range(6f, 11f);
             s.Body.PlayAction(near && Random.value < 0.5f ? "Wave" : s.PastAction);

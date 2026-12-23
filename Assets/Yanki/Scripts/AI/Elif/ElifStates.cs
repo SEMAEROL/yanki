@@ -69,7 +69,7 @@ namespace Yanki
                 e.Body.LookAt = null;
                 if (e.GoTo(e.Interest, e.Config.investigateSpeed) && !e.Arrived && Elapsed < 7f) return;
                 waved = true;
-                e.Voice.Mutter();
+                if (!e.Barks.Say("gel", 0f, 1f)) e.Voice.Mutter();
                 e.Body.PlayAction("Wave");
             }
             e.Halt();
@@ -79,6 +79,22 @@ namespace Yanki
         }
 
         public override void Exit() => e.Body.StopAction();
+    }
+
+    /// <summary>Elli yıl sonra ablasına koşar, elini tutar.</summary>
+    public class ElifReunion : ElifState
+    {
+        readonly Transform sister;
+        public ElifReunion(ElifBrain b, Transform who) : base(b) => sister = who;
+        public override void Tick()
+        {
+            e.Body.LookAt = sister.position + Vector3.up * 1.45f;
+            if (Vector3.Distance(e.transform.position, sister.position) > 1.15f) { e.GoTo(sister.position, e.Config.investigateSpeed, 0.9f); return; }
+            e.Halt();
+            e.Face(sister.position);
+            e.Body.ReachFor = sister.position + Vector3.up * 1.0f;
+        }
+        public override void Exit() { e.Body.ReachFor = null; e.Body.LookAt = null; }
     }
 
     /// <summary>Tehlikeyi ondan önce sezer: irkilir, Defne'nin arkasına geçip çömelir.</summary>
@@ -91,6 +107,7 @@ namespace Yanki
         {
             e.Mood = NpcMood.Afraid;
             e.Voice.Alert();
+            e.Barks.Say("dikkat", 0.6f, 1f);
         }
 
         public override void Tick()
@@ -121,7 +138,7 @@ namespace Yanki
     {
         public ElifPanic(ElifBrain b) : base(b) { }
 
-        public override void Enter() { e.Mood = NpcMood.Afraid; e.Voice.Alert(); }
+        public override void Enter() { e.Mood = NpcMood.Afraid; e.Voice.Alert(); e.Barks.Say("su", 0.5f, 3f); }
 
         public override void Tick()
         {

@@ -11,8 +11,10 @@ namespace Yanki
         [SerializeField] Transform[] route;
         [SerializeField] Transform evacuation;
         [SerializeField] Light torch;
+        [SerializeField] Barks barks;
 
         public Transform[] Route => route;
+        public Barks Barks => barks;
         public Transform Evacuation => evacuation;
         public int RouteIndex { get; set; }
         public NpcBrain Threat { get; private set; }
@@ -79,6 +81,7 @@ namespace Yanki
         public void RaiseAlarm()
         {
             voice.Alert();
+            barks.Say("yakala", 0.7f, 1.5f);
             NoiseSystem.Emit(transform.position, 20f, NoiseKind.Whistle, this);    // düdüğü Suskunlar da duyar!
             AlertNetwork.Raise(this, Interest, config.alertRadius);
         }
