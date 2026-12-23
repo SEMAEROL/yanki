@@ -10,9 +10,9 @@ Kod altı klasöre ayrılır:
 
 | Klasör | Görevi |
 |---|---|
-| `Core` | Oyunun durumu, hedef sırası, olaylar, ara sahneler |
+| `Core` | Oyunun durumu, hedef sırası, konuşma sırası, olaylar, ara sahneler |
 | `Player` | Hareket, kamera, can, fener, taş, seslenme |
-| `AI` | NPC duyuları, durum makinesi, Bekçi, Suskun, Elif |
+| `AI` | NPC duyuları, durum makinesi, Bekçi, Suskun, Elif, Nine, NPC'lerin konuşması |
 | `World` | Hatıra (1971) alanı, su, dere, devrilen eşyalar |
 | `Interaction` | Lamba, kapı, jeneratör, çan, toplanan eşyalar |
 | `UI`, `Audio` | Göstergeler, menüler, müzik ve ayak sesi |
@@ -41,7 +41,20 @@ stateDiagram-v2
 
 Bütün geçişler `SetState` metodundan geçer. Bu metot zamanı durdurur (`Time.timeScale`), fare imlecini açar ya da kilitler ve `StateChanged` olayını yayınlar. Menüler, HUD ve müzik bu olayı dinleyip kendini ayarlar.
 
-`Core/ObjectiveDirector.cs` hikâyenin sırasını bilir: beş lambanın listesi, her birinin hedef yazısı ve altyazısı. Beşinci lamba yanınca 11 saniye bekler, seli başlatır ve kulenin ateşini kullanıma açar.
+`Core/ObjectiveDirector.cs` hikâyenin sırasını bilir: beş lambanın listesi, her birinin hedef yazısı, ipucu yazısı ve replikleri. Bütün lambalar yanıp Elif bulununca kardeşlerin konuşmasının bitmesini bekler, seli başlatır ve kulenin ateşini kullanıma açar.
+
+**Yol kapalıysa hedef değişir.** Her lamba adımında isteğe bağlı bir `gate` (kapı) ve `unlocker` (onu açan şey) vardır. Sıradaki hedef şöyle seçilir:
+
+```mermaid
+flowchart TD
+    A[Yakılmamış ilk lamba] --> B{Önünde kilitli kapı var mı?}
+    B -- evet --> C[Hedef: kapıyı açan şey<br/>jeneratör ya da anahtar]
+    B -- hayır --> D{Son lamba ve Elif bulunmadı mı?}
+    D -- evet --> E[Hedef: Elif]
+    D -- hayır --> F[Hedef: lamba]
+```
+
+`CurrentTarget()` bu hedefin konumunu verir. Ekrandaki hedef yazısı, Q ile çıkan işaret (`UI/TargetMarkerView.cs`), Elif'in yol göstermesi ve ninenin eliyle gösterdiği yön hep aynı metodu kullanır; bu yüzden birbirleriyle çelişmezler.
 
 **Kayıt noktası:** Lamba yanınca `GameManager.OnLampLit` o lambanın yanındaki noktayı saklar. `ContinueFromCheckpoint` oyuncuyu oraya koyar, canını doldurur, suyu geri çeker ve NPC'leri başlangıç yerlerine yollar. Yanan lambalar sönmez.
 
@@ -57,7 +70,7 @@ Her davranış ayrı bir sınıftır ve üç metodu vardır: `Enter` (duruma gir
 
 ### 3.2 Ortak gövde (`AI/NpcBrain.cs`)
 
-Bekçi, Suskun ve Elif bu sınıftan türer. İçinde `NavMeshAgent`, duyular ve durum makinesi vardır. Her karede iki şey yapar:
+Bekçi, Suskun, Elif ve Nine bu sınıftan türer. İçinde `NavMeshAgent`, duyular ve durum makinesi vardır. Her karede iki şey yapar:
 
 - `Think()`: durumdan bağımsız, öncelikli kararlar. Örneğin bekçi hangi durumda olursa olsun yakınında Suskun görürse kaçar.
 - `Machine.Tick()`: o anki durumun davranışı.
@@ -124,12 +137,51 @@ stateDiagram-v2
 
 - **Cesaret:** Fener Suskunu geri iter ama ışıkta kaldıkça `Courage` artar. 8 saniyede dolar ve Suskun ışığa rağmen saldırır. Bu yüzden fener kalıcı çözüm değildir.
 - **Homecoming ve Peace:** Lamba yandığında yakındaki Suskunlar düşman olmaktan çıkar, 1971'deki gündelik işlerine döner. Oyunun ana fikri budur: düşmanı öldürmezsin, eve çağırırsın.
+- **Konuşma:** `Homecoming`'e girerken yardım ister ("Kurtar beni... Çok karanlık."). Işığın sınırını geçtiği anda (`MemoryField.IsInMemory`) adını hatırlar ve balonunda adı yazar. `Peace` durumunda yanına gidip E ile konuşabilirsin.
 
 ### 3.6 Elif: yoldaş (`AI/Elif/`)
 
-`Hidden` (okulda bekler), `Follow` (yanında yürür), `Lead` (6 saniye durursan hedefe doğru koşup el sallar), `Hide` (tehlikede arkana saklanır), `Panic` (su gelince kuleye koşar), `Farewell` (son sahne). 20 metreden geride kalırsa kameranın görmediği bir noktaya ışınlanır, böylece kaybolmaz.
+`Hidden` (okulda bekler), `Follow` (yanında yürür), `Lead` (6 saniye durursan hedefe doğru koşup el sallar), `Hide` (tehlikede arkana saklanır), `Panic` (su gelince kuleye koşar), `Reunion` (okul lambasında ablasına sarılır), `Farewell` (son sahne). 20 metreden geride kalırsa kameranın görmediği bir noktaya ışınlanır, böylece kaybolmaz.
 
-### 3.7 Takılmama ve animasyon
+### 3.7 Nine: anlatıcı ve rehber (`AI/Nine/`)
+
+Nine Defne'nin büyükannesi, Elif'in ablasıdır. Beş lambanın her birinde ayrı bir `NineBrain` durur ve her biri bir öncekinden gençtir: 70, 55, 35, 19, 19 yaş.
+
+```mermaid
+stateDiagram-v2
+    Memory --> Arrive: lambası yandı
+    Arrive --> Tell: Defne'nin yanına geldi
+    Tell --> Guide: anlatacağı bitti
+    Guide --> Wait: yönü eliyle gösterdi
+    Wait --> Tell: E ile soruldu ya da Defne 45 sn oyalandı
+    Memory --> Reunion: okul lambası yandı
+    Reunion --> Guide: kardeşler konuştu
+    Wait --> Farewell: işaret ateşi yandı
+```
+
+- **Memory:** Lamba yanmadan görünmez, çünkü malzemesi "1971" diye işaretlidir (bölüm 5). Q halkası üstünden geçerken bir an belirir.
+- **Arrive:** Hedefi Defne'nin yanı değil, **ekranda görüneceği yerdir**. `InView` kameranın baktığı yönü alır, nine hangi yandan geliyorsa 24 derece o yana açar ve 2,4 m öteye bir nokta seçer. Hedef yarım saniyede bir yenilendiği için oyuncu dönerse nine de yolunu değiştirir.
+- **Reunion:** Önce nine görünen bir yere, sonra Elif ona koşar. İkisi buluşmadan (ya da 14 saniye geçmeden) konuşma başlamaz.
+- **Işıktan çıkamaz:** `InsideLight` gideceği her noktayı lambanın küresinin içine çeker (`Vector3.ClampMagnitude`). Hikâyedeki "Işık nerede biterse ben de orada biterim" cümlesinin koddaki karşılığı budur.
+- **Hint:** Sorulunca `objectives.Blocked` değerine bakar. Yol kapalıysa jeneratörü ya da anahtarı, açıksa yolu tarif eder.
+
+### 3.8 Konuşma
+
+Dört parçadan oluşur:
+
+| Bileşen | İşi |
+|---|---|
+| `Core/DialogueDirector.cs` | Hikâye repliklerinin sırası. Aynı anda tek kişi konuşur; sıradaki cümle öncekinin sesi bitince başlar |
+| `AI/Speaker.cs` | Karakterin ağzı. Sesi 3B çalar ve çene kemiğini sesin o anki şiddetine göre döndürür (`AudioSource.GetOutputData`) |
+| `AI/Barks.cs` | Kısa laflar ("Kim var orada?"). Durum yalnız `Say("kim")` der, hangi cümlenin seçileceğine `Barks` karar verir |
+| `UI/SpeechBubble.cs` | Konuşanın başının üstündeki yazı |
+
+- **Kalabalıkta sıra:** Lamba yanınca birkaç köylü aynı anda konuşmak ister. `Barks.Rank` en yakındakini ve ekranda görüneni öne alır; ötekiler onun sözü bitene kadar bekler, sırası gecikirse vazgeçer.
+- **Hikâyeye saygı:** `polite` işaretli laflar (selam, sohbet) `DialogueDirector.Busy` iken söylenmez.
+- **Yenilince:** Yarıda kalan cümle kuyruğun başına geri konur, Defne lambaya dönünce oradan sürer.
+- Bütün sözler `Editor/World/StoryGen.cs` dosyasındadır. Menüdeki **Yanki > 4** komutu onları `Tools/voice_lines.json` dosyasına yazar, `Tools/make_voices.py` seslendirir.
+
+### 3.9 Takılmama ve animasyon
 
 `AI/StuckRecovery.cs` 0,8 saniyede bir bakar: NPC yürümek istiyor ama ilerlememişse önce yolu yeniden hesaplar, sonra yana kayar, en son en yakın boş noktaya alınır. `Recoveries` sayacı kaç kez gerektiğini gösterir.
 
@@ -141,9 +193,9 @@ stateDiagram-v2
 
 - `PlayerInputReader`: Input System'dan tuşları okuyan tek sınıf. Diğerleri buradan alır.
 - `PlayerMotor`: `CharacterController` ile hareket. Yön kameraya göre hesaplanır. **Yokuş:** hız, zeminin normaline yansıtılır (`Vector3.ProjectOnPlane`), böylece yokuş aşağı sekmez; `slopeLimit`'ten dik yüzeyde kayar. **Coyote time:** kenardan düştükten sonra 0,12 saniye daha zıplayabilirsin.
-- `CameraRig`: Fareyle yalnız hedef noktayı döndürür. Duvara girmeyi Cinemachine'in `ThirdPersonFollow` bileşenindeki engel çözücü önler. Nişanda yaklaşır, koşarken uzaklaşır.
+- `CameraRig`: Fareyle yalnız hedef noktayı döndürür. Duvara girmeyi Cinemachine'in `ThirdPersonFollow` bileşenindeki engel çözücü önler. Nişanda yaklaşır, koşarken uzaklaşır. `KeepPlayerVisible` kamera ile Defne'nin arasına giren karakteri gizler, yalnız gölgesi kalır (`ShadowsOnly`). Giriş sınırı 0,45 m, çıkış sınırı 0,65 m'dir; aradaki fark, sınırda duran birinin yanıp sönmesini önler.
 - `PlayerInteractor`: Çevredeki `IInteractable` nesneler arasından mesafe ve bakış yönüne göre en uygununu seçer.
-- `EchoCaller` (Q): Hatıra halkasını başlatır, 24 metre yarıçaplı gürültü çıkarır ve hedefin yönünden Elif'in cevabını çalar. Yardım ister ama yerini de ele verir.
+- `EchoCaller` (Q): Hatıra halkasını başlatır, 24 metre yarıçaplı gürültü çıkarır ve hedefin yönünden Elif'in cevabını çalar. Ekranda hedefin yeri ve uzaklığı birkaç saniye görünür. Yardım ister ama yerini de ele verir.
 - `StoneThrower`: Atışın yayını adım adım hesaplayıp `Linecast` ile düşeceği yeri bulur.
 
 ## 5. Hatıra sistemi: 1971 nasıl görünüyor?
@@ -180,7 +232,13 @@ Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Ya
 
 **`CharacterController` neden, `Rigidbody` neden değil?** Üçüncü şahıs yürüyüşünde anında tepki ve yokuş denetimi istenir. Fizik gerektiren nesneler (taş, eşyalar) Rigidbody kullanır.
 
-**NPC takılırsa ne olur?** `StuckRecovery` üç aşamalı kurtarma yapar (bölüm 3.7).
+**NPC takılırsa ne olur?** `StuckRecovery` üç aşamalı kurtarma yapar (bölüm 3.9).
+
+**Konuşma sesleri nereden geldi?** Hepsi yapaydır; Chatterbox adlı açık kaynak modelle bilgisayarda üretildi, gerçek kimsenin sesi kopyalanmadı. Oyun çalışırken yapay zekâ çalışmaz, yalnız hazır `.ogg` dosyaları çalınır.
+
+**Ninenin ağzı nasıl oynuyor?** Hazır animasyon yok. `Speaker.LateUpdate` sesin son 256 örneğinin şiddetini ölçer, çene kemiğini o kadar açar. `LateUpdate` olması önemlidir: Animator kemikleri `Update`'ten sonra yerleştirir, çene onun üstüne eklenir. Göz kırpma da aynı yerdedir: üst kapak kemiği birkaç saniyede bir alt kapağın yerine iner ve geri çıkar.
+
+**Oyuncu jeneratörü bulamazsa?** Aynı bilgi altı yoldan verilir: hedef yazısı, kapıdaki uyarı levhası ve kırmızı ışık, kapıdan jeneratöre giden ampullü kablo, meydandaki tabela, ninenin sözü ve Q ile çıkan işaret.
 
 **Kare hızını nasıl ölçtün?** `YANKI.exe -benchmark` ile oyun köyü kendi kendine gezer, her lambanın önceki ve sonraki kare sürelerini `benchmark.txt` dosyasına yazar (`Core/Benchmark.cs`). Dosya `%USERPROFILE%\AppData\LocalLow\CSE4213\YANKI` klasöründedir. Sunumdan önce Unity'nin Profiler penceresiyle de bir kez bak: Window > Analysis > Profiler.
 
@@ -197,6 +255,7 @@ Bunları sunumdan önce kendin yap. Kodu gerçekten öğrenmenin en kısa yolu b
 3. `GuardSearch` içindeki arama yarıçapını (`8f`) `NpcConfig`'e yeni bir alan olarak taşı.
 4. `SuskunWander`'a yeni bir kural ekle: su yükseliyorsa kuleye doğru yürüsün.
 5. `NoiseKind`'a yeni bir ses türü ekle ve onu çıkaran bir `IInteractable` yaz.
+   Ardından bir köylünün `Barks` bileşenine yeni bir laf havuzu ekle ve `SuskunPeace` içinden `Say` ile çağır.
 6. Kendi durumunu yaz: bekçi, arkadaşı sersemlemişse yanına gitsin (`GuardHelp`).
 
 3, 4 ve 6 numaralı denemeler NPC kodunun bir bölümünü kendi emeğin hâline getirir. Rubrik NPC mantığını senin yazmanı istediği için bunları yapıp ayrı ayrı commit etmen önemlidir.

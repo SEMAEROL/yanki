@@ -2,7 +2,7 @@
 
 **CSE 4213 Game Programming, dönem projesi · 3B parkur · Unity 6.3 LTS (6000.3.31f1), HDRP**
 
-1971'de baraj suyu altında kalan Yankı köyü, su bir geceliğine çekilince ortaya çıkar. Defne, ninesinin son isteği için köye iner: beş lambayı yakacak, elli yıldır orada bekleyen küçük Elif'i bulacak ve su geri gelmeden saat kulesine çıkacaktır. Yanan her lambanın çevresinde dünya 1971'e döner: evler onarılır, ot biter, güneş açar.
+1971'de baraj suyu altında kalan Yankı köyü, su bir geceliğine çekilince ortaya çıkar. Defne, ninesinin son isteği için köye iner: beş lambayı yakacak, elli yıldır orada bekleyen küçük Elif'i bulacak ve su geri gelmeden saat kulesine çıkacaktır. Yanan her lambanın çevresinde dünya 1971'e döner: evler onarılır, ot biter, güneş açar. Işıkta ninesi de vardır: hikâyeyi o anlatır ve Defne Elif'e yaklaştıkça gençleşir.
 
 Üçüncü şahıs gizlilik ve keşif oyunu. Yolu bilen biri yaklaşık 6 dakikada bitirir; ilk oynayışta 8–12 dakika sürmesi beklenir.
 
@@ -22,17 +22,17 @@
 | Boşluk | Zıpla |
 | E (basılı tut) | Lamba yak, kapı aç, eşya al, konuş |
 | F | Feneri aç, kapat (Suskunları ürkütür, Bekçiler görür) |
-| Q | Seslen: birkaç saniye 1971'i gösterir, yolu söyler, herkes duyar |
+| Q | Seslen: birkaç saniye 1971'i gösterir, hedefi ekranda işaretler, herkes duyar |
 | Sağ fare tuşu (basılı tut, bırak) | Taş at |
 | Tab / Esc | Mektuplar / Duraklat |
 
 ## Oynanış
 
-1. Lambaları yak. Her lamba aynı zamanda kayıt noktasıdır ve içinde canın yenilenir.
-2. **Suskunlar** görmez, duyar. Eğil, taşla şaşırt ya da fenerle geri it.
+1. Lambaları yak. Her lamba aynı zamanda kayıt noktasıdır ve içinde canın yenilenir. **Ninen** ışıkta yanına gelir, hikâyeyi anlatır ve gidilecek yönü gösterir. Takılırsan yanına dönüp E ile konuş: duruma göre ipucu verir.
+2. **Suskunlar** görmez, duyar. Eğil, taşla şaşırt ya da fenerle geri it. Işık onlara değince yardım ister, adlarını hatırlar ve 1971'deki hayatlarına dönerler.
 3. **Bekçiler** duymaktan çok görür. Suskunlardan korkarlar; ikisini birbirine düşürebilirsin.
 4. Köprü yalnız 1971'de sağlamdır; önce yanındaki lamba yanmalıdır.
-5. Bekçi kampındaki jeneratör yukarı mahallenin, ninenin evindeki anahtar okulun kapısını açar.
+5. Yukarı mahallenin kapısı elektrikle kilitlidir. Ampullü kablo kapıdan bekçi kampındaki jeneratöre gider; jeneratör susunca kapı açılır. Ninenin evi solda, kapısında fener yanan evdir. İçindeki anahtar okulun kapısını açar.
 6. Elif'i bul, son lambayı yak, sudan önce kulenin tepesine çık ve işaret ateşini yak.
 
 **Kazanma:** işaret ateşini yakmak. **Kaybetme:** üç canı bitirmek ya da boğulmak.
@@ -43,14 +43,14 @@ Yollar `Assets/Yanki/Scripts/` altındadır.
 
 | Ölçüt | Projedeki karşılığı | Dosyalar |
 |---|---|---|
-| **NPC ve düşman yapay zekâsı (25)** | Üç NPC türü, hepsi `NavMeshAgent`. Bekçi 8 durum (Patrol, Suspicious, Investigate, Chase, Attack, Search, Flee, Stagger), Suskun 9 durum, Elif 6 durum. Görüş konisi ve `Linecast` ile görme, gürültü sistemiyle duyma, alarmla haberleşme, takılma kurtarma. Yürüyüş animasyonu ajanın gerçek hızını izler | `AI/` |
+| **NPC ve düşman yapay zekâsı (25)** | Dört NPC türü, hepsi `NavMeshAgent`. Bekçi 8 durum (Patrol, Suspicious, Investigate, Chase, Attack, Search, Flee, Stagger), Suskun 9 durum, Elif 7 durum, Nine 7 durum. Görüş konisi ve `Linecast` ile görme, gürültü sistemiyle duyma, alarmla haberleşme, takılma kurtarma. Yürüyüş animasyonu ajanın gerçek hızını izler | `AI/` |
 | **Oyuncu ve kamera (15)** | Input System, `CharacterController`; yürüme, koşma, eğilme, zıplama, yokuş ve kayma. Cinemachine üçüncü şahıs kamera, duvar çözücü, nişan ve koşu mesafesi | `Player/PlayerMotor.cs`, `Player/CameraRig.cs`, `Data/Kontroller.inputactions` |
 | **Oyun döngüsü (10)** | Ana menü, giriş, oyun, duraklatma, yenilgi, son; kayıt noktasından devam ve baştan başlama tek yöneticiden geçer | `Core/GameManager.cs`, `Core/ObjectiveDirector.cs` |
 | **Bölüm tasarımı (10)** | Tek kesintisiz bölüm: iskele ve göl dibi, dere ve köprü, meydan, bekçi kampı, yukarı mahalle, okul, saat kulesi. Lambalar yolu gösterir, NavMesh köyün tamamını ve kule merdivenini kapsar | `Scenes/Yanki.unity`, `Editor/World/` |
 | **Fizik ve etkileşim (8)** | Rigidbody taş; itilince devrilip ses çıkaran 17 eşya (Suskunlar duyar), tetik alanları, katmanlar, ışın sorguları. Etkileşimler: lamba, kapı, jeneratör, çan, anahtar, mektup, gaz, taş, işaret ateşi. Dere akıntısı ve yükselen su | `Interaction/`, `World/NoisyProp.cs`, `World/RiverCurrent.cs`, `World/RisingWater.cs` |
-| **Arayüz (7)** | Olaylarla güncellenen HUD, NPC başı üstü ve etkileşim ipucu dünya uzayında, ayarlar, mektup defteri | `UI/` |
+| **Arayüz (7)** | Olaylarla güncellenen HUD, hedef ve nasıl ulaşılacağı, hedef işareti, NPC başı üstü göz ve etkileşim ipucu dünya uzayında, konuşma balonları, ayarlar, mektup defteri | `UI/` |
 | **Animasyon ve geri bildirim (8)** | Blend tree yürüyüş, eylem durumları, ters kinematik (uzanma, yüz kapama, bakış), hasar sarsıntısı, kıvılcım, alev, post-process hacimleri | `AI/NpcAnimator.cs`, `Player/PlayerAnimator.cs`, `UI/ScreenEffects.cs` |
-| **Ses (5)** | Duruma göre geçişen müzik katmanları, 3B ses kaynakları, zemine göre ayak sesi, ses ve müzik ayarı | `Audio/` |
+| **Ses (5)** | Duruma göre geçişen müzik katmanları, 3B ses kaynakları, zemine göre ayak sesi, ses ve müzik ayarı. 160 seslendirilmiş Türkçe cümle: konuşanın ağzından 3B gelir, çene sesle oynar, konuşma sırasında müzik kısılır | `Audio/`, `Core/DialogueDirector.cs`, `AI/Speaker.cs`, `AI/Barks.cs` |
 | **Kod mimarisi (7)** | Küçük bileşenler, `ScriptableObject` ayarları, `GameEvents` olayları, arayüzler (`IInteractable`, `IDamageable`, `IAlertable`), adımları izlenebilen Git geçmişi | hepsi |
 | **Build ve performans (5)** | Windows build; ölçümler aşağıda | `World/QualityController.cs` |
 
@@ -62,17 +62,17 @@ Windows sürümü, 1920×1080, varsayılan kalite, RTX 3060 Laptop (6 GB) ve i7-
 
 | Yer | Ortalama | En yavaş %1 |
 |---|---|---|
-| Ana menü | 121 fps | 93 fps |
-| Beş lamba, gece | 142–167 fps | 58–116 fps |
-| Beş lamba, 1971 görünümü | 120–159 fps | 70–124 fps |
+| Ana menü | 120 fps | 98 fps |
+| Beş lamba, gece | 143–166 fps | 78–107 fps |
+| Beş lamba, 1971 görünümü | 114–150 fps | 77–107 fps |
 
-- En uzun tek kare, ilk lamba yandığı anda 135 ms'dir. Diğer duraklarda 35 ms'yi geçmez.
-- En yüksek bellek kullanımı yaklaşık 1,1 GB'tır.
-- Aynı ölçümde 22 NPC'nin tamamı NavMesh üzerindeydi, takılan olmadı ve günlükte hata çıkmadı.
+- En uzun tek kare, ilk lamba yandığı anda 147 ms'dir. Diğer duraklarda 24 ms'yi geçmez.
+- En yüksek bellek kullanımı yaklaşık 0,9 GB'tır.
+- Aynı ölçümde 27 NPC'nin tamamı NavMesh üzerindeydi, takılan olmadı ve günlükte hata çıkmadı.
 
 ## Yapay zekâ kullanımı
 
-Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış kodu, **NPC yapay zekâsı dahil**, bölüm kurucu araçlar, shader'lar ve ses üretici betik Claude (Anthropic) ile yazıldı. Hikâye, "Karasu: Su Çekilince" adlı tarayıcı oyunundan (maymunakli.com/oyunlar/karasu-opus) esinlenir; ondan kod, görsel ya da ses alınmadı. Kodun nasıl çalıştığı [KOD_REHBERI.md](KOD_REHBERI.md) dosyasında anlatılır.
+Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış kodu, **NPC yapay zekâsı dahil**, bölüm kurucu araçlar, shader'lar ve ses üretici betik Claude (Anthropic) ile yazıldı. **Bütün konuşma sesleri yapaydır:** Chatterbox Multilingual modeliyle bu bilgisayarda üretildi. Gerçek bir kişinin sesi kopyalanmadı; karakter sesleri modelin hazır sesinin perdesi ve tınısı değiştirilerek türetildi. Dosyalarda modelin duyulmayan yapay ses damgası vardır. Hikâye, "Karasu: Su Çekilince" adlı tarayıcı oyunundan (maymunakli.com/oyunlar/karasu-opus) esinlenir; ondan kod, görsel ya da ses alınmadı. Kodun nasıl çalıştığı [KOD_REHBERI.md](KOD_REHBERI.md) dosyasında anlatılır.
 
 ## Kullanılan varlıklar
 
@@ -80,9 +80,10 @@ Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış ko
 |---|---|---|
 | Modeller, yüzey dokuları, gökyüzü (`qwantani_moonrise_puresky`) | [Poly Haven](https://polyhaven.com) | CC0 |
 | Karakterler ve hareket kayıtları | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) | MIT (`Art/Characters/ROCKETBOX_LICENSE.md`) |
+| Konuşma sesleri (`Audio/Voice/`) | [Chatterbox Multilingual V3](https://huggingface.co/ResembleAI/chatterbox) (Resemble AI) ile üretildi | MIT |
 | Alegreya, Barlow Condensed yazı tipleri | [Google Fonts](https://fonts.google.com) | SIL OFL 1.1 (`Art/Fonts/`) |
 | Unity paketleri: HDRP, Cinemachine, AI Navigation, Input System, TextMesh Pro | Unity | Unity Companion License |
 
 Poly Haven modelleri: Assets/Yanki/Art/Models klasöründeki her klasör, sitedeki aynı adlı varlıktır. Dokular da dosya adlarıyla aynıdır.
 
-Hazır şablon veya oyun kiti kullanılmadı. Arazi, evler, kule, köprü, çeşme, sandal, ağaçlar ve otlar `Assets/Yanki/Editor/World/` içindeki kodla; bütün ses ve müzik `Tools/make_audio.py` ile; alev ve arayüz simgeleri `Tools/make_flame.py` ve `Tools/make_icons.py` ile üretildi.
+Hazır şablon veya oyun kiti kullanılmadı. Arazi, evler, kule, köprü, çeşme, sandal, ağaçlar ve otlar `Assets/Yanki/Editor/World/` içindeki kodla; bütün efekt ve müzik `Tools/make_audio.py` ile; konuşmalar `Tools/make_voices.py` ile; ninenin yaşlanan yüzü ve kumaşları `Tools/make_nine.py` ile (Rocketbox karakterinden türetildi), tabelalar `Tools/make_signs.py` ile; alev ve arayüz simgeleri `Tools/make_flame.py` ve `Tools/make_icons.py` ile üretildi.
