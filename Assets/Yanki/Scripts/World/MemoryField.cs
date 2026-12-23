@@ -39,8 +39,11 @@ namespace Yanki
         readonly Vector4[] packed = new Vector4[MaxLamps];
         readonly List<PastObject> past = new();
 
+        const int WarmFrames = 6;
+
         Vector3 pulseCenter;
         float pulseRadius = -1f, pulseMax, currentSpeed;
+        int warmed;
 
         public bool PulseActive => pulseRadius >= 0f;
         public Vector3 PulseCenter => pulseCenter;
@@ -111,6 +114,9 @@ namespace Yanki
                 if (pulseRadius > pulseMax) pulseRadius = -1f;
             }
             Push();
+            // İlk birkaç kare geçmiş açık bırakılır: küre olmadığı için tek pikseli bile görünmez ama ekran kartı
+            // doku ve gölgelendiricileri yükler; böylece ilk lamba yanınca oyun takılmaz.
+            if (warmed++ < WarmFrames) return;
             foreach (var p in past) p.SetVisible(Touches(p.Bounds));
         }
 

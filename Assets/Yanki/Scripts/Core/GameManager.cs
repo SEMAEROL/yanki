@@ -50,6 +50,17 @@ namespace Yanki
 
         void Start() => SetState(GameState.Menu);
 
+        /// <summary>Oyuncu başka pencereye geçerse oyun kendiliğinden durur (Editor'de ve ölçümde durmaz).</summary>
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused && !Application.isEditor && !Benchmark.Running) PauseIfPlaying();
+        }
+
+        void PauseIfPlaying()
+        {
+            if (State == GameState.Playing) SetState(GameState.Paused);
+        }
+
         void Update()
         {
             if (IsPlaying) PlayTime += Time.deltaTime;

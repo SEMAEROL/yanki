@@ -56,7 +56,12 @@ namespace Yanki
             if (Hearing) Hearing.Heard -= OnHeard;
         }
 
-        protected virtual void Start() => Machine.Change(InitialState());
+        // Ajan sahnede kapalı kaydedilir: Windows sürümünde ajanlar NavMesh'ten önce uyanır ve açık olsalar yere bağlanamazdı.
+        protected virtual void Start()
+        {
+            Agent.enabled = true;
+            Machine.Change(InitialState());
+        }
 
         protected virtual void Update()
         {

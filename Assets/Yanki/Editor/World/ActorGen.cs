@@ -254,7 +254,7 @@ namespace Yanki.EditorTools
 
         static NavMeshAgent Agent(GameObject go, float radius, float height, int priority)
         {
-            var a = go.AddComponent<NavMeshAgent>();
+            var a = go.AddComponent<NavMeshAgent>(); a.enabled = false;   // NpcBrain.Start açar
             a.radius = radius; a.height = height; a.acceleration = 9f; a.angularSpeed = 320f; a.autoBraking = true; a.avoidancePriority = priority; a.obstacleAvoidanceType = ObstacleAvoidanceType.GoodQualityObstacleAvoidance; a.baseOffset = 0;
             go.AddComponent<StuckRecovery>();
             var c = go.AddComponent<CapsuleCollider>(); c.radius = 0.27f; c.height = height; c.center = Vector3.up * height / 2;

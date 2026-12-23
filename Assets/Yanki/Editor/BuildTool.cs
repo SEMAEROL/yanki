@@ -32,7 +32,7 @@ namespace Yanki.EditorTools
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.defaultIsNativeResolution = true;
             PlayerSettings.resizableWindow = true;
-            PlayerSettings.runInBackground = false;
+            PlayerSettings.runInBackground = true;           // odak gidince GameManager duraklatır
             PlayerSettings.SplashScreen.show = false;
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Yanki/Art/Ui/app_icon.png");
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);

@@ -19,7 +19,6 @@ namespace Yanki
             foreach (var r in renderers) b.Encapsulate(r.bounds);
             Bounds = b;
             if (MemoryField.Instance) MemoryField.Instance.Register(this);
-            SetVisible(false);
         }
 
         void OnDestroy()
