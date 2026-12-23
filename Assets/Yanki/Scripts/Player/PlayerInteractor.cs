@@ -18,6 +18,7 @@ namespace Yanki
         PlayerInputReader input;
         PlayerMotor motor;
         PlayerHealth health;
+        Transform view;
         bool waitRelease;
         string shownPrompt;
         float shownHold;
@@ -29,6 +30,7 @@ namespace Yanki
             health = GetComponent<PlayerHealth>();
             Inventory = GetComponent<PlayerInventory>();
             Lantern = GetComponent<LanternController>();
+            view = Camera.main.transform;
         }
 
         void Update()
@@ -63,7 +65,9 @@ namespace Yanki
                 var item = hits[i].GetComponentInParent<IInteractable>();
                 if (item == null || !item.CanInteract(this)) continue;
                 Vector3 d = item.PromptPoint - transform.position; d.y *= 0.4f;
-                float score = d.magnitude - Vector3.Dot(d.normalized, transform.forward) * 0.8f;
+                // Yakınlık + bakış: yan yana duran iki eşyadan kameranın baktığı seçilir.
+                float look = Vector3.Dot((item.PromptPoint - view.position).normalized, view.forward);
+                float score = d.magnitude - Vector3.Dot(d.normalized, transform.forward) * 0.4f - look * 4f;
                 if (score < bestScore) { bestScore = score; best = item; }
             }
             return best;
