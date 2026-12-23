@@ -139,7 +139,7 @@ namespace Yanki.EditorTools
             {
                 Shot(top + new Vector3(4.6f, 1.9f, 0.6f), top + new Vector3(-0.2f, 1.1f, 1.2f), top + new Vector3(4.0f, 1.7f, -1.2f), top + new Vector3(0, 1.1f, 1.4f), 48, 6.5f),
                 Shot(tw + new Vector3(16, 31, 22), G(0, 20, 4), tw + new Vector3(26, 27, -4), G(-4, 4, 3), 50, 9f), Shot(G(-6, -9, 4.2f), G(4, 14, 3), G(-3, -3, 2.6f), G(5, 12, 2.6f), 46, 8f),
-                Shot(tw + new Vector3(30, 26, -34), tw + Vector3.up * 13, tw + new Vector3(24, 21, -44), tw + Vector3.up * 12, 42, 15f), Shot(new(24, 21.4f, 76), new(8, 19, 100), new(27, 23, 70), new(8, 21, 101), 38, 24f)
+                Shot(tw + new Vector3(30, 26, -34), tw + Vector3.up * 13, tw + new Vector3(24, 21, -44), tw + Vector3.up * 12, 42, 15f), Shot(new(24, 21.4f, 76), new(1.4f, 19, 95.6f), new(27, 23, 70), new(0.8f, 21, 96.6f), 38, 24f)
             };
             Wire.Set(root.gameObject.AddComponent<CinematicDirector>(), ("menuShot", menu), ("intro", intro), ("ending", end), ("beaconCenter", play.beacon.transform), ("water", water), ("dawn", dawn), ("endingLines", story.ending), ("farewellLines", story.farewell), ("elif", elif), ("boat", boat), ("endingView", ui.ending), ("lamps", play.lamps));
         }

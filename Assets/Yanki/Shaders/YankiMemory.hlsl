@@ -163,7 +163,8 @@ void YankiGround(float3 ws, float3 geomN, float memory, inout float3 baseColor, 
 {
     float4 sp = SAMPLE_TEXTURE2D(_YankiSplat, yanki_linear_clamp_sampler, (ws.xz - _YankiGroundRect.xy) * _YankiGroundRect.zw);
     float2 uv = ws.xz * 0.40;
-    float slope = smoothstep(0.80, 0.62, geomN.y + (YNoise(ws * 0.6) - 0.5) * 0.18);
+    float cliff = saturate(smoothstep(60.0, 72.0, abs(ws.x)) + smoothstep(116.0, 128.0, ws.z));
+    float slope = smoothstep(0.80, 0.62, geomN.y + (YNoise(ws * 0.6) - 0.5) * 0.18 - cliff * 0.06);
     float macro = YNoise(float3(ws.xz * 0.045, 3.0));
     YGround g;
     float puddle = 0.0;
@@ -178,8 +179,8 @@ void YankiGround(float3 ws, float3 geomN, float memory, inout float3 baseColor, 
         g.c *= lerp(0.85, 1.35, macro);
         YShoreline(ws, slope, g);
         float low = saturate((_YankiWaterLevel + 1.6 - ws.y) * 0.8);
-        float wet = saturate(0.45 + (0.55 - macro) + low);
-        puddle = smoothstep(0.42, 0.62, sp.a + low * 0.5 - g.h * 0.55) * (1.0 - slope);
+        float wet = saturate(0.45 + (0.55 - macro) + low) * (1.0 - cliff * 0.75);
+        puddle = smoothstep(0.42, 0.62, sp.a + low * 0.5 - g.h * 0.55) * (1.0 - slope) * (1.0 - cliff);
         g.c *= lerp(1.0, 0.62, saturate(wet * 0.7 + puddle));
         g.s = lerp(g.s, 0.74, wet * 0.65);
     }

@@ -59,7 +59,8 @@ namespace Yanki.EditorTools
             // Yamaçlar
             float half = 63f + 6f * Noise(0f, z, 0.03f, 41f);
             float side = Mathf.Abs(x) - half;
-            if (side > 0f) y += Mathf.Min(side * side * 0.055f, side * 0.95f) + Fbm(x, z, 0.06f, 51f) * Mathf.Min(side * 0.35f, 6f);
+            if (side > 0f) y = Cliff(y, side, x, z);
+            if (z > 118f) y = Cliff(y, z - 118f, z + 300f, x, false);
             foreach (var p in Pads)
             {
                 float a = -p.yaw * Mathf.Deg2Rad;
@@ -71,10 +72,28 @@ namespace Yanki.EditorTools
             return y;
         }
 
-        public static Vector3 At(float x, float z, float up = 0f) => new(x, Height(x, z) + up, z);
-        public static Vector3 Normal(float x, float z)
+        /// <summary>
+        /// Yamacın aşınmış yüzü: aşağı doğru inen sel yarıkları, aralarında sırtlar ve yatay kaya katmanları.
+        /// "across" yamaç boyunca, "side" yamacın eteğinden içeriye doğru ölçülür.
+        /// </summary>
+        static float Cliff(float y, float side, float x, float across, bool raise = true)
         {
-            const float e = 0.35f;
+            if (raise) y += Mathf.Min(side * side * 0.055f, side * 0.95f);
+            float s = x > 0f ? 0f : 200f, grow = Smooth(0f, 16f, side);
+            y += Noise(across, x, 0.021f, 51f + s) * Mathf.Min(side * 0.30f, 9f);                         // büyük sırtlar
+            float warp = 5f * Noise(across, x, 0.045f, 53f + s) + 1.6f * Noise(across, x, 0.16f, 57f + s);
+            float g1 = Mathf.Abs(Noise(across + warp, side * 0.16f, 0.052f, 55f + s)), g2 = Mathf.Abs(Noise(across + warp * 1.5f, side * 0.2f, 0.15f, 59f + s));
+            y -= Mathf.Pow(1f - Mathf.Clamp01(g1 * 1.9f), 2.2f) * 6.5f * grow + Mathf.Pow(1f - Mathf.Clamp01(g2 * 1.8f), 2f) * 1.8f * grow;
+            const float layer = 3.4f;                                                                     // kaya katmanları: basamak basamak
+            float v = (y + 1.3f * Noise(across, x, 0.03f, 63f)) / layer, f = v - Mathf.Floor(v);
+            float hard = Smooth(6f, 16f, side) * Mathf.Clamp01(0.55f + Noise(across, x, 0.05f, 67f));
+            y += (Smooth(0.28f, 0.72f, f) - f) * layer * 0.8f * hard;
+            return y + Fbm(across, x, 0.24f, 69f) * 0.55f * grow;
+        }
+
+        public static Vector3 At(float x, float z, float up = 0f) => new(x, Height(x, z) + up, z);
+        public static Vector3 Normal(float x, float z, float e = 0.35f)
+        {
             return new Vector3(Height(x - e, z) - Height(x + e, z), 2f * e, Height(x, z - e) - Height(x, z + e)).normalized;
         }
 
@@ -177,13 +196,14 @@ namespace Yanki.EditorTools
                 var l = new List<float>();
                 for (float v = lo; v <= hi + 0.001f; v += step) l.Add(v);
                 float s = step;
-                for (float v = hi; v < hi + outer;) { s = Mathf.Min(s * 1.35f, 9f); v += s; l.Add(v); }
+                for (float v = hi; v < hi + outer;) { s = Mathf.Min(s * 1.05f, 3.2f); v += s; l.Add(v); }
                 s = step;
-                for (float v = lo; v > lo - outer;) { s = Mathf.Min(s * 1.35f, 9f); v -= s; l.Insert(0, v); }
+                for (float v = lo; v > lo - outer;) { s = Mathf.Min(s * 1.05f, 3.2f); v -= s; l.Insert(0, v); }
                 return l;
             }
             var xs = Axis(-72f, 72f, 0.6f, 150f);
             var zs = Axis(-114f, 122f, 0.6f, 130f);
+            static float Step(List<float> a, int i) => i + 1 < a.Count ? a[i + 1] - a[i] : a[i] - a[i - 1];   // normal, köşe aralığıyla aynı ölçekte olmalı
             const int chunk = 64;
             for (int cz = 0; cz < zs.Count - 1; cz += chunk)
                 for (int cx = 0; cx < xs.Count - 1; cx += chunk)
@@ -197,7 +217,7 @@ namespace Yanki.EditorTools
                         {
                             float x = xs[cx + i], z = zs[cz + j];
                             int k = j * (w + 1) + i;
-                            v[k] = At(x, z); n[k] = Normal(x, z); uv[k] = new Vector2(x, z);
+                            v[k] = At(x, z); n[k] = Normal(x, z, Mathf.Max(0.35f, 0.55f * Mathf.Max(Step(xs, cx + i), Step(zs, cz + j)))); uv[k] = new Vector2(x, z);
                         }
                     var t = new int[w * h * 6];
                     int q = 0;

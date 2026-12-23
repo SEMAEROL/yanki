@@ -182,7 +182,7 @@ namespace Yanki.EditorTools
         static void Subtitles(Transform root)
         {
             var r = Rect(root, "Altyazi", new(0.5f, 0), new(0.5f, 0), new(0, 118), new(1250, 150)); var f = Fade(r, false, 0.25f);
-            Img(Rect(r, "Golge", new(0.5f, 0.5f), new(0.5f, 0.5f), new(0, 26), new(1500, 330)), "fx_soft", new Color(0, 0, 0, 0.62f));
+            Img(Rect(r, "Golge", new(0.5f, 0.5f), new(0.5f, 0.5f), new(0, 26), new(1500, 330)), "fx_soft", new Color(0, 0, 0, 0.8f));
             var who = Text(Rect(r, "Kim", new(0.5f, 1), new(0.5f, 1), Vector2.zero, new(1250, 36)), "", sans, 25, Amber, TextAlignmentOptions.Center, 9);
             var line = Text(Rect(r, "Soz", new(0.5f, 1), new(0.5f, 1), new(0, -38), new(1250, 112)), "", serif, 37, Cream, TextAlignmentOptions.Top);
             Wire.Set(r.gameObject.AddComponent<SubtitleView>(), ("fade", f), ("speaker", who), ("line", line));
@@ -210,10 +210,12 @@ namespace Yanki.EditorTools
         static void Ending(Transform root, Ui ui)
         {
             var r = Stretch(root, "Son"); var f = Fade(r, false, 2.2f);
-            Img(Stretch(r, "Golge"), null, new Color(0.02f, 0.02f, 0.02f, 0.35f));
-            Text(Rect(r, "Ad", new(0.5f, 0.5f), new(0.5f, 0.5f), new(0, 120), new(1400, 200)), "YANKI", serif, 170, Cream, TextAlignmentOptions.Center, 26);
-            Text(Rect(r, "Alt", new(0.5f, 0.5f), new(0.5f, 0.5f), new(0, 8), new(1400, 60)), "Seslenen olursa, köy cevap verir.", serif, 40, Cream, TextAlignmentOptions.Center);
-            var stats = Text(Rect(r, "Sonuc", new(0.5f, 0.5f), new(0.5f, 0.5f), new(0, -80), new(1400, 50)), "", sans, 31, Amber, TextAlignmentOptions.Center, 3);
+            // Ana menüyle aynı yerleşim: yazı solda, kule ve yaklaşan sandal sağda açık kalır.
+            Vector2 L = new(0, 0.5f);
+            Img(Rect(r, "Golge", L, L, Vector2.zero, new(1250, 1500)), "ui_fade", new Color(0.01f, 0.016f, 0.02f, 0.86f));
+            Text(Rect(r, "Ad", L, L, new(120, 210), new(1000, 190)), "YANKI", serif, 168, Cream, TextAlignmentOptions.MidlineLeft, 20);
+            Text(Rect(r, "Alt", L, L, new(130, 108), new(1000, 50)), "Seslenen olursa, köy cevap verir.", serif, 38, Cream, TextAlignmentOptions.MidlineLeft);
+            var stats = Text(Rect(r, "Sonuc", L, L, new(130, 44), new(1000, 44)), "", sans, 29, Amber, TextAlignmentOptions.MidlineLeft, 2);
             ui.ending = Wire.Set(r.gameObject.AddComponent<EndingView>(), ("fade", f), ("stats", stats), ("journal", ui.journal));
         }
 
@@ -252,7 +254,7 @@ namespace Yanki.EditorTools
             var back2 = Btn(con, "Geri", new(0, -330), C, 300, Mid);
 
             // Son ekranın düğmeleri
-            var endRoot = ui.ending.transform; var re3 = Btn(endRoot, "Ana menüye dön", new(0, -200), C, 420, Mid); var quit4 = Btn(endRoot, "Oyundan çık", new(0, -264), C, 420, Mid);
+            var endRoot = ui.ending.transform; var re3 = Btn(endRoot, "Ana menüye dön", new(112, -44), L); var quit4 = Btn(endRoot, "Oyundan çık", new(112, -106), L);
             ui.ending.transform.SetAsLastSibling();
 
             ui.menu = Wire.Set(root.gameObject.AddComponent<MenuController>(), ("input", input), ("main", mainF), ("pause", pauseF), ("settings", setF), ("controls", conF), ("gameOver", overF),

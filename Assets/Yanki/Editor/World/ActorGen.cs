@@ -233,6 +233,15 @@ namespace Yanki.EditorTools
             return ps;
         }
 
+        /// <summary>Alev karelerini parçacığın ömrü boyunca oynatır.</summary>
+        public static void Flipbook(ParticleSystem ps, int columns, int rows)
+        {
+            var t = ps.textureSheetAnimation; t.enabled = true; t.numTilesX = columns; t.numTilesY = rows; t.animation = ParticleSystemAnimationType.WholeSheet;
+            t.frameOverTime = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0f, 1f, 0.999f));
+            var r = ps.GetComponent<ParticleSystemRenderer>(); r.alignment = ParticleSystemRenderSpace.View; r.flip = new Vector3(0.5f, 0f, 0f);
+            var n = ps.noise; n.strength = 0.12f;
+        }
+
         public static ParticleSystem Burst(Transform parent, string name, string icon, Color color, int count, float size, float speed, float life)
         {
             var ps = Particles(parent, name, UnlitGlow(name, color, icon, false), size, life, speed, 0, 0.06f, true);
