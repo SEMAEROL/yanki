@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f707dec025dcd8644bcd6acb7888bcfd, type: 3}
+  m_Name: Mektup_8
+  m_EditorClassIdentifier: Yanki::Yanki.LetterData
+  title: "Saat\xE7inin notu"
+  origin: Saat Kulesi
+  body: "Saati ben durdurdum. 03.17. Su o dakikada meydana girdi.\n\nTepeye bir ate\u015F
+    yeri yapt\u0131m. Bir g\xFCn biri k\xF6y\xFC ararsa buradan yaks\u0131n. I\u015F\u0131\u011F\u0131
+    g\xF6ren d\xF6ner.\n\nSaat\xE7i Nuri"

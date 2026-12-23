@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f707dec025dcd8644bcd6acb7888bcfd, type: 3}
+  m_Name: Mektup_7
+  m_EditorClassIdentifier: Yanki::Yanki.LetterData
+  title: Elif'in defteri
+  origin: "Yank\u0131 \u0130lkokulu, 3-A"
+  body: "Konu: K\xF6y\xFCm\n\nBenim k\xF6y\xFCm\xFCn ad\u0131 Yank\u0131. \xC7\xFCnk\xFC
+    da\u011Fa ba\u011F\u0131r\u0131nca da\u011F da sana ba\u011F\u0131r\u0131r.\n\nAblam
+    dedi ki, birine seslenirsen ve o cevap vermezse, belki sesin daha yoldad\u0131r.\n\nBen
+    b\xFCy\xFCy\xFCnce hep cevap verece\u011Fim."

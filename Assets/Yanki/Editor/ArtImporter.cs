@@ -37,7 +37,7 @@ namespace Yanki.EditorTools
                 ti.alphaTestReferenceValue = 0.45f;
             }
             ti.textureCompression = TextureImporterCompression.CompressedHQ;
-            if (assetPath.Contains("/Textures/")) ti.isReadable = true;      // zemin doku dizisi bunlardan kopyalanır
+            if (System.Array.Exists(TerrainGen.Layers, l => n.StartsWith(l))) ti.isReadable = true;   // zemin doku dizisi bunlardan kopyalanır
         }
 
         void OnPreprocessModel()

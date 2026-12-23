@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25cc90a7cd1925f48b0bb51311db9fe2, type: 3}
+  m_Name: Diyalog_Riza4
+  m_EditorClassIdentifier: Yanki::Yanki.SubtitleSequence
+  lines:
+  - speaker: RIZA KAPTAN
+    text: "Ben buraday\u0131m. Sular y\xFCkselirse saat kulesine bak. Seni oradan
+      al\u0131r\u0131m."
+    seconds: 5.74

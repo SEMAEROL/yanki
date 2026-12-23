@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b83932dd22ad764dbc0342ac9c73918, type: 3}
+  m_Name: Oyuncu
+  m_EditorClassIdentifier: Yanki::Yanki.PlayerConfig
+  walkSpeed: 1.9
+  runSpeed: 4.6
+  crouchSpeed: 1.05
+  acceleration: 11
+  turnSpeed: 620
+  jumpHeight: 0.85
+  gravity: -19
+  coyoteTime: 0.12
+  pushForce: 2.2
+  staminaSeconds: 8
+  staminaRecoverSeconds: 6
+  maxHealth: 3
+  invulnerableSeconds: 1.6
+  healSeconds: 4
+  drownDepth: 1.45
+  breathSeconds: 7
+  walkNoise: 6.5
+  runNoise: 15
+  crouchNoise: 1.6
+  landNoise: 9
+  oilSeconds: 150
+  oilPerCan: 0.5
+  echoRadius: 34
+  echoNoise: 24
+  echoCooldown: 9
+  maxStones: 6
+  throwSpeed: 13
+  stoneNoise: 16

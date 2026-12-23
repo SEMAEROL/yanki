@@ -20,6 +20,7 @@ namespace Yanki.EditorTools
                 asset = ScriptableObject.CreateInstance<HDRenderPipelineAsset>();
                 AssetDatabase.CreateAsset(asset, AssetPath);
             }
+            Tune(asset);
             GraphicsSettings.defaultRenderPipeline = asset;
             for (int i = 0; i < QualitySettings.names.Length; i++)
             {
@@ -34,6 +35,44 @@ namespace Yanki.EditorTools
             SetupLayers();
             AssetDatabase.SaveAssets();
             return "HDRP: " + GraphicsSettings.currentRenderPipeline;
+        }
+
+        /// <summary>RTX 3060 dizüstü için: su, SSR, hacimsel sis açık; DLSS / TAAU büyütme; makul gölge atlası.</summary>
+        static void Tune(HDRenderPipelineAsset asset)
+        {
+            var so = new SerializedObject(asset);
+            void Set(string path, object v)
+            {
+                var p = so.FindProperty("m_RenderPipelineSettings." + path);
+                if (p == null) { Debug.LogWarning("HDRP ayarı bulunamadı: " + path); return; }
+                switch (v)
+                {
+                    case bool b: p.boolValue = b; break;
+                    case float f: p.floatValue = f; break;
+                    case int i: p.intValue = i; break;
+                }
+            }
+            Set("supportWater", true); Set("supportSSR", true); Set("supportShadowMask", false);
+            Set("supportedLitShaderMode", 2);                       // yalnız deferred: daha az shader çeşidi
+            Set("supportVolumetrics", true); Set("supportDitheringCrossFade", true);
+            Set("supportDistortion", false); Set("supportTransparentBackface", false); Set("supportCustomPass", false);
+            Set("colorBufferFormat", 74);
+            Set("dynamicResolutionSettings.enabled", true);
+            Set("dynamicResolutionSettings.enableDLSS", true);
+            Set("dynamicResolutionSettings.DLSSUseOptimalSettings", false);
+            Set("dynamicResolutionSettings.minPercentage", 50f);
+            Set("dynamicResolutionSettings.maxPercentage", 100f);
+            Set("dynamicResolutionSettings.dynResType", 1);
+            Set("dynamicResolutionSettings.upsampleFilter", 3);     // TAAU (DLSS yoksa)
+            Set("dynamicResolutionSettings.useMipBias", true);
+            Set("lightLoopSettings.maxLightsPerClusterCell", 16);
+            Set("lightLoopSettings.skyReflectionSize", 256);
+            Set("hdShadowInitParams.punctualLightShadowAtlas.shadowAtlasResolution", 4096);
+            Set("hdShadowInitParams.maxShadowRequests", 48);
+            Set("postProcessSettings.m_LutSize", 32);
+            Set("gpuResidentDrawerSettings.mode", 0);
+            so.ApplyModifiedProperties();
+            EditorUtility.SetDirty(asset);
         }
 
         static void SetupLayers()

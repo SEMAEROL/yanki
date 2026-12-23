@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f707dec025dcd8644bcd6acb7888bcfd, type: 3}
+  m_Name: Mektup_2
+  m_EditorClassIdentifier: Yanki::Yanki.LetterData
+  title: "Bal\u0131k\xE7\u0131n\u0131n notu"
+  origin: "\xC7amurdaki sandal"
+  body: "Bu sandal\u0131 dere i\xE7in yapm\u0131\u015Ft\u0131m, g\xF6l i\xE7in de\u011Fil.\n\nO\u011Flum
+    \"Baba, sular gelince daha \xE7ok bal\u0131k olur\" diyor. Bilmiyor ki bal\u0131\u011F\u0131
+    da, bizi de tan\u0131yan kalmayacak.\n\nK\xFCre\u011Fi evin duvar\u0131na ast\u0131m.
+    Belki bir g\xFCn biri al\u0131r."

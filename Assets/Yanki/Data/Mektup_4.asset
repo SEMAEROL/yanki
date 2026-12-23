@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f707dec025dcd8644bcd6acb7888bcfd, type: 3}
+  m_Name: Mektup_4
+  m_EditorClassIdentifier: Yanki::Yanki.LetterData
+  title: "Muhtar\u0131n mektubu"
+  origin: Meydandaki ev
+  body: "Say\u0131n M\xFCd\xFCrl\xFCk,\n\n\xDC\xE7\xFCnc\xFC kez yaz\u0131yorum.
+    Bir ay daha istiyoruz. Hasat yerde, ya\u015Fl\u0131lar yolda, \xE7ocuklar okulda.\n\nSaat
+    kulemiz var, \xE7an\u0131m\u0131z var. Kapaklar kapanmadan hi\xE7 olmazsa haber
+    verin de \xE7alal\u0131m.\n\nCevab\u0131n\u0131z\u0131 bekliyorum."
