@@ -259,6 +259,11 @@ void GetSurfaceAndBuiltinData(FragInputs input, float3 V, inout PositionInputs p
     #endif
 
     GENERIC_ALPHA_TEST(alphaValue, alphaCutoff);
+    // YANKI: harabe duvarı ile 1971 duvarı aynı düzlemdedir. HDRP, GBuffer geçişinde alfa testini atladığı için
+    // (derinlik eşitliğine güvenir) diğer zamana ait pikselleri burada ayrıca atıyoruz.
+    #if defined(YANKI_REVEAL) && (defined(SHADERPASS_GBUFFER_BYPASS_ALPHA_TEST) || defined(SHADERPASS_FORWARD_BYPASS_ALPHA_TEST))
+    clip(alphaValue + 0.5);
+    #endif
 #endif
 
     // We perform the conversion to world of the normalTS outside of the GetSurfaceData

@@ -96,7 +96,7 @@ namespace Yanki
         {
             motor.Teleport(checkpointPosition, checkpointRotation);
             player.Revive();
-            water.Rewind(35f);
+            water.Rewind(999f);                 // sel, kayıt noktasından itibaren adil biçimde yeniden başlar
             Deaths++;
             foreach (var npc in NpcBrain.All) npc.ResetToStart();
             SetState(GameState.Playing);

@@ -7,6 +7,7 @@ namespace Yanki
     public class Door : MonoBehaviour, IInteractable
     {
         [SerializeField] Transform hinge;
+        [Tooltip("Çift kanatlı kapının ikinci menteşesi (isteğe bağlı)")] [SerializeField] Transform secondHinge;
         [SerializeField] float openAngle = 105f;
         [SerializeField] float seconds = 1.4f;
         [SerializeField] string keyId = "";
@@ -18,7 +19,7 @@ namespace Yanki
         [Tooltip("Yalnız jeneratörle açılan kapılar için kapalı bırakılır")] [SerializeField] bool usable = true;
 
         public bool IsOpen { get; private set; }
-        Quaternion closed;
+        Quaternion closed, secondClosed;
         float t;
 
         public string Prompt => "Kapıyı aç";
@@ -26,7 +27,11 @@ namespace Yanki
         public Vector3 PromptPoint => transform.position + Vector3.up * 1.2f;
         public bool CanInteract(PlayerInteractor player) => usable && !IsOpen;
 
-        void Awake() => closed = hinge.localRotation;
+        void Awake()
+        {
+            closed = hinge.localRotation;
+            if (secondHinge) secondClosed = secondHinge.localRotation;
+        }
 
         public void Interact(PlayerInteractor player)
         {
@@ -54,7 +59,9 @@ namespace Yanki
             float target = IsOpen ? 1f : 0f;
             if (Mathf.Approximately(t, target)) return;
             t = Mathf.MoveTowards(t, target, Time.deltaTime / seconds);
-            hinge.localRotation = closed * Quaternion.Euler(0f, openAngle * Mathf.SmoothStep(0f, 1f, t), 0f);
+            float angle = openAngle * Mathf.SmoothStep(0f, 1f, t);
+            hinge.localRotation = closed * Quaternion.Euler(0f, angle, 0f);
+            if (secondHinge) secondHinge.localRotation = secondClosed * Quaternion.Euler(0f, -angle, 0f);
         }
     }
 }

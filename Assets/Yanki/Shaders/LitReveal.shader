@@ -479,6 +479,7 @@ Shader "Yanki/LitReveal"
             #pragma shader_feature _SURFACE_TYPE_TRANSPARENT
 
             #pragma shader_feature_local_fragment _MATERIAL_FEATURE_CLEAR_COAT
+            #pragma shader_feature_local _ALPHATEST_ON   // YANKI: zaman kesimi bu geçişte de gerekir
             #pragma shader_feature_local _DISABLE_DECALS
             #pragma shader_feature_local_fragment _DISABLE_SSR
 

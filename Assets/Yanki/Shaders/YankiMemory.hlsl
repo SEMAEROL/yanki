@@ -66,8 +66,8 @@ float3 YankiPastLight(float3 baseColor, float3 n, float ao, float d)
 {
     float inside = saturate(-d * 1.2);
     float sun = saturate(dot(n, _YankiSunDir.xyz) * 0.85 + 0.15);
-    float3 sky = lerp(float3(0.20, 0.16, 0.12), float3(0.42, 0.55, 0.75), n.y * 0.5 + 0.5);
-    return baseColor * (_YankiSun.rgb * sun * 0.75 + sky * _YankiSun.g * 0.40) * ao * inside;
+    float3 sky = lerp(float3(0.34, 0.27, 0.19), float3(0.50, 0.60, 0.74), n.y * 0.5 + 0.5);
+    return baseColor * (_YankiSun.rgb * sun * 0.75 + sky * _YankiSun.g * 0.62) * ao * inside;
 }
 
 // Elli yıl su altında kalmış yüzey: üstte çamur birikir, duvarda akıntı izi kalır, her şey ıslaktır.
@@ -143,20 +143,21 @@ void YankiGround(float3 ws, float3 geomN, float memory, inout float3 baseColor, 
         YGround cob = YSample(4, uv * 0.95);
         YBlend(g, cob, sp.b * 0.62);                       // taşların arası çamurla dolu
         YBlend(g, YSample(3, uv * 0.45), slope);
-        g.c *= lerp(0.50, 0.95, macro);
+        g.c *= lerp(0.85, 1.35, macro);
         float low = saturate((_YankiWaterLevel + 1.6 - ws.y) * 0.8);
         float wet = saturate(0.45 + (0.55 - macro) + low);
         puddle = smoothstep(0.42, 0.62, sp.a + low * 0.5 - g.h * 0.55) * (1.0 - slope);
-        g.c *= lerp(1.0, 0.55, saturate(wet * 0.7 + puddle));
+        g.c *= lerp(1.0, 0.62, saturate(wet * 0.7 + puddle));
         g.s = lerp(g.s, 0.74, wet * 0.65);
     }
     else
     {
-        g = YSample(5, uv * 0.9);
-        YBlend(g, YSample(6, uv), sp.g * 0.8);
+        g = YSample(6, uv * 0.9);                          // çayır
+        g.c *= float3(1.0, 1.12, 0.78);
+        YBlend(g, YSample(5, uv * 0.9), smoothstep(0.60, 0.85, YNoise(float3(ws.xz * 0.16, 9.0))) * 0.7);   // dökülen yapraklar
         YBlend(g, YSample(4, uv * 0.95), sp.b);
         YBlend(g, YSample(3, uv * 0.45), slope);
-        g.c *= lerp(0.8, 1.15, macro);
+        g.c *= lerp(1.45, 1.95, macro);
     }
     float3 n = normalize(float3(g.n.x, 1.35 * g.n.z, g.n.y));
     float3 T = normalize(float3(geomN.y, -geomN.x, 0.0));

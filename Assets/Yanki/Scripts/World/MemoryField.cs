@@ -16,9 +16,9 @@ namespace Yanki
         class Sphere { public Transform center; public float radius, target, speed; public bool safe; }
 
         [Header("1971 ışığı")]
-        [SerializeField, ColorUsage(false, true)] Color sunColor = new(1f, 0.78f, 0.5f);
-        [SerializeField] float sunNits = 1.6f;
-        [SerializeField] Vector3 sunDirection = new(-0.45f, 0.75f, 0.35f);
+        [SerializeField, ColorUsage(false, true)] Color sunColor = new(1f, 0.73f, 0.44f);
+        [SerializeField] float sunNits = 26f;
+        [SerializeField] Vector3 sunDirection = new(-0.55f, 0.62f, -0.56f);
         [Header("Sınır parıltısı")]
         [SerializeField] Color edgeColor = new(1f, 0.5f, 0.15f);
         [SerializeField] float edgeNits = 14f;
