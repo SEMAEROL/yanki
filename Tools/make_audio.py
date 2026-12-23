@@ -155,6 +155,19 @@ def m_hum():
     for i, (s, l) in enumerate(NINNI): f = hz(s, D * 2); add(b, voice(f, l * beat * .98, 'm', i, prev, .07), t); prev = f; t += l * beat
     save('Sfx/elif_ninni', b, .8, True)
 
+def call():
+    d = 1.9; t = T(d); f = np.where(t < .32, 392., 523.) * (1 + .012 * np.sin(2 * np.pi * 5.6 * t) * (t > .6)); f = bp(np.concatenate([np.full(2000, f[0]), f]), None, 9, 1)[2000:]; f = np.clip(f, 330, 560)
+    ph = np.cumsum(f) / SR; src = 2 * (ph % 1) - 1; src = bp(src, None, 5200, 1) + noise(d, 3) * .06
+    def vow(F): return sum(bp(src, c * .88, c * 1.13, 1) * g for c, g in F)
+    e = vow([(560, 1), (1950, .5), (2700, .25)]); i = vow([(330, 1), (2350, .55), (3000, .3)]); m = np.clip((t - .22) / .16, 0, 1)
+    y = (e * (1 - m) + i * m) * np.clip(t / .05, 0, 1) * np.clip((1.45 - t) / .4, 0, 1) * (1 - .45 * np.exp(-((t - .30) / .05) ** 2)); y[t > 1.42] = 0; y += bp(noise(d, 8), 3500, 9000, 1) * np.exp(-((t - 1.47) / .07) ** 2) * .10
+    x = rev(y, 3.6, .5, 21, 4200); e1 = np.zeros_like(x)
+    for k, (dl, g) in enumerate(((.55, .35), (1.15, .2), (1.8, .11))): n = int(dl * SR); w = bp(x, None, 2600 - 700 * k, 1); e1[n:] += w[:-n] * g
+    save('Sfx/echo_call', x + e1, .85)
+    b = np.zeros(int(3.6 * SR)); tt = .1
+    for i, (s, l) in enumerate(((4, .5), (3, .3), (2, .4), (4, 1.0))): add(b, voice(hz(s, D * 2), l * 1.05, 'm' if i < 3 else 'u', i, None, .07), tt); tt += l
+    save('Sfx/elif_reply', rev(b, 3, .5, 22), .7, True)
+
 # ---------- ortam ----------
 def a_night():
     d = 44.; L = []
@@ -261,7 +274,9 @@ def misc():
     save('Sfx/breath_run', loop(x[:int(2.9 * SR)], .1), .4, True)
     for v, (f, w) in enumerate(((560, 'a'), (640, 'e'))): save(f'Sfx/elif_gasp_{v}', voice(f, .38, w, v, f * .75, .6), .5, True)
 
-ALL = [m_theme, m_explore, m_danger, m_finale, m_ending, m_hum, a_night, a_water, a_memory, a_fire, a_gen, a_flood, a_siren, steps, suskun, misc]
+ALL = [call, m_theme, m_explore, m_danger, m_finale, m_ending, m_hum, a_night, a_water, a_memory, a_fire, a_gen, a_flood, a_siren, steps, suskun, misc]
 def run(i): ALL[i](); return ALL[i].__name__
 if __name__ == '__main__':
-    with ProcessPoolExecutor(6) as ex: print(', '.join(ex.map(run, range(len(ALL)))))
+    want = sys.argv[1:]                      # örnek: python make_audio.py call misc
+    ids = [i for i, f in enumerate(ALL) if not want or f.__name__ in want]
+    with ProcessPoolExecutor(6) as ex: print(', '.join(ex.map(run, ids)))
