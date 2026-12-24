@@ -33,3 +33,6 @@ crashlytics-build.properties
 /TestOutput/
 # Gelistirme sirasinda kullanilan gecici komutlar
 /AgentScripts/
+
+# Python
+__pycache__/

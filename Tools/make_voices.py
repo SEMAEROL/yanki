@@ -6,6 +6,7 @@ gırtlak boyu (formant) değiştirilerek her karaktere yeni bir ses verilir, son
 
   python Tools/make_voices.py refs             karakter seslerini hazırla
   python Tools/make_voices.py lines [ad ...]   eksik ya da değişmiş cümleleri üret (ad verilirse yalnız onları)
+  python Tools/make_voices.py fix ad ...       adı verilen cümleler için TAKES deneme üret, Whisper'a dinlet, en doğru söyleneni seç
 
 Cümleler toplu üretilir (aynı anda BATCH tane). Her cümle K kez denenir; metni eksiksiz okuyan, süresi doğal
 olan deneme kendiliğinden seçilir. Betik internete çıkmaz.
@@ -204,8 +205,8 @@ def voice_of(tts, wav):
 def expected(text): return max(0.7, len(text) / 14.5)
 
 
-def best_of(tts, jobs, takes, seed, most):
-    """Her cümleyi 'takes' kez dener; eksiksiz okuyan, süresi doğal ve metne en uygun denemeyi seçer."""
+def takes_of(tts, jobs, takes, seed, most):
+    """Her cümleyi 'takes' kez dener ve notlar: eksiksiz okuyan, süresi doğal, metne uygun olan yüksek not alır."""
     order = sorted(range(len(jobs)), key=lambda i: len(jobs[i][1])); flat = [i for i in order for _ in range(takes)]; got = {i: [] for i in order}; t0 = time.time()
     b = 0
     while b < len(flat):
@@ -220,7 +221,10 @@ def best_of(tts, jobs, takes, seed, most):
             got[i].append(dict(tk=tk, score=fit - 6 * skip - 0.12 * min(back, 20) - 1.5 * max(0, off - 0.4) - 0.08 * tail, fit=fit, skip=skip, back=back, tail=tail, dur=dur, end=end, rests=rests))
         b += len(part)
         print(f"  {b}/{len(flat)}  {time.time() - t0:.0f} sn  bellek {torch.cuda.max_memory_reserved() / 2**30:.1f} GB", flush=True)
-    return [max(got[i], key=lambda d: d["score"]) for i in range(len(jobs))]
+    return [sorted(got[i], key=lambda d: -d["score"]) for i in range(len(jobs))]
+
+
+def best_of(*a): return [t[0] for t in takes_of(*a)]
 
 
 # ---------------------------------------------------------------- ses işleme
@@ -371,6 +375,47 @@ def make_lines(names):
     for k, d in sorted(((l["id"], done[l["id"]]) for l, _ in todo), key=lambda x: x[1]["score"])[:16]: print("  zayıf?", k, {a: b for a, b in d.items() if a != "hash"}, text[k][:60])
 
 
+def fix_lines(names):
+    """Seçimi kulağa bırakır: denemeler yazıya dökülür, asıl cümleye en yakın olan kalır. Eski dosya daha iyiyse ona dokunulmaz."""
+    from check_voices import Ear, difference, echo
+    script = [l for l in json.load(open(ROOT / "Tools/voice_lines.json", encoding="utf8"))["lines"] if any(l["id"].startswith(n) for n in names)]
+    takes, keep, seed = int(os.environ.get("TAKES", "12")), int(os.environ.get("KEEP", "7")), int(os.environ.get("SEED", "1")); tts = load(); t0 = time.time()
+    who = lambda l: ALIAS.get(l["voice"], l["voice"]); conds = {v: voice_of(tts, REFS / f"{v}.wav") for v in {who(l) for l in script}}
+    jobs, where = [], []
+    for i, l in enumerate(script):
+        v = who(l); _, _, ex, cfg, temp, _ = VOICES[v]
+        for text, gap in pieces(l["id"], l["text"]): jobs.append((conds[v].t3, text, ex, cfg, temp)); where.append((i, gap))
+    # Denemelerin yarısı karakterin kendi ayarıyla, yarısı daha sakin ve metne daha bağlı söylenir
+    calm = [(c, t, ex * 0.75, cfg + 0.25, temp - 0.12) for c, t, ex, cfg, temp in jobs]; pool = [a + b for a, b in zip(takes_of(tts, jobs, takes - takes // 2, seed * 1000, BATCH), takes_of(tts, calm, takes // 2, seed * 1000 + 500, BATCH))]
+    pool = [sorted(p, key=lambda d: -d["score"]) for p in pool]
+    tts.t3.to("cpu"); torch.cuda.empty_cache(); print(f"{len(jobs)} parça, {takes} deneme: {time.time() - t0:.0f} sn", flush=True)
+    waves, texts, back = [], [], []
+    for j, ts in enumerate(pool):
+        l = script[where[j][0]]; v = who(l)
+        for t in ts[:keep]:
+            t["y"] = trim(to_wave(tts, t, conds[v].gen)); dry = l["id"].startswith(("Seslen_", "Cevap_"))
+            y = level(t["y"]) if dry else finish(t["y"], l["voice"], l["id"], VOICES[v][5], where[j][0])      # oyunda duyulacak hâliyle dinlenir
+            waves.append(librosa.resample(y.astype(np.float32), orig_sr=SR, target_sr=16000)); texts.append(jobs[j][1]); back.append(t)
+    who_is = lambda y: (lambda e: e / np.linalg.norm(e))(tts.ve.embeds_from_wavs([y], sample_rate=16000).mean(0)); owner = {v: who_is(librosa.load(REFS / f"{v}.wav", sr=16000)[0]) for v in conds}
+    for t, w, l in zip(back, waves, [script[where[j][0]] for j, ts in enumerate(pool) for _ in ts[:keep]]): t["like"] = float(who_is(w) @ owner[who(l)])
+    print(f"{len(waves)} deneme seslendirildi: {time.time() - t0:.0f} sn", flush=True); mark = tts.watermarker; gen = tts.s3gen.to("cpu"); torch.cuda.empty_cache()
+    ear = Ear(); order = sorted(range(len(waves)), key=lambda k: len(waves[k])); heard = {}
+    for i in range(0, len(order), 8): heard.update(zip(order[i:i + 8], ear.hear([waves[k] for k in order[i:i + 8]])))
+    for k, d in enumerate(ear.doubt(waves, texts)): back[k].update(h=heard[k], fark=difference(texts[k], heard[k]), note=d + 3 * difference(texts[k], heard[k]) - 0.05 * back[k]["score"] + 2 * max(0, 0.80 - back[k]["like"]))
+    print(f"dinlendi: {time.time() - t0:.0f} sn", flush=True); new = 0
+    for i, l in enumerate(script):
+        v = who(l); mine = [(min(pool[j][:keep], key=lambda t: t["note"]), where[j][1]) for j in range(len(jobs)) if where[j][0] == i]; ys = []
+        for d, gap in mine: ys += [d["y"], np.zeros(int(gap * SR))]
+        y = mark.apply_watermark(np.concatenate(ys[:-1]).astype(np.float32), sample_rate=SR); y = finish(y, l["voice"], l["id"], VOICES[v][5], i)
+        path = OUT / f"{l['id']}.ogg"; a, b = librosa.load(path, sr=16000)[0], librosa.resample(y, orig_sr=SR, target_sr=16000); text = spoken(l["text"])
+        if len(a) > 29 * 16000 or len(b) > 29 * 16000: ha, hb = ear.hear_long(a), ear.hear_long(b); da = db = 0.0
+        else: (ha, hb), (da, db) = ear.hear([a, b]), ear.doubt([a, b], [text, text])
+        gap = echo if l["id"].startswith(("Seslen_", "Cevap_")) else difference; fa, fb = gap(l["text"], ha), gap(l["text"], hb); sa, sb = float(who_is(a) @ owner[v]), float(who_is(b) @ owner[v]); far = lambda s: 2 * max(0, 0.80 - s); better = db + 3 * fb + far(sb) < da + 3 * fa + far(sa) - 0.02
+        if better: write(path, y); new += 1
+        print(f"{'YENI' if better else 'eski'} {l['id']:18} fark {fa:.2f}->{fb:.2f}  suphe {da:.2f}->{db:.2f}  benzerlik {sa:.2f}->{sb:.2f}  {(hb if better else ha)[:80]}", flush=True)
+    print(f"{new}/{len(script)} cümle yenilendi, {time.time() - t0:.0f} sn", flush=True)
+
+
 if __name__ == "__main__":
     what, names = (sys.argv[1] if len(sys.argv) > 1 else "lines"), sys.argv[2:]
-    make_refs(names or list(VOICES)) if what == "refs" else make_lines(names)
+    {"refs": lambda: make_refs(names or list(VOICES)), "fix": lambda: fix_lines(names), "lines": lambda: make_lines(names)}[what]()
