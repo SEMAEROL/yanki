@@ -50,7 +50,7 @@ Yollar `Assets/Yanki/Scripts/` altındadır.
 | **Fizik ve etkileşim (8)** | Rigidbody taş; itilince devrilip ses çıkaran 17 eşya (Suskunlar duyar), tetik alanları, katmanlar, ışın sorguları. Etkileşimler: lamba, kapı, jeneratör, çan, anahtar, mektup, gaz, taş, işaret ateşi. Dere akıntısı ve yükselen su | `Interaction/`, `World/NoisyProp.cs`, `World/RiverCurrent.cs`, `World/RisingWater.cs` |
 | **Arayüz (7)** | Olaylarla güncellenen HUD, hedef ve nasıl ulaşılacağı, hedef işareti, NPC başı üstü göz ve etkileşim ipucu dünya uzayında, konuşma balonları, ayarlar, mektup defteri | `UI/` |
 | **Animasyon ve geri bildirim (8)** | Blend tree yürüyüş, eylem durumları, ters kinematik (uzanma, yüz kapama, bakış), hasar sarsıntısı, kıvılcım, alev, post-process hacimleri | `AI/NpcAnimator.cs`, `Player/PlayerAnimator.cs`, `UI/ScreenEffects.cs` |
-| **Ses (5)** | Duruma göre geçişen müzik katmanları, 3B ses kaynakları, zemine göre ayak sesi, ses ve müzik ayarı. 160 seslendirilmiş Türkçe cümle: konuşanın ağzından 3B gelir, çene sesle oynar, konuşma sırasında müzik kısılır | `Audio/`, `Core/DialogueDirector.cs`, `AI/Speaker.cs`, `AI/Barks.cs` |
+| **Ses (5)** | Duruma göre geçişen müzik katmanları, 3B ses kaynakları, zemine göre ayak sesi, ses ve müzik ayarı. 160 seslendirilmiş Türkçe cümle: konuşanın ağzından 3B gelir, çene sesle oynar, konuşma sırasında mikser müziği ve dünya seslerini kısar | `Audio/`, `Core/DialogueDirector.cs`, `AI/Speaker.cs`, `AI/Barks.cs` |
 | **Kod mimarisi (7)** | Küçük bileşenler, `ScriptableObject` ayarları, `GameEvents` olayları, arayüzler (`IInteractable`, `IDamageable`, `IAlertable`), adımları izlenebilen Git geçmişi | hepsi |
 | **Build ve performans (5)** | Windows build; ölçümler aşağıda | `World/QualityController.cs` |
 
@@ -62,17 +62,17 @@ Windows sürümü, 1920×1080, varsayılan kalite, RTX 3060 Laptop (6 GB) ve i7-
 
 | Yer | Ortalama | En yavaş %1 |
 |---|---|---|
-| Ana menü | 120 fps | 98 fps |
-| Beş lamba, gece | 143–166 fps | 78–107 fps |
-| Beş lamba, 1971 görünümü | 114–150 fps | 77–107 fps |
+| Ana menü | 118 fps | 46 fps |
+| Beş lamba, gece | 138–160 fps | 75–109 fps |
+| Beş lamba, 1971 görünümü | 113–145 fps | 77–94 fps |
 
-- En uzun tek kare, ilk lamba yandığı anda 147 ms'dir. Diğer duraklarda 24 ms'yi geçmez.
-- En yüksek bellek kullanımı yaklaşık 0,9 GB'tır.
+- En uzun tek kare, ilk lamba yandığı anda 194 ms'dir. Diğer duraklarda 39 ms'yi geçmez.
+- En yüksek bellek kullanımı yaklaşık 1,1 GB'tır.
 - Aynı ölçümde 27 NPC'nin tamamı NavMesh üzerindeydi, takılan olmadı ve günlükte hata çıkmadı.
 
 ## Yapay zekâ kullanımı
 
-Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış kodu, **NPC yapay zekâsı dahil**, bölüm kurucu araçlar, shader'lar ve ses üretici betik Claude (Anthropic) ile yazıldı. **Bütün konuşma sesleri yapaydır:** Chatterbox Multilingual modeliyle bu bilgisayarda üretildi. Gerçek bir kişinin sesi kopyalanmadı; karakter sesleri modelin hazır sesinin perdesi ve tınısı değiştirilerek türetildi. Dosyalarda modelin duyulmayan yapay ses damgası vardır. Hikâye, "Karasu: Su Çekilince" adlı tarayıcı oyunundan (maymunakli.com/oyunlar/karasu-opus) esinlenir; ondan kod, görsel ya da ses alınmadı. Kodun nasıl çalıştığı [KOD_REHBERI.md](KOD_REHBERI.md) dosyasında anlatılır.
+Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış kodu, **NPC yapay zekâsı dahil**, bölüm kurucu araçlar, shader'lar ve ses üretici betik Claude (Anthropic) ile yazıldı. **Bütün konuşma sesleri yapaydır:** Chatterbox Multilingual modeliyle bu bilgisayarda üretildi. Gerçek bir kişinin sesi kopyalanmadı; karakter sesleri modelin hazır sesinin perdesi ve tınısı değiştirilerek türetildi. Dosyalarda modelin duyulmayan yapay ses damgası vardır. Söylenişleri [Whisper](https://huggingface.co/openai/whisper-large-v3-turbo) (OpenAI, MIT) konuşma tanıma modeliyle denetlendi; bu model oyunun içinde yoktur. Hikâye, "Karasu: Su Çekilince" adlı tarayıcı oyunundan (maymunakli.com/oyunlar/karasu-opus) esinlenir; ondan kod, görsel ya da ses alınmadı. Kodun nasıl çalıştığı [KOD_REHBERI.md](KOD_REHBERI.md) dosyasında anlatılır.
 
 ## Kullanılan varlıklar
 
@@ -86,4 +86,4 @@ Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış ko
 
 Poly Haven modelleri: Assets/Yanki/Art/Models klasöründeki her klasör, sitedeki aynı adlı varlıktır. Dokular da dosya adlarıyla aynıdır.
 
-Hazır şablon veya oyun kiti kullanılmadı. Arazi, evler, kule, köprü, çeşme, sandal, ağaçlar ve otlar `Assets/Yanki/Editor/World/` içindeki kodla; bütün efekt ve müzik `Tools/make_audio.py` ile; konuşmalar `Tools/make_voices.py` ile; ninenin yaşlanan yüzü ve kumaşları `Tools/make_nine.py` ile (Rocketbox karakterinden türetildi), tabelalar `Tools/make_signs.py` ile; alev ve arayüz simgeleri `Tools/make_flame.py` ve `Tools/make_icons.py` ile üretildi.
+Hazır şablon veya oyun kiti kullanılmadı. Arazi, evler, kule, köprü, çeşme, sandal, ağaçlar ve otlar `Assets/Yanki/Editor/World/` içindeki kodla; bütün efekt ve müzik `Tools/make_audio.py` ile; konuşmalar `Tools/make_voices.py` ile (söylenişleri `Tools/check_voices.py` denetler); ninenin yaşlanan yüzü ve kumaşları `Tools/make_nine.py` ile (Rocketbox karakterinden türetildi), tabelalar `Tools/make_signs.py` ile; alev ve arayüz simgeleri `Tools/make_flame.py` ve `Tools/make_icons.py` ile üretildi.

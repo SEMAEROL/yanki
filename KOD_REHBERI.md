@@ -167,7 +167,7 @@ stateDiagram-v2
 
 ### 3.8 Konuşma
 
-Dört parçadan oluşur:
+Beş parçadan oluşur:
 
 | Bileşen | İşi |
 |---|---|
@@ -175,11 +175,16 @@ Dört parçadan oluşur:
 | `AI/Speaker.cs` | Karakterin ağzı. Sesi 3B çalar ve çene kemiğini sesin o anki şiddetine göre döndürür (`AudioSource.GetOutputData`) |
 | `AI/Barks.cs` | Kısa laflar ("Kim var orada?"). Durum yalnız `Say("kim")` der, hangi cümlenin seçileceğine `Barks` karar verir |
 | `UI/SpeechBubble.cs` | Konuşanın başının üstündeki yazı |
+| `Audio/AudioDirector.cs` | Biri konuşurken müziği ve dünya seslerini kısar |
 
 - **Kalabalıkta sıra:** Lamba yanınca birkaç köylü aynı anda konuşmak ister. `Barks.Rank` en yakındakini ve ekranda görüneni öne alır; ötekiler onun sözü bitene kadar bekler, sırası gecikirse vazgeçer.
 - **Hikâyeye saygı:** `polite` işaretli laflar (selam, sohbet) `DialogueDirector.Busy` iken söylenmez.
+- **İki cümle arasında söz:** "Kurtar beni!" lafları `between` işaretlidir. `DialogueDirector` yeni cümleye geçmeden önce `Barks.SpeakBetweenLines()` ile sorar: yalvaran varsa nine susar, onu bekler, sonra anlatmaya devam eder. Her aralıkta en çok bir kişi konuşur. Bir köylü konuşurken başlayan hikâye de onun sözünün bitmesini bekler (`Barks.SomeoneTalking`).
+- **Konuşma neden müziğin altında kalmıyor?** `Settings/Ses.mixer` dosyasında üç grup vardır: Konusma, Muzik, Dunya. Biri konuşurken `AudioDirector.MakeRoomForSpeech` müziği 14, dünya seslerini 13 desibel kısar (0,08 saniyede iner, 1,1 saniyede geri çıkar).
+- **Uzaklaşınca hikâye kaybolmaz:** Ninenin sesi normalde 3B'dir. Defne 6 metreden uzaklaştıkça `Speaker.StoryBlend` sesi 2B'ye kaydırır; 16 metrede neredeyse kulağının dibindedir.
 - **Yenilince:** Yarıda kalan cümle kuyruğun başına geri konur, Defne lambaya dönünce oradan sürer.
 - Bütün sözler `Editor/World/StoryGen.cs` dosyasındadır. Menüdeki **Yanki > 4** komutu onları `Tools/voice_lines.json` dosyasına yazar, `Tools/make_voices.py` seslendirir.
+- **Söyleniş testi:** `Tools/check_voices.py` her ses dosyasını Whisper adlı konuşma tanıma modeliyle yazıya döker ve asıl cümleyle harf harf karşılaştırır. `make_voices.py fix` bozuk çıkan cümle için 12 deneme üretir ve en doğru anlaşılanı seçer.
 
 ### 3.9 Takılmama ve animasyon
 
@@ -235,6 +240,8 @@ Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Ya
 **NPC takılırsa ne olur?** `StuckRecovery` üç aşamalı kurtarma yapar (bölüm 3.9).
 
 **Konuşma sesleri nereden geldi?** Hepsi yapaydır; Chatterbox adlı açık kaynak modelle bilgisayarda üretildi, gerçek kimsenin sesi kopyalanmadı. Oyun çalışırken yapay zekâ çalışmaz, yalnız hazır `.ogg` dosyaları çalınır.
+
+**Seslerin anlaşıldığını nasıl test ettin?** İki yoldan. Önce dosyalar tek tek yazıya döküldü (bölüm 3.8). Sonra oyun baştan sona oynanırken hoparlöre giden ses kaydedildi ve her konuşmanın arka plandan kaç desibel yüksek olduğu ölçüldü. İlk ölçümde fark yalnız 1 desibeldi; mikser eklenince 14 desibele çıktı.
 
 **Ninenin ağzı nasıl oynuyor?** Hazır animasyon yok. `Speaker.LateUpdate` sesin son 256 örneğinin şiddetini ölçer, çene kemiğini o kadar açar. `LateUpdate` olması önemlidir: Animator kemikleri `Update`'ten sonra yerleştirir, çene onun üstüne eklenir. Göz kırpma da aynı yerdedir: üst kapak kemiği birkaç saniyede bir alt kapağın yerine iner ve geri çıkar.
 
