@@ -118,7 +118,7 @@ namespace Yanki.EditorTools
                 for (int i = 1; i < n; i++) { float x = w * i / n; k.Tube(iron, new[] { new Vector3(x, 0.08f, 0), new Vector3(x, height + 0.05f, 0), new Vector3(x, height + 0.2f, 0) }, new[] { 0.013f, 0.013f, 0.002f }, 6); }
                 return k.Build("Kanat", root.transform, GameLayers.World, "landmarks");
             }
-            void Solid(GameObject l, float w) { var b = l.AddComponent<BoxCollider>(); b.center = new Vector3(w / 2, height / 2, 0); b.size = new Vector3(w, height, 0.1f); l.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true; }   // kapalıyken yolu NavMeshObstacle keser
+            void Solid(GameObject l, float w) { var b = l.AddComponent<BoxCollider>(); b.center = new Vector3(w / 2, height / 2, 0); b.size = new Vector3(w, height, 0.1f); l.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true; var o = l.AddComponent<NavMeshObstacle>(); o.shape = NavMeshObstacleShape.Box; o.center = b.center; o.size = b.size; o.carving = true; o.enabled = false; }   // kapalıyken yolu kökteki NavMeshObstacle keser, açılınca kanatlarınki devreye girer
             float lw = twoLeaves ? width / 2 : width;
             var a = Leaf(lw); a.transform.localPosition = new Vector3(-width / 2, 0, 0); Solid(a, lw);
             var ob = root.AddComponent<NavMeshObstacle>(); ob.shape = NavMeshObstacleShape.Box; ob.center = Vector3.up * height / 2; ob.size = new Vector3(width, height, 0.35f); ob.carving = true;
@@ -131,6 +131,7 @@ namespace Yanki.EditorTools
                 var b = Leaf(lw); b.transform.localPosition = new Vector3(width / 2, 0, 0); b.transform.localRotation = Quaternion.Euler(0, 180, 0); Solid(b, lw);
                 Wire.Set(door, ("secondHinge", b.transform));
             }
+            Wire.Set(door, ("leaves", root.GetComponentsInChildren<NavMeshObstacle>().Where(o => o != ob).ToArray()));
             return door;
         }
 

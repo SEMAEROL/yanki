@@ -16,6 +16,7 @@ namespace Yanki
             public string key;
             public SubtitleSequence lines;
             [Tooltip("Hikâye konuşması sürerken sırasını bekler")] public bool polite;
+            [Tooltip("Hikâyenin iki cümlesi arasında söz alır")] public bool between;
         }
 
         [SerializeField] Speaker speaker;
@@ -31,15 +32,17 @@ namespace Yanki
         /// <summary>Balonda görünen ad. Suskunlarda ışığa çıkana kadar boştur.</summary>
         public string Named { get => shownName; set => shownName = value; }
         public bool Talking => waiting || Time.time < talkingUntil;
+        /// <summary>Kalabalıktan biri şu an konuşuyor mu? Hikâye onun sözünü kesmeden başlar.</summary>
+        public static bool SomeoneTalking => Time.time < crowdBusyUntil;
 
         SubtitleLine pending;
-        bool waiting, polite;
+        bool waiting, polite, between;
         float talkingUntil;
         float earliest, expires;
         int last = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Reset() { crowdBusyUntil = 0f; crowd.Clear(); }
+        static void StartFresh() { crowdBusyUntil = 0f; crowd.Clear(); }
 
         void OnEnable() => crowd.Add(this);
         void OnDisable() { crowd.Remove(this); waiting = false; }
@@ -54,6 +57,7 @@ namespace Yanki
             last = i;
             pending = pool.lines.lines[i];
             polite = pool.polite;
+            between = pool.between;
             waiting = true;
             earliest = Time.time + delay;
             expires = earliest + patience;
@@ -62,7 +66,8 @@ namespace Yanki
 
         public SubtitleSequence Lines(string key) => Array.Find(pools, p => p.key == key)?.lines;
 
-        bool Ready => waiting && Time.time >= earliest && !(polite && DialogueDirector.Instance.Busy) && Distance <= hearDistance;
+        bool Ready => Willing && !((polite || between) && DialogueDirector.Instance.Busy);
+        bool Willing => waiting && Time.time >= earliest && Time.time <= expires && Distance <= hearDistance && !speaker.TellingStory;     // kendi hikâyesini bölmez
         float Distance => Vector3.Distance(PlayerStealth.Instance.transform.position, transform.position);
 
         /// <summary>Sıra kimde? En yakındaki ve ekranda görünen öne geçer; arkadaki 12 metre uzaktaymış sayılır.</summary>
@@ -79,9 +84,27 @@ namespace Yanki
             if (Time.time < crowdBusyUntil || !GameManager.Instance.IsPlaying || !Ready) return;
             float mine = Rank();
             foreach (var other in crowd) if (other != this && other.Ready && other.Rank() < mine) return;
+            Speak();
+        }
+
+        /// <summary>
+        /// Hikâyenin iki cümlesi arasında "Kurtar beni!" diyecek biri varsa ona söz verir; kaç saniye beklenmesi gerektiğini döner.
+        /// </summary>
+        public static float SpeakBetweenLines()
+        {
+            if (Time.time < crowdBusyUntil) return 0f;
+            Barks first = null;
+            foreach (var b in crowd) if (b.between && b.Willing && (!first || b.Rank() < first.Rank())) first = b;
+            if (!first) return 0f;
+            first.Speak();
+            return first.pending.Duration;
+        }
+
+        void Speak()
+        {
             waiting = false;
             talkingUntil = Time.time + pending.Duration;
-            crowdBusyUntil = Time.time + pending.Duration * 0.85f;
+            crowdBusyUntil = Time.time + pending.Duration;
             speaker.Say(pending.voice);
             bubble.Show(Named, pending);
         }

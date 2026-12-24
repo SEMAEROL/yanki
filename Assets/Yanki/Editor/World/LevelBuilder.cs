@@ -111,6 +111,9 @@ namespace Yanki.EditorTools
 
             Wire.Set(go.AddComponent<GameManager>(), ("player", parts.health), ("motor", motor), ("startPoint", startPoint), ("water", water), ("introLines", story.intro), ("introSeconds", 17f));
             Cinematics(game, play, water, dawn, story, elif.gameObject, arrival, ui);
+            var mixer = MixerGen.Build();
+            Wire.Set(camGo.GetComponent<AudioDirector>(), ("mixer", mixer), ("letterReader", game.GetComponentsInChildren<AudioSource>(true).First(x => x.name == "Okuyan ses")));
+            Debug.Log("Mikser: " + MixerGen.Route(mixer));
             return Save("oynanis");
         }
 

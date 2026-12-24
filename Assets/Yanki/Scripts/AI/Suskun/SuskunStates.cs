@@ -181,7 +181,7 @@ namespace Yanki
             s.Body.LookAt = s.HomeLamp + Vector3.up * 2f;
             s.Voice.IdleEnabled = false;
             s.Voice.Calm();
-            s.Barks.Say("kurtar", Random.Range(0.3f, 1.2f), 9f);          // karanlıktan ışığa ilk söz
+            s.Barks.Say("kurtar", Random.Range(0.3f, 1.2f), 14f);          // karanlıktan ışığa ilk söz
             Vector2 r = Random.insideUnitCircle.normalized * Random.Range(4.5f, Mathf.Max(6f, s.HomeRadius * 0.6f));
             spot = s.RandomPoint(s.HomeLamp + new Vector3(r.x, 0f, r.y), 2.5f);
         }

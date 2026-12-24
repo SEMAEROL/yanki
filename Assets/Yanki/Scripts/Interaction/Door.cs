@@ -12,7 +12,8 @@ namespace Yanki
         [SerializeField] float seconds = 1.4f;
         [SerializeField] string keyId = "";
         [SerializeField] string lockedText = "Kilitli";
-        [SerializeField] NavMeshObstacle obstacle;
+        [Tooltip("Kapalıyken geçidi keser")] [SerializeField] NavMeshObstacle obstacle;
+        [Tooltip("Açık kanatlar: yol bulma içlerinden geçmesin")] [SerializeField] NavMeshObstacle[] leaves;
         [SerializeField] AudioSource audioSource;
         [SerializeField] AudioClip openClip, lockedClip;
         [SerializeField] float noiseRadius = 9f;
@@ -77,6 +78,7 @@ namespace Yanki
             float angle = openAngle * Mathf.SmoothStep(0f, 1f, t);
             hinge.localRotation = closed * Quaternion.Euler(0f, angle, 0f);
             if (secondHinge) secondHinge.localRotation = secondClosed * Quaternion.Euler(0f, -angle, 0f);
+            if (t >= 1f) foreach (var l in leaves) l.enabled = true;
         }
     }
 }

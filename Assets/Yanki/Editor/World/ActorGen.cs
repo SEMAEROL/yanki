@@ -129,18 +129,18 @@ namespace Yanki.EditorTools
         // ------------------------------------------------------------------ konuşma
 
         /// <summary>Karaktere ağız verir: 3B ses kaynağı, sesle açılan çene, göz kırpma.</summary>
-        public static Speaker Mouth(GameObject go, GameObject body, string name, float height, float max = 34f, float spatial = 1f)
+        public static Speaker Mouth(GameObject go, GameObject body, string name, float height, float max = 45f, float spatial = 1f)
         {
             var all = body.GetComponentsInChildren<Transform>(true);
             Transform B(string n) => all.FirstOrDefault(t => t.name.StartsWith("Bip0") && t.name.EndsWith(" " + n));     // çocuk iskeleti "Bip02" diye başlar
-            return Wire.Set(go.AddComponent<Speaker>(), ("speakerName", name), ("source", Source(go.transform, "Konusma", Vector3.up * height, 1f, 3.5f, max, false, null, spatial)),
+            return Wire.Set(go.AddComponent<Speaker>(), ("speakerName", name), ("source", Source(go.transform, "Konusma", Vector3.up * height, 1f, 7f, max, false, null, spatial)),
                 ("jaw", B("MJaw")), ("lids", new[] { B("REyeBlinkTop"), B("LEyeBlinkTop") }.Where(t => t).ToArray()), ("lowerLids", new[] { B("REyeBlinkBottom"), B("LEyeBlinkBottom") }.Where(t => t).ToArray()));
         }
 
         /// <summary>Kısa laflar ve başının üstündeki konuşma balonu. <paramref name="polite"/>: hikâye anlatılırken susan havuzlar.</summary>
         static Barks Bark(GameObject go, GameObject body, Speaker mouth, Dictionary<string, SubtitleSequence> pools, string shown, float hear, params string[] polite) =>
             Wire.Set(go.AddComponent<Barks>(), ("speaker", mouth), ("bubble", UiGen.Bubble(go.transform, body.GetComponent<Animator>().GetBoneTransform(HumanBodyBones.Head))), ("shownName", shown), ("hearDistance", hear),
-                ("pools", pools.Select(p => new Barks.Pool { key = p.Key, lines = p.Value, polite = polite.Contains(p.Key) }).ToArray()));
+                ("pools", pools.Select(p => new Barks.Pool { key = p.Key, lines = p.Value, polite = polite.Contains(p.Key), between = p.Key == "kurtar" }).ToArray()));
 
         // ------------------------------------------------------------------ Defne
 
@@ -336,7 +336,7 @@ namespace Yanki.EditorTools
             Wire.Set(voice, ("idleGap", new Vector2(9999, 99999)));
             LightingGen.Punctual(go.transform, "Isilti", new Vector3(0, 1.1f, 0.25f), new Color(1f, 0.72f, 0.42f), 5f, 5f, false, 0, 256, 0.6f);
             return Wire.Set(go.AddComponent<ElifBrain>(), ("config", cfg.elif), ("body", anim), ("voice", voice), ("objectives", objectives), ("towerTop", towerTop), ("hum", hum), ("touch", cap),
-                ("barks", Bark(go, body, Mouth(go, body, "ELİF", 1.15f), story.elifBarks, "ELİF", 26)));
+                ("barks", Bark(go, body, Mouth(go, body, "ELİF", 1.15f), story.elifBarks, "ELİF", 26, "su", "gel")));
         }
 
         /// <summary>Nine: yalnız kendi lambasının 1971'inde görünür (malzemeleri geçmişe aittir).</summary>

@@ -13,7 +13,6 @@ namespace Yanki
 
         [Tooltip("Sahnede bedeni olmayan sesler (Defne'nin içinden geçenler, telsiz) buradan çalar")]
         [SerializeField] AudioSource narrator;
-        [SerializeField] float clearDistance = 16f;
         [SerializeField] float forgetDistance = 26f;
 
         readonly List<SubtitleLine> queue = new();
@@ -21,7 +20,7 @@ namespace Yanki
         AudioSource playing;
         float until;
         Vector3 askedAt;
-        bool showing;
+        bool showing, gaveWay, urgent;
         GameState last;
 
         public bool Busy => showing || queue.Count > 0;
@@ -33,7 +32,7 @@ namespace Yanki
         void OnState(GameState s)
         {
             // Yenilince söz yarıda kesilir ama unutulmaz: Defne lambaya dönünce aynı cümleden sürer.
-            if (s == GameState.GameOver && showing) { queue.Insert(0, current); Silence(); }
+            if (s == GameState.GameOver && showing) { if (!gaveWay) queue.Insert(0, current); Silence(); }
             // Menüye dönünce ya da giriş atlanınca kalan sözler silinir.
             if (s == GameState.Menu || (s == GameState.Playing && last == GameState.Intro)) Clear();
             last = s;
@@ -45,6 +44,7 @@ namespace Yanki
             if (s.urgent) Clear();
             else if (Vector3.Distance(here, askedAt) > forgetDistance) queue.Clear();     // geride bırakılan konuşma yeni olanı bekletmez
             askedAt = here;
+            urgent = s.urgent;
             queue.AddRange(s.lines);
         }
 
@@ -71,13 +71,21 @@ namespace Yanki
                 showing = false;
                 return;
             }
+            if (!showing && !urgent && GameManager.Instance.IsPlaying && Barks.SomeoneTalking) return;
+            // Karanlıktan çıkan bir köylü yalvarıyorsa anlatan susar, onu dinler; her aralıkta en çok bir kişi konuşur.
+            if (showing && !gaveWay && GameManager.Instance.IsPlaying)
+            {
+                gaveWay = true;
+                float wait = Barks.SpeakBetweenLines();
+                if (wait > 0f) { until = Time.time + wait; GameEvents.RaiseLineEnded(); return; }
+            }
+            gaveWay = false;
             var line = current = queue[0];
             queue.RemoveAt(0);
             showing = true;
             until = Time.time + line.Duration;
-            // Uzaktan ya da ara sahnede söylenen söz kulağın dibindeymiş gibi duyulur; hikâye yarım kalmaz.
             var who = Speaker.Find(line.speaker);
-            playing = who ? who.Say(line.voice, !GameManager.Instance.IsPlaying || who.PlayerDistance > clearDistance) : Narrate(line.voice);
+            playing = who ? who.Say(line.voice, true, !GameManager.Instance.IsPlaying) : Narrate(line.voice);
             GameEvents.RaiseLine(line);
         }
 

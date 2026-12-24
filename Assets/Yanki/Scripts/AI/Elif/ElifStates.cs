@@ -138,7 +138,7 @@ namespace Yanki
     {
         public ElifPanic(ElifBrain b) : base(b) { }
 
-        public override void Enter() { e.Mood = NpcMood.Afraid; e.Voice.Alert(); e.Barks.Say("su", 0.5f, 3f); }
+        public override void Enter() { e.Mood = NpcMood.Afraid; e.Voice.Alert(); e.Barks.Say("su", 0.5f, 20f); }
 
         public override void Tick()
         {

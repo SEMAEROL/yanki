@@ -22,10 +22,13 @@ namespace Yanki
 
         readonly float[] samples = new float[256];
         float open, loudest = 0.05f, nextBlink, blink, spatial;
+        bool story;
         Quaternion jawRest;
         Vector3[] lidOpen, lidShut;
 
         public bool Talking => source.isPlaying;
+        public bool TellingStory => story && source.isPlaying;
+        public static bool AnyoneTalking => all.Exists(s => s.Talking && s.PlayerDistance < 30f);
         public float PlayerDistance => Vector3.Distance(transform.position, PlayerStealth.Instance.transform.position);
 
         void Awake()
@@ -56,15 +59,22 @@ namespace Yanki
             return best;
         }
 
-        /// <summary>Ara sahnede kamera uzakta olsa da ses yakından gelir (<paramref name="onScreen"/>).</summary>
-        public AudioSource Say(AudioClip clip, bool onScreen = false)
+        /// <summary>
+        /// <paramref name="tellsStory"/>: hikâye sözüdür, oyuncu uzaklaşsa da kaybolmaz.
+        /// <paramref name="onScreen"/>: ara sahnede kamera uzakta olsa da ses yakından gelir.
+        /// </summary>
+        public AudioSource Say(AudioClip clip, bool tellsStory = false, bool onScreen = false)
         {
             source.Stop();
-            source.spatialBlend = onScreen ? 0f : spatial;
+            story = tellsStory && !onScreen;
+            source.spatialBlend = onScreen ? 0f : story ? StoryBlend : spatial;
             source.clip = clip;
             if (clip) source.Play();
             return source;
         }
+
+        // Uzaklaştıkça ses, konuşanın yönünden kulağın dibine kayar.
+        float StoryBlend => Mathf.Lerp(spatial, 0.15f, Mathf.InverseLerp(6f, 16f, PlayerDistance));
 
         // Animatör kemikleri yerleştirdikten sonra çene ve göz kapağı eklenir.
         void LateUpdate()
@@ -72,6 +82,7 @@ namespace Yanki
             float target = 0f;
             if (source.isPlaying)
             {
+                if (story) source.spatialBlend = StoryBlend;
                 source.GetOutputData(samples, 0);
                 float sum = 0f;
                 foreach (float s in samples) sum += s * s;
