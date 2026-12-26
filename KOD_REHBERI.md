@@ -269,7 +269,7 @@ Tek bir evi yeniden yapmak için proje klasöründe: `blender -b --factory-start
 - **Sade gölge gövdesi:** Gölge veren her ışık evi bir kez daha çizdirir. Göz ayrıntılı taşları görür, gölgeyi ise aynı FBX içindeki `Golge` adlı sade gövde düşürür. `ev.py` bu gövdeyi görünen taşların 5 cm içinde kurar (`golge_govdesi`). İlk denemede evin kendi sade kopyası kullanılmıştı; yer yer taştan dışarı taştığı için Ninenin evindeki lambanın çevresinde koyu lekeler yapıyordu.
 - **Bellekte tek kopya:** `ArtImporter` bu modellerde okuma iznini (`isReadable`) kapatır, model yalnız ekran kartında durur.
 
-17 ev ilk konduğunda yukarı köyde kare hızı 126'dan 104'e düşmüştü. İlk iki önlem bu ölçümden sonra eklendi. Şimdi 16 ölçüm noktasının ortalaması eskisiyle aynı (yaklaşık 137 kare/sn); yalnız Ninemin lambası yanarken 126 yerine 115.
+17 ev ilk konduğunda yukarı köyde kare hızı 126'dan 104'e düşmüştü. İlk iki önlem bu ölçümden sonra eklendi. Şimdi 16 ölçüm noktasının ortalaması saniyede 133–138 kare, eski evlerle 136–141 idi. En çok fark Ninemin lambası yanarken: 126 yerine 115.
 
 **Neden köşe sırası ters yazılıyor?** Unity sol elli, Blender sağ elli koordinat kullanır. Birinden ötekine geçmek ayna çevirmesidir ve yüzlerin önü ile arkasını değiştirir. İlk denemede ışık bu yüzden duvarın yanlış yüzüne vurdu, taş ıslak metal gibi parladı.
 

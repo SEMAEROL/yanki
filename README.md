@@ -64,11 +64,11 @@ Windows sürümü, 1920×1080, varsayılan kalite, RTX 3060 Laptop (6 GB) ve i7-
 
 | Yer | Ortalama | En yavaş %1 |
 |---|---|---|
-| Ana menü | 118 fps | 90 fps |
-| Beş lamba, gece | 141–159 fps | 79–107 fps |
-| Beş lamba, 1971 görünümü | 115–147 fps | 78–98 fps |
+| Ana menü | 110 fps | 98 fps |
+| Beş lamba, gece | 131–157 fps | 81–103 fps |
+| Beş lamba, 1971 görünümü | 106–142 fps | 71–93 fps |
 
-- En uzun tek kare, ilk lamba yandığı anda 168 ms'dir. Diğer duraklarda 34 ms'yi geçmez.
+- En uzun tek kare, ilk lamba yandığı anda 171 ms'dir. Diğer duraklarda 20 ms'yi geçmez.
 - En yüksek bellek kullanımı yaklaşık 1,1 GB'tır.
 - Aynı ölçümde 27 NPC'nin tamamı NavMesh üzerindeydi, takılan olmadı ve günlükte hata çıkmadı.
 
