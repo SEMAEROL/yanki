@@ -35,7 +35,7 @@ namespace Yanki
             Vector3 target = objectives.CurrentTarget() + Vector3.up * 2.2f;
             float d = Vector3.Distance(PlayerStealth.Instance.transform.position, target);
             bool show = Time.time < until && d > hideNear && GameManager.Instance.IsPlaying;
-            group.alpha = Mathf.MoveTowards(group.alpha, show ? 1f : 0f, Time.deltaTime * 2.5f);
+            group.alpha = Mathf.MoveTowards(group.alpha, show ? 1f : 0f, Time.unscaledDeltaTime * 2.5f);
             if (group.alpha <= 0f) return;
 
             Vector3 v = Camera.main.WorldToViewportPoint(target);

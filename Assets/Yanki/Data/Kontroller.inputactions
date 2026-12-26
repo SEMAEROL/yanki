@@ -15,7 +15,8 @@
         { "name": "Lantern", "type": "Button", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1a09", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
         { "name": "Echo", "type": "Button", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1a10", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
         { "name": "Pause", "type": "Button", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1a11", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
-        { "name": "Journal", "type": "Button", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1a12", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+        { "name": "Journal", "type": "Button", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1a12", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+        { "name": "Map", "type": "Button", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1a13", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
       ],
       "bindings": [
         { "name": "WASD", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b01", "path": "2DVector", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": true, "isPartOfComposite": false },
@@ -44,7 +45,9 @@
         { "name": "", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b24", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
         { "name": "", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b25", "path": "<Gamepad>/start", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
         { "name": "", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b26", "path": "<Keyboard>/tab", "interactions": "", "processors": "", "groups": "", "action": "Journal", "isComposite": false, "isPartOfComposite": false },
-        { "name": "", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b27", "path": "<Gamepad>/select", "interactions": "", "processors": "", "groups": "", "action": "Journal", "isComposite": false, "isPartOfComposite": false }
+        { "name": "", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b27", "path": "<Gamepad>/select", "interactions": "", "processors": "", "groups": "", "action": "Journal", "isComposite": false, "isPartOfComposite": false },
+        { "name": "", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b28", "path": "<Keyboard>/m", "interactions": "", "processors": "", "groups": "", "action": "Map", "isComposite": false, "isPartOfComposite": false },
+        { "name": "", "id": "6a1c1f62-6c7a-4f2b-9a40-0f3f5f8d1b29", "path": "<Gamepad>/dpad/up", "interactions": "", "processors": "", "groups": "", "action": "Map", "isComposite": false, "isPartOfComposite": false }
       ]
     }
   ],

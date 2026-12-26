@@ -36,6 +36,14 @@ namespace Yanki.EditorTools
             new() { name = "Ninenin Evi", x = -9.5f, z = 67, yaw = -90, w = 10, d = 8, seed = 55, ruin = 0.3f, partition = true, plaster = new Color(1f, 0.9f, 0.74f) },
         };
 
+        /// <summary>Haritanın çizdiği yerler: evler ve ağaçlar.</summary>
+        public static IReadOnlyList<HouseGen.Spec> AllHouses => houses;
+        public static readonly Vector2[] Trees =
+        {
+            V(-6, -78), V(17, -72), V(-34, -50), V(9, -50), V(-16, -47), V(34, -68), V(5, -63), V(-41, -70), V(-5.5f, -23), V(6, -21.5f), V(-22, -20), V(24, -14), V(-28, 4), V(-27, 20), V(28, 6), V(12.5f, 27), V(-3, 30), V(-20, 30), V(30, 31),
+            V(-44, 26), V(-37.5f, 6), V(-14, 41.5f), V(12, 42), V(26, 44), V(-15, 58), V(11, 60), V(-17, 74), V(14, 76), V(-4, 84), V(17, 90), V(-7, 97), V(27, 60), V(-33, 66), V(33, 78), V(-26, 88), V(40, -10), V(-42, -10), V(44, 44), V(-45, 48)
+        };
+
         public static HouseGen.Spec House(string name) => System.Array.Find(houses, h => h.name == name);
 
         // ------------------------------------------------------------------ zemin
@@ -119,9 +127,7 @@ namespace Yanki.EditorTools
             var big = new PlantGen.TreeSpec { seed = 7, height = 11, radius = 0.62f, depth = 5, spread = 44, leafSize = 0.5f };
             var cn = PlantGen.Tree(big, out var cnm); big.leaves = true; big.era = Era.Past; big.leafCount = 6; var cp = PlantGen.Tree(big, out var cpm);
             TreeAt(t, 0.6f, 6.4f, 0, 1, cn, cnm, cp, cpm, 0.8f, "Cinar");
-            var spots = new List<Vector2> { V(-6, -78), V(17, -72), V(-34, -50), V(9, -50), V(-16, -47), V(34, -68), V(5, -63), V(-41, -70), V(-5.5f, -23), V(6, -21.5f), V(-22, -20), V(24, -14), V(-28, 4), V(-27, 20), V(28, 6), V(12.5f, 27), V(-3, 30), V(-20, 30), V(30, 31),
-                V(-44, 26), V(-37.5f, 6), V(-14, 41.5f), V(12, 42), V(26, 44), V(-15, 58), V(11, 60), V(-17, 74), V(14, 76), V(-4, 84), V(17, 90), V(-7, 97), V(27, 60), V(-33, 66), V(33, 78), V(-26, 88), V(40, -10), V(-42, -10), V(44, 44), V(-45, 48) };
-            foreach (var p in spots) { int i = rng.Next(5); TreeAt(t, p.x + R(-1, 1), p.y + R(-1, 1), R(0, 360), R(0.8f, 1.25f), now[i], nowM[i], past[i], pastM[i], 0.24f, "Agac"); }
+            foreach (var p in Trees) { int i = rng.Next(5); TreeAt(t, p.x + R(-1, 1), p.y + R(-1, 1), R(0, 360), R(0.8f, 1.25f), now[i], nowM[i], past[i], pastM[i], 0.24f, "Agac"); }
 
             bool Free(float x, float z)
             {

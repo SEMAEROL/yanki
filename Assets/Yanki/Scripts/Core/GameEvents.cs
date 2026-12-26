@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Yanki
 {
-    public enum GameState { Menu, Intro, Playing, Paused, GameOver, Ending }
+    public enum GameState { Menu, Intro, Playing, Paused, GameOver, Ending, Map }
     public enum DangerLevel { Calm, Suspicious, Hunted }
 
     /// <summary>

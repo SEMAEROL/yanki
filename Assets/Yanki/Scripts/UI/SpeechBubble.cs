@@ -30,7 +30,7 @@ namespace Yanki
             var cam = Camera.main;
             Vector3 at = cam.WorldToScreenPoint(head.position + Vector3.up * 0.34f);
             bool visible = talking && at.z > 0f && at.z < maxDistance;
-            group.alpha = Mathf.MoveTowards(group.alpha, visible ? 1f : 0f, Time.deltaTime * 4f);
+            group.alpha = Mathf.MoveTowards(group.alpha, visible ? 1f : 0f, Time.unscaledDeltaTime * 4f);
             canvas.enabled = talking || group.alpha > 0f;
             if (at.z <= 0f) return;
             panel.anchoredPosition = (Vector2)at / canvas.scaleFactor;

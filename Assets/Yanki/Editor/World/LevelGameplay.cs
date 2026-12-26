@@ -208,11 +208,13 @@ namespace Yanki.EditorTools
         }
 
         /// <summary>Kapıdan jeneratöre uzanan ampullü kablo. Oyuncu bunu izleyerek kampı bulur; jeneratör susunca söner.</summary>
+        /// <summary>Kapıdan jeneratöre giden kablonun direkleri (x, z).</summary>
+        public static readonly Vector2[] Cable = { new(9.2f, 35.2f), new(15.5f, 34.2f), new(22f, 33.4f), new(28.5f, 32.6f), new(34.5f, 32.6f), new(40.5f, 32.8f), new(46.5f, 32.4f), new(50.2f, 30.9f) };
+
         static void PowerLine(Transform t, LevelWorld.Camp camp)
         {
             var root = LevelWorld.Group(t, "Ampullu kablo"); var wood = Mats.Surface("bark_brown_02", Era.Always); var rubber = Mats.Plain("KabloLastigi", new Color(0.015f, 0.015f, 0.015f), 0.35f); var glow = Mats.Plain("KabloAmpulu", Color.black, 0.7f, 0, Era.Always, new Color(520, 290, 95));
-            var poles = new Vector2[] { new(9.2f, 35.2f), new(15.5f, 34.2f), new(22f, 33.4f), new(28.5f, 32.6f), new(34.5f, 32.6f), new(40.5f, 32.8f), new(46.5f, 32.4f), new(50.2f, 30.9f) };
-            var tops = poles.Select((p, i) => TerrainGen.At(p.x, p.y, i == poles.Length - 1 ? 1.1f : 2.75f)).ToArray();
+            var poles = Cable; var tops = poles.Select((p, i) => TerrainGen.At(p.x, p.y, i == poles.Length - 1 ? 1.1f : 2.75f)).ToArray();
             var k = new MeshKit { Rng = new System.Random(8) }; var b = new MeshKit();
             for (int i = 0; i < poles.Length; i++)
             {
@@ -314,7 +316,7 @@ namespace Yanki.EditorTools
             G(new(39, 18), new(47, 15), new(52, 23), new(44, 25)); G(new(36, 22), new(27, 22), new(13, 21), new(9, 26), new(24, 25)); G(new(47.6f, 23.5f), new(53, 25.2f), new(49, 21)); G(new(9, 47), new(9.5f, 62), new(3.5f, 78), new(9, 84));
             var el = In("Yanki Ilkokulu", 0.7f, 0.9f, 0.05f);
             var elif = ActorGen.Elif(t, el, 90, cfg, ctrl, r.objectives, r.towerTop, story); Wire.Set(r.objectives, ("elif", elif));
-            // Nine: her lambada biraz daha genç
+            // Nine: her lambada aynı kişi bekler
             var farewell = Empty(t, "Nine veda", TerrainGen.At(3.2f, 7.2f), 200); var spots = new Vector2[] { new(0.2f, -79.6f), new(-0.4f, -48.2f), new(2.0f, 1.0f), new(-4.3f, 65.2f), new(-45.2f, 15.6f) };
             for (int i = 0; i < 5; i++) ActorGen.Nine(t, i, TerrainGen.At(spots[i].x, spots[i].y), r.lamps[i], cfg, ctrl, r.objectives, story.nine[i], i == 4 ? elif : null, i == 3 ? farewell : null);
             return elif;

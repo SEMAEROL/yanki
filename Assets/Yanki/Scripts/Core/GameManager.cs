@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 namespace Yanki
 {
     /// <summary>
-    /// Oyunun üst düzey durumunu yönetir: menü, giriş, oyun, duraklatma, yenilgi ve son.
+    /// Oyunun üst düzey durumunu yönetir: menü, giriş, oyun, duraklatma, harita, yenilgi ve son.
     /// Hangi geçişin serbest olduğu yalnızca burada belirlenir.
     /// </summary>
     [DefaultExecutionOrder(-100)]
@@ -69,7 +69,7 @@ namespace Yanki
         public void SetState(GameState next)
         {
             State = next;
-            Time.timeScale = next == GameState.Paused ? 0f : 1f;
+            Time.timeScale = next is GameState.Paused or GameState.Map ? 0f : 1f;
             bool free = next is GameState.Menu or GameState.Paused or GameState.GameOver;
             Cursor.lockState = free ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = free;
@@ -100,7 +100,14 @@ namespace Yanki
         public void TogglePause()
         {
             if (State == GameState.Playing) SetState(GameState.Paused);
-            else if (State == GameState.Paused) SetState(GameState.Playing);
+            else if (State is GameState.Paused or GameState.Map) SetState(GameState.Playing);
+        }
+
+        /// <summary>Haritaya bakarken oyun durur; bekçiler o sırada yaklaşamaz.</summary>
+        public void ToggleMap()
+        {
+            if (State == GameState.Playing && motor.enabled && !player.IsDead) SetState(GameState.Map);
+            else if (State == GameState.Map) SetState(GameState.Playing);
         }
 
         /// <summary>Son yanan lambadan devam eder; yanan lambalar ve bulunan mektuplar korunur.</summary>

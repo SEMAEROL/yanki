@@ -14,6 +14,6 @@ namespace Yanki
         void OnEnable() => GameEvents.Toast += Show;
         void OnDisable() => GameEvents.Toast -= Show;
         void Show(string text) { label.text = text; until = Time.time + seconds; fade.Show(true); }
-        void Update() { if (Time.time > until) fade.Show(false); }
+        void Update() => fade.Show(Time.time < until && GameManager.Instance.State != GameState.Map);
     }
 }
