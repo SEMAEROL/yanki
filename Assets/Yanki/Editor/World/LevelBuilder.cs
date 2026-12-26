@@ -17,11 +17,46 @@ namespace Yanki.EditorTools
     /// </summary>
     public static class LevelBuilder
     {
-        const string ScenePath = "Assets/Yanki/Scenes/Yanki.unity";
+        public const string ScenePath = "Assets/Yanki/Scenes/Yanki.unity";
         static Transform World => GameObject.Find("Dunya").transform;
 
-        [MenuItem("Yanki/2 - Bölümü baştan kur")]
-        public static void BuildAll() { Step1Ground(); Step2Houses(); Step3Structures(); Step4Plants(); Step5Decor(); Step6Gameplay(); Step7Nav(); }
+        [MenuItem("Yanki/Oyunu oyna", priority = 0)]
+        static void Play()
+        {
+            if (EditorApplication.isPlaying || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            EditorSceneManager.OpenScene(ScenePath);
+            EditorApplication.EnterPlaymode();
+        }
+
+        [MenuItem("Yanki/Geliştirici/Köyü koddan yeniden üret...", priority = 100)]
+        static void AskAndBuild()
+        {
+            if (EditorApplication.isPlaying) { EditorUtility.DisplayDialog("Köyü yeniden üret", "Önce oyunu durdur.", "Tamam"); return; }
+            if (EditorUtility.DisplayDialog("Köyü yeniden üret",
+                "Bu komut oyunu başlatmaz. Köyün bütün modellerini siler ve koddan yeniden üretir. Sahnede elle yaptığın değişiklikler de silinir.\n\nBir iki dakika sürebilir, bitene kadar Unity'yi kapatma. Yarıda kalırsa eski köy kendiliğinden geri gelir.\n\nYalnızca oynamak istiyorsan Vazgeç'e bas.",
+                "Yeniden üret", "Vazgeç")) BuildAll();
+        }
+
+        public static void BuildAll()
+        {
+            var steps = new (string name, System.Func<string> run)[] { ("Zemin", Step1Ground), ("Evler", Step2Houses), ("Kule, köprü, duvarlar", Step3Structures), ("Bitkiler", Step4Plants), ("Eşyalar", Step5Decor), ("Karakterler ve arayüz", Step6Gameplay), ("Yürüme alanı", Step7Nav) };
+            BuildBackup.Take();
+            try
+            {
+                for (int i = 0; i < steps.Length; i++)
+                {
+                    EditorUtility.DisplayProgressBar("Köy yeniden üretiliyor, Unity'yi kapatma", $"{i + 1} / {steps.Length}  {steps[i].name}", (float)i / steps.Length);
+                    steps[i].run();
+                }
+                BuildBackup.Done();
+            }
+            catch
+            {
+                BuildBackup.Restore();           // yarım köy bırakma
+                throw;
+            }
+            finally { EditorUtility.ClearProgressBar(); }
+        }
 
         public static string Step1Ground()
         {

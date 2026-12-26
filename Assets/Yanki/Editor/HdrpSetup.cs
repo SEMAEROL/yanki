@@ -11,7 +11,7 @@ namespace Yanki.EditorTools
     {
         const string AssetPath = "Assets/Yanki/Settings/YankiHDRP.asset";
 
-        [MenuItem("Yanki/1 - HDRP ayarla")]
+        [MenuItem("Yanki/Geliştirici/HDRP ayarla", priority = 120)]
         public static string Run()
         {
             var asset = AssetDatabase.LoadAssetAtPath<HDRenderPipelineAsset>(AssetPath);

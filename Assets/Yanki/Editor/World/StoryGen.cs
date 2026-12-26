@@ -49,7 +49,7 @@ namespace Yanki.EditorTools
         const string D = "DEFNE", R = "RIZA KAPTAN", E = "ELİF", T = "TELSİZ", N = "NİNE";
 
         /// <summary>Seslendirilecek bütün cümleleri Tools/voice_lines.json dosyasına yazar.</summary>
-        [MenuItem("Yanki/4 - Seslendirme metnini dışa aktar")]
+        [MenuItem("Yanki/Geliştirici/Seslendirme metnini dışa aktar", priority = 121)]
         public static string ExportVoiceScript()
         {
             Build();
