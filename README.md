@@ -8,7 +8,7 @@
 
 ## Çalıştırma
 
-- **Oyun:** `Build/YANKI.exe` (Windows 64 bit). Build depoya konmaz, ayrıca teslim edilir.
+- **Oyun:** [Releases](https://github.com/SEMAEROL/yanki/releases/latest) bölümünden `YANKI-Windows.zip` dosyasını indir, bir klasöre çıkar ve `YANKI.exe` dosyasını çalıştır (Windows 64 bit).
 - **Proje:** Unity Hub'da klasörü 6000.3.31f1 ile aç, `Assets/Yanki/Scenes/Yanki.unity` sahnesini oynat. Dokular Git LFS ile saklanır; klonladıktan sonra `git lfs pull` gerekir.
 - **Kod anlatımı:** [KOD_REHBERI.md](KOD_REHBERI.md)
 
