@@ -20,7 +20,7 @@ namespace Yanki.EditorTools
         }
 
         /// <summary>
-        /// Bir konuşma dizisi üretir. Konuşan adı "NİNE|nine35" gibi yazılırsa çizgiden sonrası ses kimliğidir.
+        /// Bir konuşma dizisi üretir. Konuşan adı "TELSİZ|rizatelsiz" gibi yazılırsa çizgiden sonrası ses kimliğidir.
         /// Sesler Tools/make_voices.py ile üretilir ve Audio/Voice/[dizi]_[sıra].ogg olarak bağlanır.
         /// </summary>
         public static SubtitleSequence Lines(string name, params (string who, string text)[] lines)
@@ -92,7 +92,7 @@ namespace Yanki.EditorTools
         public static Story Build()
         {
             script.Clear();
-            const string N70 = N + "|nine70", N55 = N + "|nine55", N35 = N + "|nine35", N19 = N + "|nine19";
+            const string NN = N + "|nine";
             var story = new Story
             {
                 intro = Lines("Giris",
@@ -116,69 +116,69 @@ namespace Yanki.EditorTools
                     new NineTalk
                     {
                         tale = Lines("Nine1",
-                            (N70, "Defne'm... Lambayı yaktın demek."),
+                            (NN, "Defne'm... Lambayı yaktın demek."),
                             (D, "Nine? Ama sen... Biz seni geçen ay toprağa verdik."),
-                            (N70, "Verdiniz yavrum, doğru. Ama burası 1971. Burada daha kimse ölmedi."),
-                            (N70, "Bu köyü suya verdiler. Baraj dediler, bir gecede kapattılar kapakları."),
-                            (N70, "Kardeşim Elif içeride kaldı. Dokuz yaşındaydı. Elli yıldır birinin onu çağırmasını bekliyor."),
-                            (N70, "Işık nerede biterse ben de orada biterim. Sen ışıktan ışığa yürü. Köprüde beni bul."),
-                            (N70, "Yolunu şaşırırsan seslen. Köy sana cevap verir.")),
+                            (NN, "Verdiniz yavrum, doğru. Ama burası 1971. Burada daha kimse ölmedi."),
+                            (NN, "Bu köyü suya verdiler. Baraj dediler, bir gecede kapattılar kapakları."),
+                            (NN, "Kardeşim Elif içeride kaldı. Dokuz yaşındaydı. Elli yıldır birinin onu çağırmasını bekliyor."),
+                            (NN, "Işık nerede biterse ben de orada biterim. Sen ışıktan ışığa yürü. Köprüde beni bul."),
+                            (NN, "Yolunu şaşırırsan seslen. Köy sana cevap verir.")),
                         hintOpen = Lines("Nine1Ipucu",
-                            (N70, "Köprü yukarıda, dere yatağının üstünde. Yolu izle, lambası orada."),
-                            (N70, "Çamurdakilerin yanından eğilerek geç. Görmezler ama duyarlar.")),
+                            (NN, "Köprü yukarıda, dere yatağının üstünde. Yolu izle, lambası orada."),
+                            (NN, "Çamurdakilerin yanından eğilerek geç. Görmezler ama duyarlar.")),
                     },
                     new NineTalk
                     {
                         tale = Lines("Nine2",
-                            (N55, "Yerinde ya. Bu köprüden gelin de geçirdik, cenaze de."),
-                            (D, "Nine... Saçların. Gençleşmişsin."),
-                            (N55, "Elif'e yaklaştıkça, onun beni bıraktığı yaşa dönüyorum."),
-                            (N55, "Karanlıkta gezenler var ya, hani Suskunlar... Onlar bizim komşularımızdı."),
-                            (N55, "Adlarını anan kalmayınca sesleri de gitti. Korkarsan kork, ama kızma onlara."),
-                            (N55, "Köprüyü geç, sokağı izle. Meydanda, çınarın altında beklerim seni.")),
+                            (NN, "Yerinde ya. Bu köprüden gelin de geçirdik, cenaze de."),
+                            (D, "Nine, sen... Az önce aşağıdaydın."),
+                            (NN, "Işık nerede yanarsa ben oradayım yavrum. Elif'i bulana kadar yanındayım."),
+                            (NN, "Karanlıkta gezenler var ya, hani Suskunlar... Onlar bizim komşularımızdı."),
+                            (NN, "Adlarını anan kalmayınca sesleri de gitti. Korkarsan kork, ama kızma onlara."),
+                            (NN, "Köprüyü geç, sokağı izle. Meydanda, çınarın altında beklerim seni.")),
                         hintOpen = Lines("Nine2Ipucu",
-                            (N55, "Köprüyü geç, sokaktan yukarı yürü. Meydandaki lambayı yak."),
-                            (N55, "Işık değen komşu sana dokunmaz. Lambayı yak, onları da kurtar.")),
+                            (NN, "Köprüyü geç, sokaktan yukarı yürü. Meydandaki lambayı yak."),
+                            (NN, "Işık değen komşu sana dokunmaz. Lambayı yak, onları da kurtar.")),
                     },
                     new NineTalk
                     {
                         tale = Lines("Nine3",
-                            (N35, "Canavar değiller Defne. Yalnızca unutulmuşlar."),
-                            (N35, "O sabah çan üç kere çaldı. Herkes kamyonlara koştu."),
-                            (N35, "Ben Elif'i okulda sandım. Okuldakiler benim yanımda sandı. Kamyon kalkınca saydık. Bir kişi eksiktik."),
+                            (NN, "Canavar değiller Defne. Yalnızca unutulmuşlar."),
+                            (NN, "O sabah çan üç kere çaldı. Herkes kamyonlara koştu."),
+                            (NN, "Ben Elif'i okulda sandım. Okuldakiler benim yanımda sandı. Kamyon kalkınca saydık. Bir kişi eksiktik."),
                             (D, "Bunu bize hiç anlatmadın."),
-                            (N35, "Anlatamadım. İnsan bazı şeyleri ancak ışıkta söyleyebiliyor."),
-                            (N35, "Evim yukarı mahallede. Ama bekçiler kapıyı elektrikle kilitledi."),
-                            (N35, "Projektörlerin orada bir jeneratör var. Ampullü kabloyu izle, onu sustur. Kapı kendiliğinden açılır."),
-                            (N35, "Fenerini söndür, eğil. Bekçiler ışığı uzaktan görür.")),
+                            (NN, "Anlatamadım. İnsan bazı şeyleri ancak ışıkta söyleyebiliyor."),
+                            (NN, "Evim yukarı mahallede. Ama bekçiler kapıyı elektrikle kilitledi."),
+                            (NN, "Projektörlerin orada bir jeneratör var. Ampullü kabloyu izle, onu sustur. Kapı kendiliğinden açılır."),
+                            (NN, "Fenerini söndür, eğil. Bekçiler ışığı uzaktan görür.")),
                         hintBlocked = Lines("Nine3Jenerator",
-                            (N35, "Jeneratör bekçi kampında, projektörlerin arkasında. Ampullü kabloyu izle, seni oraya götürür.")),
+                            (NN, "Jeneratör bekçi kampında, projektörlerin arkasında. Ampullü kabloyu izle, seni oraya götürür.")),
                         hintOpen = Lines("Nine3Ipucu",
-                            (N35, "Kapı açıldı! Evim yukarıda, solda. Kapısında fener yanan ev.")),
+                            (NN, "Kapı açıldı! Evim yukarıda, solda. Kapısında fener yanan ev.")),
                     },
                     new NineTalk
                     {
                         tale = Lines("Nine4",
-                            (N19, "Evime hoş geldin Defne. Kusura bakma, biraz su almış."),
-                            (D, "Nine? Sen... Benim yaşımdasın."),
-                            (N19, "On dokuzundayım. Bak hele, sen bana benziyorsun kız."),
-                            (N19, "O gün geri döndüm. Su bahçeye gelmişti. Elif diye bağırdım. Bir tek dağ cevap verdi."),
-                            (N19, "Meğer defterini almaya okula dönmüş. Kapıyı da üstüne kilitlemişler."),
-                            (N19, "Okulun anahtarı evde, masanın üstünde. Elli yıl sakladım. Elim bir kere bile varmadı."),
-                            (N19, "Al onu, okula git. Elif'e de ki: Ablan seni bırakmadı. Her gece saydı.")),
-                        hintBlocked = Lines("Nine4Anahtar", (N19, "Anahtar içeride, masanın üstünde. Mektubumun yanında.")),
-                        hintOpen = Lines("Nine4Ipucu", (N19, "Okul, kahvenin arkasındaki yolun sonunda. Demir kapıyı anahtarla aç. Ninnisini duyarsın zaten.")),
+                            (NN, "Evime hoş geldin Defne. Kusura bakma, biraz su almış."),
+                            (D, "Nine, bu ev... Çocukken bana anlattığın gibi."),
+                            (NN, "Öyledir yavrum. Bak hele, sen benim gençliğime benziyorsun."),
+                            (NN, "O gün on dokuz yaşındaydım. Geri döndüm, su bahçeye gelmişti. Elif diye bağırdım. Bir tek dağ cevap verdi."),
+                            (NN, "Meğer defterini almaya okula dönmüş. Kapıyı da üstüne kilitlemişler."),
+                            (NN, "Okulun anahtarı evde, masanın üstünde. Elli yıl sakladım. Elim bir kere bile varmadı."),
+                            (NN, "Al onu, okula git. Elif'e de ki: Ablan seni bırakmadı. Her gece saydı.")),
+                        hintBlocked = Lines("Nine4Anahtar", (NN, "Anahtar içeride, masanın üstünde. Mektubumun yanında.")),
+                        hintOpen = Lines("Nine4Ipucu", (NN, "Okul, kahvenin arkasındaki yolun sonunda. Demir kapıyı anahtarla aç. Ninnisini duyarsın zaten.")),
                     },
                     new NineTalk
                     {
                         tale = Lines("Nine5",
-                            (E, "Abla!"),
-                            (N19, "Elif! Elif'im... Geç kaldım. Çok geç kaldım."),
+                            (E, "Abla! Sen ne kadar büyümüşsün."),
+                            (NN, "Büyüdüm ya. Elli yıl seni bekledim. Geç kaldım Elif'im, çok geç kaldım."),
                             (E, "Geç kalmadın ki. Zil daha yeni çaldı."),
-                            (N19, "O sabah saçını bile örmemiştim."),
+                            (NN, "O sabah saçını bile örmemiştim."),
                             (E, "Defterimi aldım bak. Hepsini yazdım."),
-                            (N19, "Defne, onu yukarı çıkar. Suyun yetişemeyeceği yere. Bu sefer kimse geride kalmasın.")),
-                        hintOpen = Lines("Nine5Ipucu", (N19, "Saat kulesine çıkın. Tepesinde bir ateş yeri var. Işığı gören eve döner.")),
+                            (NN, "Defne, onu yukarı çıkar. Suyun yetişemeyeceği yere. Bu sefer kimse geride kalmasın.")),
+                        hintOpen = Lines("Nine5Ipucu", (NN, "Saat kulesine çıkın. Tepesinde bir ateş yeri var. Işığı gören eve döner.")),
                     },
                 },
                 bridge = Lines("Kopru", (D, "Köprü yıkılmış. Karşıya geçemem."), (D, "Şurada bir lamba var. 1971'de bu köprü sağlamdı.")),
@@ -206,7 +206,7 @@ namespace Yanki.EditorTools
                 farewell = Lines("Son2",
                     (D, "Elif?"),
                     (E, "Artık karanlık değil abla."),
-                    ("|nine70", "Su, köyü geri aldı. Ama o geceden sonra kimse susmadı.")),
+                    ("|nine", "Su, köyü geri aldı. Ama o geceden sonra kimse susmadı.")),
                 // ---- Kısa laflar: her ses için bir havuz ----
                 villagers = new[]
                 {
@@ -256,7 +256,7 @@ namespace Yanki.EditorTools
                     Letter("3", "koylu0", "Veresiye defteri", "Çınaraltı Kahvesi", "Muhtar: 14 çay, 3 kahve\nSaatçi Nuri: 22 çay\nÖğretmen Hanım: 6 çay (alma, çocuklara defter aldı)\n\nHepsini sildim. Giden köyün borcu olmaz."),
                     Letter("4", "muhtar", "Muhtarın mektubu", "Meydandaki ev", "Sayın Müdürlük,\n\nÜçüncü kez yazıyorum. Bir ay daha istiyoruz. Hasat yerde, yaşlılar yolda, çocuklar okulda.\n\nSaat kulemiz var, çanımız var. Kapaklar kapanmadan hiç olmazsa haber verin de çalalım.\n\nCevabınızı bekliyorum."),
                     Letter("5", "bekci1", "Vardiya defteri", "Bekçi kampı", "01.10  Su çekildi. Her yer çamur.\n02.05  Aşağıda ayak izleri var. Çizme izi değil. Çıplak ayak.\n02.40  İzler köyden dışarı değil, köye doğru gidiyor.\n03.17  Kuledeki saat elli yıldır duruyordu. Az önce bir kez vurdu."),
-                    Letter("6", "nine55", "Ninemin mektubu", "Ninemin evi", "Elif'im,\n\nBen seni okulda sandım. Okuldakiler seni yanımda sandı. Kamyon kalkınca saydık, bir kişi eksiktik.\n\nGeri döndüm. Su bahçeye gelmişti. Sana seslendim, yalnızca dağ cevap verdi.\n\nOkulun anahtarı hâlâ bende. Bir gün gelirsem kapıyı ben açacağım."),
+                    Letter("6", "nine", "Ninemin mektubu", "Ninemin evi", "Elif'im,\n\nBen seni okulda sandım. Okuldakiler seni yanımda sandı. Kamyon kalkınca saydık, bir kişi eksiktik.\n\nGeri döndüm. Su bahçeye gelmişti. Sana seslendim, yalnızca dağ cevap verdi.\n\nOkulun anahtarı hâlâ bende. Bir gün gelirsem kapıyı ben açacağım."),
                     Letter("7", "elif", "Elif'in defteri", "Yankı İlkokulu, 3-A", "Konu: Köyüm\n\nBenim köyümün adı Yankı. Çünkü dağa bağırınca dağ da sana bağırır.\n\nAblam dedi ki, birine seslenirsen ve o cevap vermezse, belki sesin daha yoldadır.\n\nBen büyüyünce hep cevap vereceğim."),
                     Letter("8", "saatci", "Saatçinin notu", "Saat Kulesi", "Saati ben durdurdum. 03.17. Su o dakikada meydana girdi.\n\nTepeye bir ateş yeri yaptım. Bir gün biri köyü ararsa buradan yaksın. Işığı gören döner.\n\nSaatçi Nuri"),
                 }

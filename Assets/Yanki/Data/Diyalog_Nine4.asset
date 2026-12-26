@@ -19,17 +19,17 @@ MonoBehaviour:
     seconds: 4.686
     voice: {fileID: 8300000, guid: 24725351e41919c4b812bafaf18a6c7a, type: 3}
   - speaker: DEFNE
-    text: "Nine? Sen... Benim ya\u015F\u0131mdas\u0131n."
-    seconds: 3.26
+    text: "Nine, bu ev... \xC7ocukken bana anlatt\u0131\u011F\u0131n gibi."
+    seconds: 4.19
     voice: {fileID: 8300000, guid: 4002d5b0234b08b4d989e7a59008b994, type: 3}
   - speaker: "N\u0130NE"
-    text: "On dokuzunday\u0131m. Bak hele, sen bana benziyorsun k\u0131z."
-    seconds: 4.624
+    text: "\xD6yledir yavrum. Bak hele, sen benim gen\xE7li\u011Fime benziyorsun."
+    seconds: 5.058
     voice: {fileID: 8300000, guid: 74046a2d762f74447b45da717c2845d1, type: 3}
   - speaker: "N\u0130NE"
-    text: "O g\xFCn geri d\xF6nd\xFCm. Su bah\xE7eye gelmi\u015Fti. Elif diye ba\u011F\u0131rd\u0131m.
-      Bir tek da\u011F cevap verdi."
-    seconds: 6.608
+    text: "O g\xFCn on dokuz ya\u015F\u0131ndayd\u0131m. Geri d\xF6nd\xFCm, su bah\xE7eye
+      gelmi\u015Fti. Elif diye ba\u011F\u0131rd\u0131m. Bir tek da\u011F cevap verdi."
+    seconds: 7
     voice: {fileID: 8300000, guid: f15d3b1eccbdfcb498d5230895e3d5ee, type: 3}
   - speaker: "N\u0130NE"
     text: "Me\u011Fer defterini almaya okula d\xF6nm\xFC\u015F. Kap\u0131y\u0131

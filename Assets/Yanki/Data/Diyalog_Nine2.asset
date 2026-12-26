@@ -19,13 +19,13 @@ MonoBehaviour:
     seconds: 4.686
     voice: {fileID: 8300000, guid: a1f5098e16e95fb4f9a7d34b39c1b0f6, type: 3}
   - speaker: DEFNE
-    text: "Nine... Sa\xE7lar\u0131n. Gen\xE7le\u015Fmi\u015Fsin."
-    seconds: 3.3839998
+    text: "Nine, sen... Az \xF6nce a\u015Fa\u011F\u0131dayd\u0131n."
+    seconds: 3.4459999
     voice: {fileID: 8300000, guid: a5b2df687e8567c46bc8a13e1556a086, type: 3}
   - speaker: "N\u0130NE"
-    text: "Elif'e yakla\u015Ft\u0131k\xE7a, onun beni b\u0131rakt\u0131\u011F\u0131
-      ya\u015Fa d\xF6n\xFCyorum."
-    seconds: 4.81
+    text: "I\u015F\u0131k nerede yanarsa ben oraday\u0131m yavrum. Elif'i bulana
+      kadar yan\u0131nday\u0131m."
+    seconds: 5.864
     voice: {fileID: 8300000, guid: ae53780a501d26543894d76717d1cf6c, type: 3}
   - speaker: "N\u0130NE"
     text: "Karanl\u0131kta gezenler var ya, hani Suskunlar... Onlar bizim kom\u015Fular\u0131m\u0131zd\u0131."

@@ -25,14 +25,14 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "Assets/Yanki/Audio/Voice"
 REFS = HOME / "refs"
 SR = 24000
+ALL = os.environ.get("HEPSI") == "1"                                 # fix: karakterin sesi değiştiyse eskiyle karşılaştırma, hepsini yenile
 K, BATCH, ROOM = 4, 32, int(os.environ.get("ROOM", "8600"))        # Unity açıkken ROOM=4800
 DEV, HALF = "cuda", torch.bfloat16
 
 # ad: (perde Hz, formant oranı, canlılık, metne bağlılık, sıcaklık, konuşma hızı)   formant 1.0 = modelin hazır sesi
 VOICES = {
     "defne":  (205, 1.16, 0.55, 0.5, 0.75, 1.00), "elif":   (285, 1.34, 0.70, 0.5, 0.80, 1.00),
-    "nine19": (222, 1.20, 0.60, 0.5, 0.75, 1.02), "nine35": (196, 1.14, 0.50, 0.5, 0.75, 0.98),
-    "nine55": (180, 1.11, 0.45, 0.5, 0.75, 0.95), "nine70": (168, 1.08, 0.45, 0.5, 0.75, 0.90),
+    "nine":   (178, 1.10, 0.45, 0.35, 0.72, 1.00),
     "riza":   (96, 0.94, 0.45, 0.5, 0.75, 0.96),  "muhtar": (122, 0.96, 0.45, 0.5, 0.75, 1.00),
     "koylu0": (108, 0.98, 0.70, 0.5, 0.80, 0.98), "koylu1": (138, 1.04, 0.70, 0.5, 0.80, 1.00),
     "koylu2": (190, 1.13, 0.70, 0.5, 0.80, 1.00), "bekci0": (118, 0.97, 0.75, 0.5, 0.80, 1.04),
@@ -45,7 +45,7 @@ SAY = [("14 Eylül 1971", "on dört Eylül bin dokuz yüz yetmiş bir"), ("1971'
        ("01.10  ", "Bir on. "), ("02.05  ", "İki sıfır beş. "), ("02.40  ", "İki kırk. "), ("03.17  ", "Üç on yedi. "), ("03.17.", "Üçü on yedi geçe."), ("\"", "")]
 
 
-SLOW = {"Nine5_1"}       # kavuşma anı: her söz ayrı söylenir, arada soluk alınır
+OLD = {"nine"}           # yaşlı biri acele etmez: her cümleyi ayrı söyler, arada soluk alır (ses sonradan yavaşlatılmaz)
 
 
 def spoken(t):
@@ -270,13 +270,6 @@ def hall(y, seconds, wet, dark, seed=1):
     return d * (1 - wet) + w * wet
 
 
-def tremble(y, depth, rate, seed):
-    """Yaşlı sesin titremesi: perde ve şiddet hafifçe dalgalanır."""
-    n = len(y); t = np.arange(n) / SR; g = np.random.default_rng(seed); wob = np.sin(2 * np.pi * rate * t + 0.9 * np.sin(2 * np.pi * 0.7 * t + g.uniform(0, 6)))
-    pos = np.arange(n) + depth * SR / (2 * np.pi * rate) * wob
-    return np.interp(np.clip(pos, 0, n - 1), np.arange(n), y) * (1 + 0.10 * np.roll(wob, 700))
-
-
 def radio(y, seed):
     g = np.random.default_rng(seed); y = np.tanh(band(level(y), 380, 3000) * 3.2) * 0.5; pad = int(0.10 * SR); y = np.concatenate([np.zeros(pad), y, np.zeros(pad)])
     hiss = band(g.normal(size=len(y)), 500, 3400) * 0.016; click = band(g.normal(size=int(0.045 * SR)), 700, 3200) * 0.22; y = y + hiss; y[: len(click)] += click; y[-len(click):] += click
@@ -293,8 +286,6 @@ def echoes(y, times, gain, dark):
 def finish(y, voice, key, speed, seed):
     y = sosfilt(butter(2, 70, btype="high", fs=SR, output="sos"), trim(y))
     if abs(speed - 1) > 0.01: y = librosa.effects.time_stretch(y, rate=speed)
-    if voice == "nine70": y = tremble(y, 0.011, 5.4, seed)
-    if voice == "nine55": y = tremble(y, 0.005, 5.6, seed)
     if voice in ("telsiz", "rizatelsiz"): y = radio(y, seed)
     if voice == "duyuru": y = hall(np.tanh(band(level(y), 300, 3600) * 2.4) * 0.5, 0.9, 0.22, 2600)
     y = level(y)
@@ -320,6 +311,9 @@ def make_refs(names):
         hz, form, *_ = VOICES[n]; sf.write(REFS / f"{n}_0.wav", level(reshape_voice(base, hz / b0, form)), SR)
         conds[n] = voice_of(tts, REFS / f"{n}_0.wav")
     # İkinci tur: model, değiştirilmiş sesi kendi temiz sesiyle yeniden söyler; asıl örnek bu olur
+    for n in OLD & set(names): old_ref(tts, n, conds[n])
+    names = [n for n in names if n not in OLD]
+    if not names: return
     best = best_of(tts, [(conds[n].t3, SAMPLE, 0.5, 0.5, 0.7) for n in names], 3, 100, 12)
     for n, d in zip(names, best):
         y = trim(to_wave(tts, d, conds[n].gen)); off = VOICES[n][0] / f0(y)
@@ -328,11 +322,25 @@ def make_refs(names):
         print(f"{n:8} hedef {VOICES[n][0]:3} Hz  çıkan {f0(y):3.0f} Hz  {len(y) / SR:4.1f} sn  parlaklık {librosa.feature.spectral_centroid(y=y, sr=SR).mean():.0f}  uyum {d['fit']:.2f} atlama {d['skip']:.2f} geri {d['back']}", flush=True)
 
 
+def old_ref(tts, name, cond):
+    """Yaşlı ses en doğal hâliyle: model örneği iki kez kendi ağzıyla söyler, perdesi hedefe en yakın deneme kalır.
+    Çıkan sese hiçbir efekt uygulanmaz; titreme, yavaşlatma ya da perde kaydırma sesi robotlaştırır."""
+    text = "Gel yavrum, otur şöyle yanıma. " + SAMPLE
+    for turn in (1, 2):
+        best = None
+        for d in takes_of(tts, [(cond.t3, text, 0.4, 0.4, 0.7)], 6, 40 * turn, 8)[0][:3]:
+            y = level(trim(to_wave(tts, d, cond.gen))); note = d["score"] - 4 * abs(np.log2(f0(y) / VOICES[name][0]))
+            if best is None or note > best[0]: best = (note, y)
+        sf.write(REFS / f"{name}.wav", best[1], SR); cond = voice_of(tts, REFS / f"{name}.wav"); print(f"{name} {turn}. tur {f0(best[1]):.0f} Hz", flush=True)
+
+
 # ---------------------------------------------------------------- cümleler
-def pieces(key, text):
+def pieces(line):
     """Mektuplar cümle cümle okunur; aradaki sessizlik satır sonuna göre değişir."""
-    if key in SLOW: return [(p.replace("...", ".").strip(), 0.45) for p in re.split(r"(?<=[.!?]) +", spoken(text))]
-    if not key.startswith("Mektup_"): return [(spoken(text), 0.0)]
+    key, text = line["id"], line["text"]
+    if not key.startswith("Mektup_"):
+        if line["voice"] not in OLD: return [(spoken(text), 0.0)]
+        return [(p.replace("...", ","), 0.34) for p in re.split(r"(?<=[.!?]) +(?=[A-ZÇĞİÖŞÜ])", spoken(text))]
     out = []
     for block in text.split("\n"):
         block = spoken(block)
@@ -359,7 +367,7 @@ def make_lines(names):
     jobs, where = [], []
     for i, (l, _) in enumerate(todo):
         v = ALIAS.get(l["voice"], l["voice"]); _, _, ex, cfg, temp, _ = VOICES[v]
-        for text, gap in pieces(l["id"], l["text"]): jobs.append((conds[v].t3, text, ex, cfg, temp)); where.append((i, gap))
+        for text, gap in pieces(l): jobs.append((conds[v].t3, text, ex, cfg, temp)); where.append((i, gap))
     t0 = time.time(); best = best_of(tts, jobs, K, seed0 * 1000, BATCH); print(f"konuşma simgeleri {time.time() - t0:.0f} sn", flush=True)
     tts.t3.to("cpu"); torch.cuda.empty_cache()                                             # yer aç: dalga üretimi hızlansın
     for i, (l, h) in enumerate(todo):
@@ -384,7 +392,7 @@ def fix_lines(names):
     jobs, where = [], []
     for i, l in enumerate(script):
         v = who(l); _, _, ex, cfg, temp, _ = VOICES[v]
-        for text, gap in pieces(l["id"], l["text"]): jobs.append((conds[v].t3, text, ex, cfg, temp)); where.append((i, gap))
+        for text, gap in pieces(l): jobs.append((conds[v].t3, text, ex, cfg, temp)); where.append((i, gap))
     # Denemelerin yarısı karakterin kendi ayarıyla, yarısı daha sakin ve metne daha bağlı söylenir
     calm = [(c, t, ex * 0.75, cfg + 0.25, temp - 0.12) for c, t, ex, cfg, temp in jobs]; pool = [a + b for a, b in zip(takes_of(tts, jobs, takes - takes // 2, seed * 1000, BATCH), takes_of(tts, calm, takes // 2, seed * 1000 + 500, BATCH))]
     pool = [sorted(p, key=lambda d: -d["score"]) for p in pool]
@@ -407,10 +415,10 @@ def fix_lines(names):
         v = who(l); mine = [(min(pool[j][:keep], key=lambda t: t["note"]), where[j][1]) for j in range(len(jobs)) if where[j][0] == i]; ys = []
         for d, gap in mine: ys += [d["y"], np.zeros(int(gap * SR))]
         y = mark.apply_watermark(np.concatenate(ys[:-1]).astype(np.float32), sample_rate=SR); y = finish(y, l["voice"], l["id"], VOICES[v][5], i)
-        path = OUT / f"{l['id']}.ogg"; a, b = librosa.load(path, sr=16000)[0], librosa.resample(y, orig_sr=SR, target_sr=16000); text = spoken(l["text"])
+        path = OUT / f"{l['id']}.ogg"; a, b = librosa.load(path, sr=16000)[0] if path.exists() else np.zeros(16000, np.float32), librosa.resample(y, orig_sr=SR, target_sr=16000); text = spoken(l["text"])
         if len(a) > 29 * 16000 or len(b) > 29 * 16000: ha, hb = ear.hear_long(a), ear.hear_long(b); da = db = 0.0
         else: (ha, hb), (da, db) = ear.hear([a, b]), ear.doubt([a, b], [text, text])
-        gap = echo if l["id"].startswith(("Seslen_", "Cevap_")) else difference; fa, fb = gap(l["text"], ha), gap(l["text"], hb); sa, sb = float(who_is(a) @ owner[v]), float(who_is(b) @ owner[v]); far = lambda s: 2 * max(0, 0.80 - s); better = db + 3 * fb + far(sb) < da + 3 * fa + far(sa) - 0.02
+        gap = echo if l["id"].startswith(("Seslen_", "Cevap_")) else difference; fa, fb = gap(l["text"], ha), gap(l["text"], hb); sa, sb = float(who_is(a) @ owner[v]), float(who_is(b) @ owner[v]); far = lambda s: 2 * max(0, 0.80 - s); better = ALL or not path.exists() or db + 3 * fb + far(sb) < da + 3 * fa + far(sa) - 0.02
         if better: write(path, y); new += 1
         print(f"{'YENI' if better else 'eski'} {l['id']:18} fark {fa:.2f}->{fb:.2f}  suphe {da:.2f}->{db:.2f}  benzerlik {sa:.2f}->{sb:.2f}  {(hb if better else ha)[:80]}", flush=True)
     print(f"{new}/{len(script)} cümle yenilendi, {time.time() - t0:.0f} sn", flush=True)

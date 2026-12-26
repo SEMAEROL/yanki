@@ -67,7 +67,7 @@
         },
         {
             "id": "Nine1_0",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Defne'm... Lambayı yaktın demek."
         },
         {
@@ -77,92 +77,92 @@
         },
         {
             "id": "Nine1_2",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Verdiniz yavrum, doğru. Ama burası 1971. Burada daha kimse ölmedi."
         },
         {
             "id": "Nine1_3",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Bu köyü suya verdiler. Baraj dediler, bir gecede kapattılar kapakları."
         },
         {
             "id": "Nine1_4",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Kardeşim Elif içeride kaldı. Dokuz yaşındaydı. Elli yıldır birinin onu çağırmasını bekliyor."
         },
         {
             "id": "Nine1_5",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Işık nerede biterse ben de orada biterim. Sen ışıktan ışığa yürü. Köprüde beni bul."
         },
         {
             "id": "Nine1_6",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Yolunu şaşırırsan seslen. Köy sana cevap verir."
         },
         {
             "id": "Nine1Ipucu_0",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Köprü yukarıda, dere yatağının üstünde. Yolu izle, lambası orada."
         },
         {
             "id": "Nine1Ipucu_1",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Çamurdakilerin yanından eğilerek geç. Görmezler ama duyarlar."
         },
         {
             "id": "Nine2_0",
-            "voice": "nine55",
+            "voice": "nine",
             "text": "Yerinde ya. Bu köprüden gelin de geçirdik, cenaze de."
         },
         {
             "id": "Nine2_1",
             "voice": "defne",
-            "text": "Nine... Saçların. Gençleşmişsin."
+            "text": "Nine, sen... Az önce aşağıdaydın."
         },
         {
             "id": "Nine2_2",
-            "voice": "nine55",
-            "text": "Elif'e yaklaştıkça, onun beni bıraktığı yaşa dönüyorum."
+            "voice": "nine",
+            "text": "Işık nerede yanarsa ben oradayım yavrum. Elif'i bulana kadar yanındayım."
         },
         {
             "id": "Nine2_3",
-            "voice": "nine55",
+            "voice": "nine",
             "text": "Karanlıkta gezenler var ya, hani Suskunlar... Onlar bizim komşularımızdı."
         },
         {
             "id": "Nine2_4",
-            "voice": "nine55",
+            "voice": "nine",
             "text": "Adlarını anan kalmayınca sesleri de gitti. Korkarsan kork, ama kızma onlara."
         },
         {
             "id": "Nine2_5",
-            "voice": "nine55",
+            "voice": "nine",
             "text": "Köprüyü geç, sokağı izle. Meydanda, çınarın altında beklerim seni."
         },
         {
             "id": "Nine2Ipucu_0",
-            "voice": "nine55",
+            "voice": "nine",
             "text": "Köprüyü geç, sokaktan yukarı yürü. Meydandaki lambayı yak."
         },
         {
             "id": "Nine2Ipucu_1",
-            "voice": "nine55",
+            "voice": "nine",
             "text": "Işık değen komşu sana dokunmaz. Lambayı yak, onları da kurtar."
         },
         {
             "id": "Nine3_0",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Canavar değiller Defne. Yalnızca unutulmuşlar."
         },
         {
             "id": "Nine3_1",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "O sabah çan üç kere çaldı. Herkes kamyonlara koştu."
         },
         {
             "id": "Nine3_2",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Ben Elif'i okulda sandım. Okuldakiler benim yanımda sandı. Kamyon kalkınca saydık. Bir kişi eksiktik."
         },
         {
@@ -172,88 +172,88 @@
         },
         {
             "id": "Nine3_4",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Anlatamadım. İnsan bazı şeyleri ancak ışıkta söyleyebiliyor."
         },
         {
             "id": "Nine3_5",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Evim yukarı mahallede. Ama bekçiler kapıyı elektrikle kilitledi."
         },
         {
             "id": "Nine3_6",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Projektörlerin orada bir jeneratör var. Ampullü kabloyu izle, onu sustur. Kapı kendiliğinden açılır."
         },
         {
             "id": "Nine3_7",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Fenerini söndür, eğil. Bekçiler ışığı uzaktan görür."
         },
         {
             "id": "Nine3Jenerator_0",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Jeneratör bekçi kampında, projektörlerin arkasında. Ampullü kabloyu izle, seni oraya götürür."
         },
         {
             "id": "Nine3Ipucu_0",
-            "voice": "nine35",
+            "voice": "nine",
             "text": "Kapı açıldı! Evim yukarıda, solda. Kapısında fener yanan ev."
         },
         {
             "id": "Nine4_0",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Evime hoş geldin Defne. Kusura bakma, biraz su almış."
         },
         {
             "id": "Nine4_1",
             "voice": "defne",
-            "text": "Nine? Sen... Benim yaşımdasın."
+            "text": "Nine, bu ev... Çocukken bana anlattığın gibi."
         },
         {
             "id": "Nine4_2",
-            "voice": "nine19",
-            "text": "On dokuzundayım. Bak hele, sen bana benziyorsun kız."
+            "voice": "nine",
+            "text": "Öyledir yavrum. Bak hele, sen benim gençliğime benziyorsun."
         },
         {
             "id": "Nine4_3",
-            "voice": "nine19",
-            "text": "O gün geri döndüm. Su bahçeye gelmişti. Elif diye bağırdım. Bir tek dağ cevap verdi."
+            "voice": "nine",
+            "text": "O gün on dokuz yaşındaydım. Geri döndüm, su bahçeye gelmişti. Elif diye bağırdım. Bir tek dağ cevap verdi."
         },
         {
             "id": "Nine4_4",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Meğer defterini almaya okula dönmüş. Kapıyı da üstüne kilitlemişler."
         },
         {
             "id": "Nine4_5",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Okulun anahtarı evde, masanın üstünde. Elli yıl sakladım. Elim bir kere bile varmadı."
         },
         {
             "id": "Nine4_6",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Al onu, okula git. Elif'e de ki: Ablan seni bırakmadı. Her gece saydı."
         },
         {
             "id": "Nine4Anahtar_0",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Anahtar içeride, masanın üstünde. Mektubumun yanında."
         },
         {
             "id": "Nine4Ipucu_0",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Okul, kahvenin arkasındaki yolun sonunda. Demir kapıyı anahtarla aç. Ninnisini duyarsın zaten."
         },
         {
             "id": "Nine5_0",
             "voice": "elif",
-            "text": "Abla!"
+            "text": "Abla! Sen ne kadar büyümüşsün."
         },
         {
             "id": "Nine5_1",
-            "voice": "nine19",
-            "text": "Elif! Elif'im... Geç kaldım. Çok geç kaldım."
+            "voice": "nine",
+            "text": "Büyüdüm ya. Elli yıl seni bekledim. Geç kaldım Elif'im, çok geç kaldım."
         },
         {
             "id": "Nine5_2",
@@ -262,7 +262,7 @@
         },
         {
             "id": "Nine5_3",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "O sabah saçını bile örmemiştim."
         },
         {
@@ -272,12 +272,12 @@
         },
         {
             "id": "Nine5_5",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Defne, onu yukarı çıkar. Suyun yetişemeyeceği yere. Bu sefer kimse geride kalmasın."
         },
         {
             "id": "Nine5Ipucu_0",
-            "voice": "nine19",
+            "voice": "nine",
             "text": "Saat kulesine çıkın. Tepesinde bir ateş yeri var. Işığı gören eve döner."
         },
         {
@@ -427,7 +427,7 @@
         },
         {
             "id": "Son2_2",
-            "voice": "nine70",
+            "voice": "nine",
             "text": "Su, köyü geri aldı. Ama o geceden sonra kimse susmadı."
         },
         {
@@ -787,7 +787,7 @@
         },
         {
             "id": "Mektup_6",
-            "voice": "nine55",
+            "voice": "nine",
             "text": "Elif'im,\n\nBen seni okulda sandım. Okuldakiler seni yanımda sandı. Kamyon kalkınca saydık, bir kişi eksiktik.\n\nGeri döndüm. Su bahçeye gelmişti. Sana seslendim, yalnızca dağ cevap verdi.\n\nOkulun anahtarı hâlâ bende. Bir gün gelirsem kapıyı ben açacağım."
         },
         {

@@ -15,12 +15,13 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: "EL\u0130F"
-    text: Abla!
-    seconds: 2.2
+    text: "Abla! Sen ne kadar b\xFCy\xFCm\xFC\u015Fs\xFCn."
+    seconds: 3.26
     voice: {fileID: 8300000, guid: 3dca447446de9644cb012e789435bb67, type: 3}
   - speaker: "N\u0130NE"
-    text: "Elif! Elif'im... Ge\xE7 kald\u0131m. \xC7ok ge\xE7 kald\u0131m."
-    seconds: 4.128
+    text: "B\xFCy\xFCd\xFCm ya. Elli y\u0131l seni bekledim. Ge\xE7 kald\u0131m Elif'im,
+      \xE7ok ge\xE7 kald\u0131m."
+    seconds: 5.802
     voice: {fileID: 8300000, guid: 4915078429c1b1f4ebaafe6e4f2cdf96, type: 3}
   - speaker: "EL\u0130F"
     text: "Ge\xE7 kalmad\u0131n ki. Zil daha yeni \xE7ald\u0131."
