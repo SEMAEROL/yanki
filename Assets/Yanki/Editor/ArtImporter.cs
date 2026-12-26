@@ -55,12 +55,12 @@ namespace Yanki.EditorTools
             mi.importCameras = mi.importLights = false;
             mi.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             mi.materialLocation = ModelImporterMaterialLocation.InPrefab;
-            if (assetPath.Contains("/Models/"))
+            if (assetPath.Contains("/Models/") || assetPath.Contains("/Blender/"))
             {
                 mi.animationType = ModelImporterAnimationType.None;
                 mi.importAnimation = false;
                 mi.importBlendShapes = false;
-                mi.isReadable = true;              // sahne kurucusu birleştirme ve çarpışma için okur
+                mi.isReadable = !assetPath.Contains("/Blender/");   // sahne kurucusu birleştirme ve çarpışma için okur
                 mi.generateSecondaryUV = false;
                 mi.importTangents = ModelImporterTangents.CalculateMikk;
                 mi.generateMeshLods = true;        // uzaktaki eşya kendiliğinden sadeleşir

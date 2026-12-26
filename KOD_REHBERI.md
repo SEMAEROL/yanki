@@ -250,6 +250,31 @@ Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Ya
 
 **Yarıda kalırsa ne olur?** Üretim, eski modelleri silerek başlar. Unity o sırada kapanırsa zemin, evler ve iskele olmadan yalnız göl kalırdı. Bunun için `BuildBackup` önce üretilen dosyaların kopyasını `Library/YankiYedek` klasörüne alır ve oraya `yarim.txt` işaretini koyar. İş bitince işaret silinir. Hata çıkarsa kopya hemen, Unity kapanırsa bir sonraki açılışta geri yüklenir.
 
+### 7.1 Blender'da yapılan evler
+
+Köydeki 17 evin harabesi Blender'da, elle değil Python betiğiyle modellenir. Sıra şöyledir:
+
+1. Unity'de **Yanki → Geliştirici → Blender: ev listesini yaz** menüsü, evlerin ölçülerini, kapı yerlerini ve içindeki eşyaların yerini `Tools/Blender/evler.json` dosyasına yazar.
+2. `Tools/Blender/tas_haritasi.py` duvar fotoğrafının kabartma haritasını okur ve her taşın sınırını bulur.
+3. `Tools/Blender/ev.py` bu taşları tek tek öne çıkarır. Duvarın yıkık kenarında taşlar bütün hâlde kopar, bu yüzden kenar basamak gibi değil, kırık taş gibi görünür. Sıvayı, kirişleri, döşemeyi ve molozu da ekler. Kirişleri kapıya, pencereye, eşyaya ve yürüme yoluna koymaz. Sonra üçgen sayısını azaltır ve `Assets/Yanki/Art/Blender/` içine evin FBX dosyasını yazar.
+4. **Blender: evleri yerleştir** menüsü (`BlenderHouses.PlaceAll`) sahnedeki eski harabeyi yenisiyle değiştirir. Köy baştan kurulurken aynı işi `HouseGen.BlenderModel` yapar: FBX dosyasını bulursa onu koyar, bulamazsa evi eskisi gibi kodla kurar.
+
+Tek bir evi yeniden yapmak için proje klasöründe: `blender -b --factory-startup -P Tools/Blender/ev.py -- NineninEvi`. Betik ayrıca Blender'da açıp bakabileceğin `Tools/Blender/blend/NineninEvi.blend` dosyasını bırakır.
+
+Çarpışma kutuları, yürüme ağı (NavMesh) ve evlerin 1971'deki hâli değişmez, yani oynanış aynıdır. FBX dosyaları silinip köy yeniden üretilirse eski evler geri gelir.
+
+**Bu kadar ayrıntı oyunu neden yavaşlatmıyor?** Eski ev yaklaşık 2 bin üçgendi, yenisi 96–243 bin. Üç önlem var:
+
+- **Kademeli sadeleşme (Mesh LOD):** Unity her evin gittikçe sade kopyalarını kendisi üretir ve uzaktaki eve sade olanı çizer. `meshLodSelectionBias = 1` ile evler bir kademe daha erken sadeleşir.
+- **Sade gölge gövdesi:** Gölge veren her ışık evi bir kez daha çizdirir. Göz ayrıntılı taşları görür, gölgeyi ise aynı FBX içindeki `Golge` adlı sade gövde düşürür. `ev.py` bu gövdeyi görünen taşların 5 cm içinde kurar (`golge_govdesi`). İlk denemede evin kendi sade kopyası kullanılmıştı; yer yer taştan dışarı taştığı için Ninenin evindeki lambanın çevresinde koyu lekeler yapıyordu.
+- **Bellekte tek kopya:** `ArtImporter` bu modellerde okuma iznini (`isReadable`) kapatır, model yalnız ekran kartında durur.
+
+17 ev ilk konduğunda yukarı köyde kare hızı 126'dan 104'e düşmüştü. İlk iki önlem bu ölçümden sonra eklendi. Şimdi 16 ölçüm noktasının ortalaması eskisiyle aynı (yaklaşık 137 kare/sn); yalnız Ninemin lambası yanarken 126 yerine 115.
+
+**Neden köşe sırası ters yazılıyor?** Unity sol elli, Blender sağ elli koordinat kullanır. Birinden ötekine geçmek ayna çevirmesidir ve yüzlerin önü ile arkasını değiştirir. İlk denemede ışık bu yüzden duvarın yanlış yüzüne vurdu, taş ıslak metal gibi parladı.
+
+**`kenar_isigi` ne yapıyor?** Dökülen sıvanın ince kırık kenarı duvarın arkasından gelen ay ışığını alıyor ve gölgedeki duvarda beyaz kıymık gibi parlıyordu. Bu işlev o kenarların ışık yönünü (normalini) duvarın yönüne eşitler.
+
 ## 8. Sorulabilecek sorular
 
 **Neden davranış ağacı değil durum makinesi?** Davranış sayısı az ve geçişler belli. Her durum ayrı sınıf olduğu için okumak ve hata ayıklamak kolay.

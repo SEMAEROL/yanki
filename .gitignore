@@ -36,3 +36,6 @@ crashlytics-build.properties
 
 # Python
 __pycache__/
+
+# Blender calisma dosyalari: ev.py ile yeniden uretilir
+/Tools/Blender/blend/

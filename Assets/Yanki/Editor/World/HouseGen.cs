@@ -35,7 +35,7 @@ namespace Yanki.EditorTools
             root.transform.SetPositionAndRotation(new Vector3(s.x, s.groundY ?? TerrainGen.Height(s.x, s.z), s.z), Quaternion.Euler(0, s.yaw, 0));
             var walls = Layout(s);
             var house = new House { root = root, t = root.transform };
-            house.now = Ruin(s, walls, root.transform);
+            house.now = BlenderModel(s, root.transform) ?? Ruin(s, walls, root.transform);
             house.past = Intact(s, walls, root.transform);
             Colliders(s, walls, root.transform);
             return house;
@@ -71,6 +71,42 @@ namespace Yanki.EditorTools
             list.Add(new WallDef { start = new(-hw, 0, hd), yaw = 90, length = d, ops = Windows(d, 0.7f, d - 0.7f) });
             if (s.partition) list.Add(new WallDef { start = new(-hw + w * 0.62f, 0, -hd), yaw = -90, length = d, ops = new List<Opening> { new(d * 0.5f - 0.65f, d * 0.5f + 0.65f, 0, DoorTop) } });
             return list;
+        }
+
+        // ------------------------------------------------------------------ Blender
+
+        // Blender'daki malzeme adı -> oyundaki kaplama. Tools/Blender/ev.py aynı adları yazar.
+        static Material Surface(string slot, Spec s) => slot switch
+        {
+            "bl_tas" => Mats.Surface(s.stone, Era.Now),
+            "bl_yosun" => Mats.Surface("mossy_stone_wall", Era.Now, null, 1f, 0.25f, "_Kuru"),   // duvar tepesi: az camurlu, parlamaz
+            "bl_siva" => Mats.Surface("damaged_plaster", Era.Now, new Color(0.72f, 0.72f, 0.66f)),
+            "bl_ahsap" => Mats.Surface("weathered_planks", Era.Now, new Color(0.55f, 0.52f, 0.48f)),
+            "bl_kiremit" => Mats.Surface("clay_roof_tiles_02", Era.Now, new Color(0.6f, 0.5f, 0.45f)),
+            "bl_doseme" => Mats.Surface("weathered_brown_planks", Era.Now, new Color(0.6f, 0.56f, 0.5f)),
+            _ => Mats.Surface("brown_mud_rocks_01", Era.Now)
+        };
+
+        const float DistanceBias = 1f;   // uzaktaki ev bir kademe erken sadeleşir
+
+        /// <summary>Evin Blender'da yapılmış harabesi varsa onu yerleştirir, yoksa null döner ve ev kodla kurulur. Çarpışma kutuları değişmez.</summary>
+        public static GameObject BlenderModel(Spec s, Transform parent)
+        {
+            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(Mats.Art + "Blender/" + s.name.Replace(" ", "") + ".fbx");
+            if (!asset) return null;
+            var go = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(asset, parent);
+            go.name = "Simdi";
+            go.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            foreach (var r in go.GetComponentsInChildren<MeshRenderer>())
+            {
+                r.gameObject.layer = GameLayers.World;
+                r.sharedMaterials = Array.ConvertAll(r.sharedMaterials, m => Surface(m ? m.name : "", s));
+                // Gölge, her ışık için evi bir kez daha çizdirir. Göz ayrıntılı taşları görür, gölgeyi "Golge" adlı sade gövde düşürür.
+                bool shadow = r.name == "Golge";
+                r.shadowCastingMode = shadow ? UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly : UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.meshLodSelectionBias = DistanceBias;
+            }
+            return go;
         }
 
         // ------------------------------------------------------------------ bu gece
