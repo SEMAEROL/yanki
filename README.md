@@ -2,7 +2,7 @@
 
 **CSE 4213 Game Programming, dönem projesi · 3B parkur · Unity 6.3 LTS (6000.3.31f1), HDRP**
 
-1971'de baraj suyu altında kalan Yankı köyü, su bir geceliğine çekilince ortaya çıkar. Defne, ninesinin son isteği için köye iner: beş lambayı yakacak, elli yıldır orada bekleyen küçük Elif'i bulacak ve su geri gelmeden saat kulesine çıkacaktır. Yanan her lambanın çevresinde dünya 1971'e döner: evler onarılır, ot biter, güneş açar. Işıkta ninesi de vardır: hikâyeyi o anlatır ve Defne Elif'e yaklaştıkça gençleşir.
+1971'de baraj suyu altında kalan Yankı köyü, su bir geceliğine çekilince ortaya çıkar. Defne, ninesinin son isteği için köye iner: beş lambayı yakacak, elli yıldır orada bekleyen küçük Elif'i bulacak ve su geri gelmeden saat kulesine çıkacaktır. Yanan her lambanın çevresinde dünya 1971'e döner: evler onarılır, ot biter, güneş açar. Işıkta ninesi de vardır: hikâyeyi o anlatır, yolu o gösterir.
 
 Üçüncü şahıs gizlilik ve keşif oyunu. Yolu bilen biri yaklaşık 6 dakikada bitirir; ilk oynayışta 8–12 dakika sürmesi beklenir.
 
@@ -24,6 +24,7 @@
 | F | Feneri aç, kapat (Suskunları ürkütür, Bekçiler görür) |
 | Q | Seslen: birkaç saniye 1971'i gösterir, hedefi ekranda işaretler, herkes duyar |
 | Sağ fare tuşu (basılı tut, bırak) | Taş at |
+| M | Ninenin haritası (oyun durur). Küçük harita sağ üst köşededir |
 | Tab / Esc | Mektuplar / Duraklat |
 
 ## Oynanış
@@ -48,9 +49,9 @@ Yollar `Assets/Yanki/Scripts/` altındadır.
 | **Oyun döngüsü (10)** | Ana menü, giriş, oyun, duraklatma, yenilgi, son; kayıt noktasından devam ve baştan başlama tek yöneticiden geçer | `Core/GameManager.cs`, `Core/ObjectiveDirector.cs` |
 | **Bölüm tasarımı (10)** | Tek kesintisiz bölüm: iskele ve göl dibi, dere ve köprü, meydan, bekçi kampı, yukarı mahalle, okul, saat kulesi. Lambalar yolu gösterir, NavMesh köyün tamamını ve kule merdivenini kapsar | `Scenes/Yanki.unity`, `Editor/World/` |
 | **Fizik ve etkileşim (8)** | Rigidbody taş; itilince devrilip ses çıkaran 17 eşya (Suskunlar duyar), tetik alanları, katmanlar, ışın sorguları. Etkileşimler: lamba, kapı, jeneratör, çan, anahtar, mektup, gaz, taş, işaret ateşi. Dere akıntısı ve yükselen su | `Interaction/`, `World/NoisyProp.cs`, `World/RiverCurrent.cs`, `World/RisingWater.cs` |
-| **Arayüz (7)** | Olaylarla güncellenen HUD, hedef ve nasıl ulaşılacağı, hedef işareti, NPC başı üstü göz ve etkileşim ipucu dünya uzayında, konuşma balonları, ayarlar, mektup defteri | `UI/` |
+| **Arayüz (7)** | Olaylarla güncellenen HUD, hedef ve nasıl ulaşılacağı, hedef işareti, köyün verisinden çizilen harita ve küçük harita (yanan lambaların çevresi renklenir), NPC başı üstü göz ve etkileşim ipucu dünya uzayında, konuşma balonları, ayarlar, mektup defteri | `UI/` |
 | **Animasyon ve geri bildirim (8)** | Blend tree yürüyüş, eylem durumları, ters kinematik (uzanma, yüz kapama, bakış), hasar sarsıntısı, kıvılcım, alev, post-process hacimleri | `AI/NpcAnimator.cs`, `Player/PlayerAnimator.cs`, `UI/ScreenEffects.cs` |
-| **Ses (5)** | Duruma göre geçişen müzik katmanları, 3B ses kaynakları, zemine göre ayak sesi, ses ve müzik ayarı. 160 seslendirilmiş Türkçe cümle: konuşanın ağzından 3B gelir, çene sesle oynar, konuşma sırasında mikser müziği ve dünya seslerini kısar | `Audio/`, `Core/DialogueDirector.cs`, `AI/Speaker.cs`, `AI/Barks.cs` |
+| **Ses (5)** | Duruma göre geçişen müzik katmanları, 3B ses kaynakları, zemine göre ayak sesi, ses ve müzik ayarı. 160 seslendirilmiş Türkçe cümle: konuşanın ağzından 3B gelir, çene sesle oynar, aynı anda yalnız bir kişi konuşur, konuşma sırasında mikser müziği ve dünya seslerini kısar | `Audio/`, `Core/VoiceFloor.cs`, `Core/DialogueDirector.cs`, `AI/Speaker.cs`, `AI/Barks.cs` |
 | **Kod mimarisi (7)** | Küçük bileşenler, `ScriptableObject` ayarları, `GameEvents` olayları, arayüzler (`IInteractable`, `IDamageable`, `IAlertable`), adımları izlenebilen Git geçmişi | hepsi |
 | **Build ve performans (5)** | Windows build; ölçümler aşağıda | `World/QualityController.cs` |
 
@@ -62,11 +63,11 @@ Windows sürümü, 1920×1080, varsayılan kalite, RTX 3060 Laptop (6 GB) ve i7-
 
 | Yer | Ortalama | En yavaş %1 |
 |---|---|---|
-| Ana menü | 118 fps | 46 fps |
-| Beş lamba, gece | 138–160 fps | 75–109 fps |
-| Beş lamba, 1971 görünümü | 113–145 fps | 77–94 fps |
+| Ana menü | 120 fps | 83 fps |
+| Beş lamba, gece | 142–163 fps | 88–108 fps |
+| Beş lamba, 1971 görünümü | 113–145 fps | 78–89 fps |
 
-- En uzun tek kare, ilk lamba yandığı anda 194 ms'dir. Diğer duraklarda 39 ms'yi geçmez.
+- En uzun tek kare, ilk lamba yandığı anda 174 ms'dir. Diğer duraklarda 22 ms'yi geçmez.
 - En yüksek bellek kullanımı yaklaşık 1,1 GB'tır.
 - Aynı ölçümde 27 NPC'nin tamamı NavMesh üzerindeydi, takılan olmadı ve günlükte hata çıkmadı.
 
@@ -86,4 +87,4 @@ Bu projede yapay zekâ kullanıldı ve bunu açıkça belirtiyorum. Oynanış ko
 
 Poly Haven modelleri: Assets/Yanki/Art/Models klasöründeki her klasör, sitedeki aynı adlı varlıktır. Dokular da dosya adlarıyla aynıdır.
 
-Hazır şablon veya oyun kiti kullanılmadı. Arazi, evler, kule, köprü, çeşme, sandal, ağaçlar ve otlar `Assets/Yanki/Editor/World/` içindeki kodla; bütün efekt ve müzik `Tools/make_audio.py` ile; konuşmalar `Tools/make_voices.py` ile (söylenişleri `Tools/check_voices.py` denetler); ninenin yaşlanan yüzü ve kumaşları `Tools/make_nine.py` ile (Rocketbox karakterinden türetildi), tabelalar `Tools/make_signs.py` ile; alev ve arayüz simgeleri `Tools/make_flame.py` ve `Tools/make_icons.py` ile üretildi.
+Hazır şablon veya oyun kiti kullanılmadı. Arazi, evler, kule, köprü, çeşme, sandal, ağaçlar ve otlar `Assets/Yanki/Editor/World/` içindeki kodla; bütün efekt ve müzik `Tools/make_audio.py` ile; konuşmalar `Tools/make_voices.py` ile (söylenişleri `Tools/check_voices.py` denetler); ninenin yaşlı yüzü ve kumaşları `Tools/make_nine.py`, Elif'in önlüğü ve saç rengi `Tools/make_elif.py` ile (ikisi de Rocketbox karakterlerinden türetildi); harita `Editor/World/MapGen.cs` ile, tabelalar `Tools/make_signs.py` ile; alev ve arayüz simgeleri `Tools/make_flame.py` ve `Tools/make_icons.py` ile üretildi.

@@ -10,12 +10,12 @@ Kod altı klasöre ayrılır:
 
 | Klasör | Görevi |
 |---|---|
-| `Core` | Oyunun durumu, hedef sırası, konuşma sırası, olaylar, ara sahneler |
+| `Core` | Oyunun durumu, hedef sırası, konuşma sırası, söz hakkı, olaylar, ara sahneler |
 | `Player` | Hareket, kamera, can, fener, taş, seslenme |
 | `AI` | NPC duyuları, durum makinesi, Bekçi, Suskun, Elif, Nine, NPC'lerin konuşması |
 | `World` | Hatıra (1971) alanı, su, dere, devrilen eşyalar |
 | `Interaction` | Lamba, kapı, jeneratör, çan, toplanan eşyalar |
-| `UI`, `Audio` | Göstergeler, menüler, müzik ve ayak sesi |
+| `UI`, `Audio` | Göstergeler, harita, menüler, müzik ve ayak sesi |
 
 Üç kural her yerde geçerlidir:
 
@@ -33,13 +33,15 @@ stateDiagram-v2
     Intro --> Playing: süre doldu ya da Esc
     Playing --> Paused: Esc
     Paused --> Playing: Esc
+    Playing --> Map: M
+    Map --> Playing: M ya da Esc
     Playing --> GameOver: can bitti ya da boğuldu
     GameOver --> Playing: son lambadan devam
     Playing --> Ending: işaret ateşi yandı
     Paused --> Menu: ana menüye dön
 ```
 
-Bütün geçişler `SetState` metodundan geçer. Bu metot zamanı durdurur (`Time.timeScale`), fare imlecini açar ya da kilitler ve `StateChanged` olayını yayınlar. Menüler, HUD ve müzik bu olayı dinleyip kendini ayarlar.
+Bütün geçişler `SetState` metodundan geçer. Bu metot duraklatmada ve haritada zamanı durdurur (`Time.timeScale`), fare imlecini açar ya da kilitler ve `StateChanged` olayını yayınlar. Menüler, HUD ve müzik bu olayı dinleyip kendini ayarlar.
 
 `Core/ObjectiveDirector.cs` hikâyenin sırasını bilir: beş lambanın listesi, her birinin hedef yazısı, ipucu yazısı ve replikleri. Bütün lambalar yanıp Elif bulununca kardeşlerin konuşmasının bitmesini bekler, seli başlatır ve kulenin ateşini kullanıma açar.
 
@@ -54,7 +56,7 @@ flowchart TD
     D -- hayır --> F[Hedef: lamba]
 ```
 
-`CurrentTarget()` bu hedefin konumunu verir. Ekrandaki hedef yazısı, Q ile çıkan işaret (`UI/TargetMarkerView.cs`), Elif'in yol göstermesi ve ninenin eliyle gösterdiği yön hep aynı metodu kullanır; bu yüzden birbirleriyle çelişmezler.
+`CurrentTarget()` bu hedefin konumunu verir. Ekrandaki hedef yazısı, Q ile çıkan işaret (`UI/TargetMarkerView.cs`), haritadaki kırmızı halka, Elif'in yol göstermesi ve ninenin eliyle gösterdiği yön hep aynı metodu kullanır; bu yüzden birbirleriyle çelişmezler.
 
 **Kayıt noktası:** Lamba yanınca `GameManager.OnLampLit` o lambanın yanındaki noktayı saklar. `ContinueFromCheckpoint` oyuncuyu oraya koyar, canını doldurur, suyu geri çeker ve NPC'leri başlangıç yerlerine yollar. Yanan lambalar sönmez.
 
@@ -145,7 +147,7 @@ stateDiagram-v2
 
 ### 3.7 Nine: anlatıcı ve rehber (`AI/Nine/`)
 
-Nine Defne'nin büyükannesi, Elif'in ablasıdır. Beş lambanın her birinde ayrı bir `NineBrain` durur ve her biri bir öncekinden gençtir: 70, 55, 35, 19, 19 yaş.
+Nine Defne'nin büyükannesi, Elif'in ablasıdır. Beş lambanın her birinde bir `NineBrain` bekler. Hepsinin görünüşü ve sesi aynıdır, oyuncu tek bir kişi görür: aynı anda yalnız bir lambanın Nine'si konuşur, bir lambanın ışığından ötekine yürümesi gerekmez.
 
 ```mermaid
 stateDiagram-v2
@@ -167,19 +169,30 @@ stateDiagram-v2
 
 ### 3.8 Konuşma
 
-Beş parçadan oluşur:
+Altı parçadan oluşur:
 
 | Bileşen | İşi |
 |---|---|
-| `Core/DialogueDirector.cs` | Hikâye repliklerinin sırası. Aynı anda tek kişi konuşur; sıradaki cümle öncekinin sesi bitince başlar |
+| `Core/VoiceFloor.cs` | Söz hakkı. Konuşacak herkes önce buradan izin alır; aynı anda yalnız bir kişi konuşur |
+| `Core/DialogueDirector.cs` | Hikâye repliklerinin sırası; sıradaki cümle öncekinin sesi bitince başlar |
 | `AI/Speaker.cs` | Karakterin ağzı. Sesi 3B çalar ve çene kemiğini sesin o anki şiddetine göre döndürür (`AudioSource.GetOutputData`) |
 | `AI/Barks.cs` | Kısa laflar ("Kim var orada?"). Durum yalnız `Say("kim")` der, hangi cümlenin seçileceğine `Barks` karar verir |
 | `UI/SpeechBubble.cs` | Konuşanın başının üstündeki yazı |
 | `Audio/AudioDirector.cs` | Biri konuşurken müziği ve dünya seslerini kısar |
 
+- **Söz hakkı:** Oyunda konuşan beş ayrı yer vardır: hikâye, köylü ve bekçi lafları, mektubu okuyan ses, Q ile seslenme ve Elif'in cevabı. Hepsi konuşmadan önce `VoiceFloor.Allows(rütbe)` sorar, sonra `Take` ile sözü alır. Rütbeler küçükten büyüğe: `Letter` (mektup), `Chat` (sohbet, yalvarış), `Shout` (bekçinin bağırışı), `Story` (hikâye), `Urgent` (sel haberi).
+
+  | Söz kimdeyken | Ne olur? |
+  |---|---|
+  | Köylü konuşuyor, hikâye başlayacak | Hikâye onun sözünü bitirmesini bekler |
+  | Mektup okunuyor, bekçi bağırdı | Mektup susar, sonra kaldığı yerin yarım saniye gerisinden sürer (`JournalView.Update`) |
+  | Hikâye sürerken Q'ya basıldı | Defne bağırmaz, yalnız halkanın sesi duyulur |
+  | Sel geldi | O sırada konuşan herkes susar |
+
+  Bekçinin telsizi, Suskun'un inlemesi (`NpcVoice`) ve Elif'in ninnisi söz sayılmaz ama biri konuşurken kısılır.
 - **Kalabalıkta sıra:** Lamba yanınca birkaç köylü aynı anda konuşmak ister. `Barks.Rank` en yakındakini ve ekranda görüneni öne alır; ötekiler onun sözü bitene kadar bekler, sırası gecikirse vazgeçer.
 - **Hikâyeye saygı:** `polite` işaretli laflar (selam, sohbet) `DialogueDirector.Busy` iken söylenmez.
-- **İki cümle arasında söz:** "Kurtar beni!" lafları `between` işaretlidir. `DialogueDirector` yeni cümleye geçmeden önce `Barks.SpeakBetweenLines()` ile sorar: yalvaran varsa nine susar, onu bekler, sonra anlatmaya devam eder. Her aralıkta en çok bir kişi konuşur. Bir köylü konuşurken başlayan hikâye de onun sözünün bitmesini bekler (`Barks.SomeoneTalking`).
+- **İki cümle arasında söz:** `DialogueDirector` yeni cümleye geçmeden önce `Barks.SpeakBetweenLines()` ile sorar: "Kurtar beni!" diyen bir köylü ya da "Kim var orada?" diyen bir bekçi varsa nine susar, onu bekler, sonra anlatmaya devam eder. Her aralıkta en çok bir kişi konuşur.
 - **Konuşma neden müziğin altında kalmıyor?** `Settings/Ses.mixer` dosyasında üç grup vardır: Konusma, Muzik, Dunya. Biri konuşurken `AudioDirector.MakeRoomForSpeech` müziği 14, dünya seslerini 13 desibel kısar (0,08 saniyede iner, 1,1 saniyede geri çıkar).
 - **Uzaklaşınca hikâye kaybolmaz:** Ninenin sesi normalde 3B'dir. Defne 6 metreden uzaklaştıkça `Speaker.StoryBlend` sesi 2B'ye kaydırır; 16 metrede neredeyse kulağının dibindedir.
 - **Yenilince:** Yarıda kalan cümle kuyruğun başına geri konur, Defne lambaya dönünce oradan sürer.
@@ -212,6 +225,16 @@ Sahnede köyün iki hâli de üst üste durur: yıkık bugün ve sağlam 1971. H
 3. `World/TimeSolid.cs` fiziği buna uydurur. Köprünün orta açıklığının çarpışması yalnız hatıranın içindeyken açılır. `NavMeshObstacle` da aynı anda kalkar, NPC'ler köprüyü o zaman kullanabilir.
 4. `World/PastObject.cs`, hiçbir kürenin değmediği 1971 nesnelerinin çizimini kapatır. Performans için gereklidir.
 
+### 5.1 Ninenin haritası (M ve köşedeki küçük harita)
+
+Harita hazır bir resim değildir, köyün kendi verisinden çizilir. `Editor/World/MapGen.cs` arazi yüksekliğini, sokakları, evleri, duvarları ve ağaçları okur, iki resim üretir: bu gecenin mürekkepli hâli ve 1971'in renkli hâli. Köyde bir ev taşınırsa bölüm yeniden kurulunca harita da değişir.
+
+- **Yanan lambanın çevresi neden renkleniyor?** `Shaders/Harita.shader` de dünyadaki yüzeylerle aynı lamba listesini (`_YankiLamps`) okur. Her noktanın lambalara uzaklığını ölçer, içerideyse 1971 resmini gösterir. Bunun için ayrıca C# kodu gerekmez.
+- **Konum nasıl bulunuyor?** `UI/MapSheet.cs` dünyadaki (x, z) konumunu kâğıttaki noktaya çevirir: `(konum - köşe) × metre başına nokta`.
+- **Küçük harita nasıl dönüyor?** `UI/MiniMapView.cs` oku ortada sabit tutar, kâğıdı oyuncunun altında kaydırır ve kameranın açısı kadar döndürür. Hedef çemberin dışındaysa `Vector2.ClampMagnitude` onu kenara çeker.
+- **Büyük harita** (`UI/MapView.cs`) açılınca oyun durumu `Map` olur ve zaman durur. İşaretler bu yüzden `Time.unscaledTime` ile kıpırdar. `Fit()` sayfayı ekranın oranına göre küçültür, kâğıt hiçbir ekranda kesilmez. Altyazı ve bildirim harita açıkken çekilir, kapanınca kaldığı yerden döner.
+- Bekçiler ve Suskunlar haritada gösterilmez; gizlilik oyununda onları görmek oyuncunun işidir.
+
 ## 6. Su, dere ve fizik
 
 - `RisingWater`: Suyun yüksekliğini bir eğriyle artırır. `RisingWater.DepthAt(nokta)` herkesin ortak ölçüsüdür: oyuncu yavaşlar, boğulur, Elif kaçar.
@@ -243,9 +266,11 @@ Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Ya
 
 **Seslerin anlaşıldığını nasıl test ettin?** İki yoldan. Önce dosyalar tek tek yazıya döküldü (bölüm 3.8). Sonra oyun baştan sona oynanırken hoparlöre giden ses kaydedildi ve her konuşmanın arka plandan kaç desibel yüksek olduğu ölçüldü. İlk ölçümde fark yalnız 1 desibeldi; mikser eklenince 14 desibele çıktı.
 
+**İki karakter aynı anda konuşursa?** Konuşamaz. Söz hakkı tek bir yerdedir (`VoiceFloor`, bölüm 3.8). Test: oyun baştan sona oynanırken 87 konuşmanın (260 sn) hiçbiri ötekiyle çakışmadı. Mektup okurken lamba yakıp Q'ya basılan ikinci denemede her karede çalan konuşma kaynakları sayıldı: 106 saniyenin 92'sinde biri konuşuyordu, iki ses birden çalan kare yoktu.
+
 **Ninenin ağzı nasıl oynuyor?** Hazır animasyon yok. `Speaker.LateUpdate` sesin son 256 örneğinin şiddetini ölçer, çene kemiğini o kadar açar. `LateUpdate` olması önemlidir: Animator kemikleri `Update`'ten sonra yerleştirir, çene onun üstüne eklenir. Göz kırpma da aynı yerdedir: üst kapak kemiği birkaç saniyede bir alt kapağın yerine iner ve geri çıkar.
 
-**Oyuncu jeneratörü bulamazsa?** Aynı bilgi altı yoldan verilir: hedef yazısı, kapıdaki uyarı levhası ve kırmızı ışık, kapıdan jeneratöre giden ampullü kablo, meydandaki tabela, ninenin sözü ve Q ile çıkan işaret.
+**Oyuncu jeneratörü bulamazsa?** Aynı bilgi altı yoldan verilir: hedef yazısı ve harita, kapıdaki uyarı levhası ve kırmızı ışık, kapıdan jeneratöre giden ampullü kablo, meydandaki tabela, ninenin sözü ve Q ile çıkan işaret.
 
 **Kare hızını nasıl ölçtün?** `YANKI.exe -benchmark` ile oyun köyü kendi kendine gezer, her lambanın önceki ve sonraki kare sürelerini `benchmark.txt` dosyasına yazar (`Core/Benchmark.cs`). Dosya `%USERPROFILE%\AppData\LocalLow\CSE4213\YANKI` klasöründedir. Sunumdan önce Unity'nin Profiler penceresiyle de bir kez bak: Window > Analysis > Profiler.
 
