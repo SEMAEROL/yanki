@@ -10,7 +10,8 @@ namespace Yanki
     {
         [SerializeField] InputActionAsset actions;
 
-        public event Action Jump, Lantern, Echo, Pause, Journal, Chart;
+        public event Action Jump, Lantern, Echo, Pause, Journal, Chart, Interacted;
+        public event Action<int> Page;
         public Vector2 Move { get; private set; }
         public Vector2 Look { get; private set; }
         public bool RunHeld { get; private set; }
@@ -34,6 +35,8 @@ namespace Yanki
             map.FindAction("Pause", true).performed += _ => Pause?.Invoke();
             map.FindAction("Journal", true).performed += _ => Journal?.Invoke();
             map.FindAction("Map", true).performed += _ => Chart?.Invoke();
+            map.FindAction("Page", true).performed += c => Page?.Invoke(c.ReadValue<float>() > 0f ? 1 : -1);
+            Bind("Interact", () => Interacted?.Invoke());
         }
 
         void Bind(string action, Action callback) =>

@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace Yanki
 {
-    /// <summary>Bulunan mektubu ekrana getirir; Tab ile eskiler tekrar okunur.</summary>
+    /// <summary>Bulunan mektubu ekrana getirir; Tab ile eskiler tekrar okunur, sağ ve sol okla aralarında gezilir.
+    /// Kapatmak için E, Tab ya da Esc yeter; Esc'i MenuController iletir.</summary>
     public class JournalView : MonoBehaviour
     {
         [SerializeField] PlayerInputReader input;
@@ -17,18 +18,35 @@ namespace Yanki
 
         readonly List<LetterData> letters = new();
         int index;
+        bool open;                                       // duraklatınca kâğıt çekilir ama mektup açık sayılır
+        float shownAt;
         AudioClip voice;                                 // okunan mektubun sesi
         float heard;                                     // kaçıncı saniyesinde kaldı
         public int Found => letters.Count;
         public int Total => total;
+        public bool Open => open;
 
-        void OnEnable() { GameEvents.LetterFound += OnFound; GameEvents.StateChanged += OnState; input.Journal += Toggle; }
-        void OnDisable() { GameEvents.LetterFound -= OnFound; GameEvents.StateChanged -= OnState; input.Journal -= Toggle; }
+        void OnEnable() { GameEvents.LetterFound += OnFound; GameEvents.StateChanged += OnState; input.Journal += Toggle; input.Interacted += OnInteract; input.Page += Turn; }
+        void OnDisable() { GameEvents.LetterFound -= OnFound; GameEvents.StateChanged -= OnState; input.Journal -= Toggle; input.Interacted -= OnInteract; input.Page -= Turn; }
 
-        void OnState(GameState s) { if (s is not (GameState.Playing or GameState.Paused or GameState.Map)) Close(); else if (s != GameState.Playing) fade.Show(false); }
-
-        void Close()
+        void OnState(GameState s)
         {
+            if (s is not (GameState.Playing or GameState.Paused or GameState.Map)) Close();
+            else fade.Show(open && s == GameState.Playing);
+        }
+
+        // Mektubu yerden aldıran E basışı onu hemen kapatmasın.
+        void OnInteract() { if (open && Time.unscaledTime > shownAt + 0.4f) Close(); }
+
+        void Turn(int step)
+        {
+            int to = index + step;
+            if (open && GameManager.Instance.IsPlaying && to >= 0 && to < letters.Count) Show(to);
+        }
+
+        public void Close()
+        {
+            open = false;
             fade.Show(false);
             Hush();
         }
@@ -64,9 +82,7 @@ namespace Yanki
         {
             if (!GameManager.Instance.IsPlaying) return;
             if (letters.Count == 0) { GameEvents.RaiseToast("Henüz mektup bulmadın"); return; }
-            if (!fade.Visible) Show(letters.Count - 1);
-            else if (index > 0) Show(index - 1);
-            else Close();
+            if (open) Close(); else Show(letters.Count - 1);
         }
 
         void Show(int i)
@@ -74,7 +90,9 @@ namespace Yanki
             index = i;
             var l = letters[i];
             title.text = l.title; origin.text = l.origin; body.text = l.body;
-            counter.text = $"{i + 1} / {total}      Tab: {(i > 0 ? "önceki" : "kapat")}";
+            counter.text = "<color=#8A2F12>E</color> ya da <color=#8A2F12>Esc</color>  kapat" + (letters.Count > 1 ? $"\n<color=#8A2F12>←  →</color>  öteki mektuplar   {i + 1} / {letters.Count}" : "");
+            open = true;
+            shownAt = Time.unscaledTime;
             audioSource.PlayOneShot(paper);
             Hush();
             voice = l.voice;

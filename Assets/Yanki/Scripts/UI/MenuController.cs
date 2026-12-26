@@ -12,6 +12,7 @@ namespace Yanki
         [SerializeField] Button[] settingsButtons, controlsButtons, restartButtons, quitButtons, backButtons;
         [SerializeField] AudioSource audioSource;
         [SerializeField] AudioClip click;
+        [SerializeField] JournalView journal;
 
         GameManager Game => GameManager.Instance;
 
@@ -36,6 +37,7 @@ namespace Yanki
         {
             if (Game.State == GameState.Intro) { Game.SkipIntro(); return; }
             if (settings.Visible || controls.Visible) { settings.Show(false); controls.Show(false); Under(true); return; }
+            if (Game.IsPlaying && journal.Open) { journal.Close(); return; }      // Esc önce mektubu kapatır
             Game.TogglePause();
         }
 

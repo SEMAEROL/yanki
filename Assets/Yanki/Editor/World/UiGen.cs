@@ -205,8 +205,8 @@ namespace Yanki.EditorTools
             Color ink = new(0.14f, 0.10f, 0.07f);
             var title = Text(Rect(r, "Baslik", new(0.5f, 1), new(0.5f, 1), new(0, -52), new(440, 60)), "", serif, 40, ink, TextAlignmentOptions.TopLeft);
             var origin = Text(Rect(r, "Yer", new(0.5f, 1), new(0.5f, 1), new(0, -104), new(440, 34)), "", sans, 23, new Color(0.45f, 0.27f, 0.12f), TextAlignmentOptions.TopLeft, 2);
-            var body = Text(Rect(r, "Metin", new(0.5f, 1), new(0.5f, 1), new(0, -156), new(440, 510)), "", serif, 26, ink, TextAlignmentOptions.TopLeft); body.enableAutoSizing = true; body.fontSizeMin = 20; body.fontSizeMax = 27;
-            var count = Text(Rect(r, "Sayac", new(0.5f, 0), new(0.5f, 0), new(0, 42), new(440, 30)), "", sans, 21, new Color(0.35f, 0.26f, 0.18f), TextAlignmentOptions.BottomLeft, 1);
+            var body = Text(Rect(r, "Metin", new(0.5f, 1), new(0.5f, 1), new(0, -156), new(440, 450)), "", serif, 26, ink, TextAlignmentOptions.TopLeft); body.enableAutoSizing = true; body.fontSizeMin = 20; body.fontSizeMax = 27;
+            var count = Text(Rect(r, "Sayac", new(0.5f, 0), new(0.5f, 0), new(0, 46), new(440, 74)), "", sans, 28, new Color(0.17f, 0.11f, 0.07f), TextAlignmentOptions.BottomLeft, 1);
             ui.journal = Wire.Set(r.gameObject.AddComponent<JournalView>(), ("input", input), ("fade", f), ("title", title), ("origin", origin), ("body", body), ("counter", count), ("audioSource", audio), ("paper", StoryGen.Clip("Sfx/paper")),
                 ("reader", ActorGen.Source(r, "Okuyan ses", Vector3.zero, 0.95f, 1, 500, false, null, 0)));
         }
@@ -324,7 +324,7 @@ namespace Yanki.EditorTools
             ui.settings = Wire.Set(set.gameObject.AddComponent<SettingsView>(), ("master", master), ("music", music), ("sensitivity", sens), ("quality", qb), ("qualityLabel", qb.GetComponentInChildren<TMP_Text>()), ("qualityController", quality));
 
             var con = Shade(root, "Kontroller", 0.9f); var conF = Fade(con, false, 0.2f); Heading(con, "Kontroller", 330);
-            string[,] keys = { { "W A S D", "Yürü" }, { "Fare", "Bak" }, { "Shift", "Koş (gürültülüdür)" }, { "Ctrl / C", "Eğil (sessizdir)" }, { "Boşluk", "Zıpla" }, { "E (basılı tut)", "Etkileşim, lamba yak" }, { "F", "Feneri aç / kapat" }, { "Q", "Elif'e seslen: 1971'i gösterir, herkes duyar" }, { "Sağ tuş (bırakınca atar)", "Taş at, dikkat dağıt" }, { "M", "Harita (oyun durur)" }, { "Tab", "Mektuplar" }, { "Esc", "Duraklat" } };
+            string[,] keys = { { "W A S D", "Yürü" }, { "Fare", "Bak" }, { "Shift", "Koş (gürültülüdür)" }, { "Ctrl / C", "Eğil (sessizdir)" }, { "Boşluk", "Zıpla" }, { "E (basılı tut)", "Etkileşim, lamba yak" }, { "F", "Feneri aç / kapat" }, { "Q", "Elif'e seslen: 1971'i gösterir, herkes duyar" }, { "Sağ tuş (bırakınca atar)", "Taş at, dikkat dağıt" }, { "M", "Harita (oyun durur)" }, { "Tab", "Mektuplar (E ya da Esc kapatır)" }, { "Esc", "Duraklat" } };
             for (int i = 0; i < keys.GetLength(0); i++)
             {
                 Text(Rect(con, "k" + i, C, new(1, 0.5f), new(-40, 226 - i * 44), new(520, 42)), keys[i, 0], sans, 28, Amber, TextAlignmentOptions.MidlineRight, 1);
@@ -338,7 +338,7 @@ namespace Yanki.EditorTools
 
             ui.menu = Wire.Set(root.gameObject.AddComponent<MenuController>(), ("input", input), ("main", mainF), ("pause", pauseF), ("settings", setF), ("controls", conF), ("gameOver", overF),
                 ("startButton", start), ("resumeButton", resume), ("continueButton", cont), ("settingsButtons", new[] { set1, set2 }), ("controlsButtons", new[] { con1, con2 }),
-                ("restartButtons", new[] { re1, re2, re3 }), ("quitButtons", new[] { quit1, quit2, quit3, quit4 }), ("backButtons", new[] { back1, back2 }), ("audioSource", audio), ("click", StoryGen.Clip("Sfx/ui_click")));
+                ("restartButtons", new[] { re1, re2, re3 }), ("quitButtons", new[] { quit1, quit2, quit3, quit4 }), ("backButtons", new[] { back1, back2 }), ("audioSource", audio), ("click", StoryGen.Clip("Sfx/ui_click")), ("journal", ui.journal));
         }
 
         static RectTransform WorldCanvas(Transform parent, string name, Vector2 size)
