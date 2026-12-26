@@ -16,6 +16,7 @@ namespace Yanki
         [SerializeField] Barks barks;
         [SerializeField] float dangerRadius = 10f;
         [SerializeField] float auraRadius = 2.3f;
+        [SerializeField] float humVolume = 0.75f;
 
         public ObjectiveDirector Objectives => objectives;
         public Barks Barks => barks;
@@ -48,6 +49,12 @@ namespace Yanki
         public void LetGo() { if (Machine.Is<ElifReunion>()) Machine.Change(new ElifFollow(this)); }
 
         void OnBeacon() => Machine.Change(new ElifFarewell(this));
+
+        // Biri konuşurken ninnisini alçaltır; sesleri birbirine karışmasın.
+        void LateUpdate()
+        {
+            if (!Found) hum.volume = Mathf.MoveTowards(hum.volume, VoiceFloor.Free ? humVolume : humVolume * 0.12f, Time.deltaTime * 1.5f);
+        }
 
         protected override void Think()
         {

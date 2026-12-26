@@ -18,7 +18,6 @@ namespace Yanki
 
         [Header("Konuşma anlaşılsın diye")]
         [SerializeField] AudioMixer mixer;
-        [SerializeField] AudioSource letterReader;
         [Tooltip("Biri konuşurken kaç desibel kısılır")] [SerializeField] float musicCut = 14f, worldCut = 13f;
         [SerializeField] float cutSeconds = 0.08f, returnSeconds = 1.1f;
 
@@ -46,7 +45,7 @@ namespace Yanki
         {
             state = s;
             if (s == GameState.Ending) { ending.Play(); siren.Stop(); }
-            AudioListener.pause = s == GameState.Paused;
+            AudioListener.pause = s is GameState.Paused or GameState.Map;
         }
 
         void OnDanger(DangerLevel d)
@@ -68,7 +67,7 @@ namespace Yanki
 
         void Update()
         {
-            bool playing = state is GameState.Playing or GameState.Paused;
+            bool playing = state is GameState.Playing or GameState.Paused or GameState.Map;
             bool hunted = danger == DangerLevel.Hunted;
             MakeRoomForSpeech();
             Fade(theme, state is GameState.Menu or GameState.Intro ? 0.8f : 0f, 0.35f);
@@ -83,7 +82,7 @@ namespace Yanki
 
         void MakeRoomForSpeech()
         {
-            float want = DialogueDirector.Instance.Busy || letterReader.isPlaying || Speaker.AnyoneTalking ? 1f : 0f;
+            float want = DialogueDirector.Instance.Busy || !VoiceFloor.Free ? 1f : 0f;
             speech = Mathf.MoveTowards(speech, want, Time.unscaledDeltaTime / (want > speech ? cutSeconds : returnSeconds));
             mixer.SetFloat("Muzik", -musicCut * speech);
             mixer.SetFloat("Dunya", -worldCut * speech);

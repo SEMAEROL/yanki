@@ -15,8 +15,8 @@ namespace Yanki
         {
             public string key;
             public SubtitleSequence lines;
-            [Tooltip("Hikâye konuşması sürerken sırasını bekler")] public bool polite;
-            [Tooltip("Hikâyenin iki cümlesi arasında söz alır")] public bool between;
+            [Tooltip("Sohbet: hikâye anlatılırken bütün konuşmanın bitmesini bekler")] public bool polite;
+            [Tooltip("Yalvarış: hikâyenin iki cümlesi arasında söz alır")] public bool between;
         }
 
         [SerializeField] Speaker speaker;
@@ -25,15 +25,11 @@ namespace Yanki
         [SerializeField] float hearDistance = 24f;
         [SerializeField] string shownName = "";
 
-        // Kalabalıkta herkes aynı anda konuşmasın: son laf bitene kadar ötekiler sırasını bekler.
-        static float crowdBusyUntil;
-        static readonly List<Barks> crowd = new();
+        static readonly List<Barks> crowd = new();          // sırasını bekleyenler birbirini buradan görür
 
         /// <summary>Balonda görünen ad. Suskunlarda ışığa çıkana kadar boştur.</summary>
         public string Named { get => shownName; set => shownName = value; }
         public bool Talking => waiting || Time.time < talkingUntil;
-        /// <summary>Kalabalıktan biri şu an konuşuyor mu? Hikâye onun sözünü kesmeden başlar.</summary>
-        public static bool SomeoneTalking => Time.time < crowdBusyUntil;
 
         SubtitleLine pending;
         bool waiting, polite, between;
@@ -42,7 +38,7 @@ namespace Yanki
         int last = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void StartFresh() { crowdBusyUntil = 0f; crowd.Clear(); }
+        static void StartFresh() => crowd.Clear();
 
         void OnEnable() => crowd.Add(this);
         void OnDisable() { crowd.Remove(this); waiting = false; }
@@ -66,8 +62,10 @@ namespace Yanki
 
         public SubtitleSequence Lines(string key) => Array.Find(pools, p => p.key == key)?.lines;
 
-        bool Ready => Willing && !((polite || between) && DialogueDirector.Instance.Busy);
-        bool Willing => waiting && Time.time >= earliest && Time.time <= expires && Distance <= hearDistance && !speaker.TellingStory;     // kendi hikâyesini bölmez
+        // Bağırış ("Yakalayın!") mektup okumayı keser; sohbet ve yalvarış kimsenin sözünü kesmez.
+        VoiceRank Voice => polite || between ? VoiceRank.Chat : VoiceRank.Shout;
+        bool Willing => waiting && Time.time >= earliest && Time.time <= expires && Distance <= hearDistance;
+        bool Ready => Willing && !DialogueDirector.Instance.Busy;
         float Distance => Vector3.Distance(PlayerStealth.Instance.transform.position, transform.position);
 
         /// <summary>Sıra kimde? En yakındaki ve ekranda görünen öne geçer; arkadaki 12 metre uzaktaymış sayılır.</summary>
@@ -81,30 +79,28 @@ namespace Yanki
         {
             if (!waiting || Time.time < earliest) return;
             if (Time.time > expires) { waiting = false; return; }
-            if (Time.time < crowdBusyUntil || !GameManager.Instance.IsPlaying || !Ready) return;
+            if (!GameManager.Instance.IsPlaying || !Ready || !VoiceFloor.Allows(Voice)) return;
             float mine = Rank();
             foreach (var other in crowd) if (other != this && other.Ready && other.Rank() < mine) return;
             Speak();
         }
 
         /// <summary>
-        /// Hikâyenin iki cümlesi arasında "Kurtar beni!" diyecek biri varsa ona söz verir; kaç saniye beklenmesi gerektiğini döner.
+        /// Hikâyenin iki cümlesi arasında bağıracak ya da "Kurtar beni!" diyecek biri varsa ona söz verir.
         /// </summary>
-        public static float SpeakBetweenLines()
+        public static bool SpeakBetweenLines()
         {
-            if (Time.time < crowdBusyUntil) return 0f;
             Barks first = null;
-            foreach (var b in crowd) if (b.between && b.Willing && (!first || b.Rank() < first.Rank())) first = b;
-            if (!first) return 0f;
-            first.Speak();
-            return first.pending.Duration;
+            foreach (var b in crowd) if (!b.polite && b.Willing && (!first || b.Rank() < first.Rank())) first = b;
+            if (first) first.Speak();
+            return first;
         }
 
         void Speak()
         {
             waiting = false;
             talkingUntil = Time.time + pending.Duration;
-            crowdBusyUntil = Time.time + pending.Duration;
+            VoiceFloor.Take(speaker.Source, Voice, pending.Duration);
             speaker.Say(pending.voice);
             bubble.Show(Named, pending);
         }

@@ -14,6 +14,8 @@ namespace Yanki
         [SerializeField] ObjectiveDirector objectives;
         [SerializeField] AudioSource voice;
         [SerializeField] SubtitleSequence calls;     // "Elif!", "Elif, neredesin?"
+        [SerializeField] AudioClip ring;             // hikâye anlatılırken bağırmaz, yalnız halkanın sesi duyulur
+        [SerializeField] float callSeconds = 1.5f;   // sözün kendisi; sonrası dağın yankısıdır
         [SerializeField] AudioSource reply;          // 3B kaynak: hedefin yönüne taşınır
         [SerializeField] SubtitleSequence replies;   // Elif bulunana kadar uzaktan kendi sesi
         [SerializeField] AudioClip lullaby;          // sonrasında yalnız ninnisi
@@ -57,7 +59,12 @@ namespace Yanki
         {
             Called?.Invoke();
             motor.SpeedScale = 0.35f;
-            voice.PlayOneShot(Any(calls));
+            if (DialogueDirector.Instance.Busy) voice.PlayOneShot(ring);
+            else
+            {
+                VoiceFloor.Take(voice, VoiceRank.Urgent, callSeconds);
+                voice.PlayOneShot(Any(calls));
+            }
             yield return new WaitForSeconds(0.35f);
             Vector3 origin = transform.position + Vector3.up * 1.4f;
             MemoryField.Instance.Pulse(origin, config.echoRadius);
@@ -69,7 +76,12 @@ namespace Yanki
             Vector3 target = objectives.CurrentTarget();
             Vector3 dir = target - origin;
             reply.transform.position = origin + Vector3.ClampMagnitude(dir, replyDistance);
-            reply.PlayOneShot(objectives.ElifFound ? lullaby : Any(replies));
+            if (!DialogueDirector.Instance.Busy && VoiceFloor.Allows(VoiceRank.Shout))
+            {
+                var answer = objectives.ElifFound ? lullaby : Any(replies);
+                VoiceFloor.Take(reply, VoiceRank.Shout, Mathf.Min(answer.length, callSeconds));
+                reply.PlayOneShot(answer);
+            }
             trail.Play(origin + transform.forward * 1.2f, target);
         }
     }

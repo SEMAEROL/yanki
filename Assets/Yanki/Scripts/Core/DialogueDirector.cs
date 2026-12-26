@@ -57,7 +57,7 @@ namespace Yanki
         void Silence()
         {
             until = 0f;
-            if (playing) playing.Stop();
+            if (playing) { playing.Stop(); VoiceFloor.Release(playing); }
             if (showing) GameEvents.RaiseLineEnded();
             showing = false;
         }
@@ -71,13 +71,14 @@ namespace Yanki
                 showing = false;
                 return;
             }
-            if (!showing && !urgent && GameManager.Instance.IsPlaying && Barks.SomeoneTalking) return;
-            // Karanlıktan çıkan bir köylü yalvarıyorsa anlatan susar, onu dinler; her aralıkta en çok bir kişi konuşur.
-            if (showing && !gaveWay && GameManager.Instance.IsPlaying)
+            // Konuşan biri varsa sözünü bitirmesi beklenir; yalnız acil haber beklemez.
+            var rank = urgent ? VoiceRank.Urgent : VoiceRank.Story;
+            if (!VoiceFloor.Allows(rank)) return;
+            // Bir bekçi bağıracaksa ya da bir köylü yalvarıyorsa anlatan susar; her aralıkta en çok bir kişi konuşur.
+            if (showing && !gaveWay && !urgent && GameManager.Instance.IsPlaying)
             {
                 gaveWay = true;
-                float wait = Barks.SpeakBetweenLines();
-                if (wait > 0f) { until = Time.time + wait; GameEvents.RaiseLineEnded(); return; }
+                if (Barks.SpeakBetweenLines()) { GameEvents.RaiseLineEnded(); return; }
             }
             gaveWay = false;
             var line = current = queue[0];
@@ -85,16 +86,17 @@ namespace Yanki
             showing = true;
             until = Time.time + line.Duration;
             var who = Speaker.Find(line.speaker);
-            playing = who ? who.Say(line.voice, true, !GameManager.Instance.IsPlaying) : Narrate(line.voice);
+            playing = who ? who.Source : narrator;
+            VoiceFloor.Take(playing, rank, line.Duration - 0.2f);
+            if (who) who.Say(line.voice, true, !GameManager.Instance.IsPlaying); else Narrate(line.voice);
             GameEvents.RaiseLine(line);
         }
 
-        AudioSource Narrate(AudioClip clip)
+        void Narrate(AudioClip clip)
         {
             narrator.Stop();
             narrator.clip = clip;
             if (clip) narrator.Play();
-            return narrator;
         }
     }
 }

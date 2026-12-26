@@ -27,8 +27,7 @@ namespace Yanki
         Vector3[] lidOpen, lidShut;
 
         public bool Talking => source.isPlaying;
-        public bool TellingStory => story && source.isPlaying;
-        public static bool AnyoneTalking => all.Exists(s => s.Talking && s.PlayerDistance < 30f);
+        public AudioSource Source => source;
         public float PlayerDistance => Vector3.Distance(transform.position, PlayerStealth.Instance.transform.position);
 
         void Awake()
@@ -60,6 +59,7 @@ namespace Yanki
         }
 
         /// <summary>
+        /// Söz hakkı (<see cref="VoiceFloor"/>) alındıktan sonra çağrılır.
         /// <paramref name="tellsStory"/>: hikâye sözüdür, oyuncu uzaklaşsa da kaybolmaz.
         /// <paramref name="onScreen"/>: ara sahnede kamera uzakta olsa da ses yakından gelir.
         /// </summary>
