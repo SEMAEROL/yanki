@@ -187,7 +187,7 @@ namespace Yanki.EditorTools
             // Seslenme
             var reply = Source(parent, "Elif'in cevabi", Vector3.zero, 0.9f, 3, 40);
             var trail = Trail(parent);
-            var echo = Wire.Set(go.AddComponent<EchoCaller>(), ("config", cfg.player), ("objectives", objectives), ("voice", sfx), ("calls", story.calls), ("replies", story.replies), ("reply", reply), ("lullaby", StoryGen.Clip("Sfx/elif_reply")), ("trail", trail));
+            var echo = Wire.Set(go.AddComponent<EchoCaller>(), ("config", cfg.player), ("objectives", objectives), ("voice", sfx), ("calls", story.calls), ("ring", StoryGen.Clip("Sfx/echo_call")), ("replies", story.replies), ("reply", reply), ("lullaby", StoryGen.Clip("Sfx/elif_reply")), ("trail", trail));
             Wire.Set(body.AddComponent<PlayerAnimator>(), ("motor", motor), ("lantern", lantern), ("echo", echo), ("thrower", thrower), ("interactor", interactor), ("health", health), ("lanternModel", lamp), ("cameraTransform", camera));
             parts = new CameraRigParts { motor = motor, input = input, thrower = thrower, interactor = interactor, health = health };
             return motor;
@@ -328,7 +328,7 @@ namespace Yanki.EditorTools
             var go = new GameObject("Elif") { layer = GameLayers.Npc }; go.transform.SetParent(parent, false); go.transform.SetPositionAndRotation(at, Quaternion.Euler(0, yaw, 0));
             var agent = Agent(go, 0.22f, 1.3f, 70);
             var cap = go.GetComponent<CapsuleCollider>(); cap.radius = 0.24f; cap.isTrigger = true;
-            var body = Body(go.transform, "Female_Child_02", "cf011", ctrl.elif, 1.32f);
+            var body = Body(go.transform, "Female_Child_01", "cf001", ctrl.elif, 1.32f); NineGen.WearSmock(body);
             var anim = Wire.Set(body.AddComponent<NpcAnimator>(), ("agent", agent));
             var hum = Source(go.transform, "Ninni", new Vector3(0, 1f, 0), 0.75f, 2, 34, true, StoryGen.Clip("Sfx/elif_ninni"), 1, true);
             Wire.Set(go.AddComponent<Footsteps>(), ("bank", cfg.steps), ("source", Source(go.transform, "Ayak", Vector3.zero, 0.35f, 1, 10)), ("strideWalk", 0.5f));
@@ -342,15 +342,14 @@ namespace Yanki.EditorTools
         /// <summary>Nine: yalnız kendi lambasının 1971'inde görünür (malzemeleri geçmişe aittir).</summary>
         public static NineBrain Nine(Transform parent, int index, Vector3 at, LampPost lamp, StoryGen.Configs cfg, Controllers ctrl, ObjectiveDirector objectives, StoryGen.NineTalk talk, ElifBrain sister, Transform farewell)
         {
-            var look = NineGen.Looks[index];
-            var go = new GameObject($"Nine {index + 1} ({look.tag.Substring(1)} yas)") { layer = GameLayers.Npc }; go.transform.SetParent(parent, false);
+            var go = new GameObject($"Nine {index + 1}") { layer = GameLayers.Npc }; go.transform.SetParent(parent, false);
             go.transform.SetPositionAndRotation(at, Quaternion.LookRotation(Vector3.ProjectOnPlane(lamp.transform.position - at, Vector3.up)));
-            var agent = Agent(go, 0.28f, look.height, 60 + index);
+            var agent = Agent(go, 0.28f, NineGen.Height, 60 + index);
             var cap = go.GetComponent<CapsuleCollider>(); cap.isTrigger = true; cap.radius = 0.4f;
-            var body = NineGen.Body(go.transform, look, ctrl.nine);
+            var body = NineGen.Body(go.transform, ctrl.nine);
             var anim = Wire.Set(body.AddComponent<NpcAnimator>(), ("agent", agent), ("lookWeight", 0.8f));
             Wire.Set(go.AddComponent<Footsteps>(), ("bank", cfg.steps), ("source", Source(go.transform, "Ayak", Vector3.zero, 0.3f, 1, 9)), ("strideWalk", 0.5f));
-            var mouth = Mouth(go, body, "NİNE", look.height * 0.92f, 38);
+            var mouth = Mouth(go, body, "NİNE", NineGen.Height * 0.92f, 38);
             return Wire.Set(go.AddComponent<NineBrain>(), ("config", cfg.nine), ("body", anim), ("lamp", lamp), ("objectives", objectives), ("mouth", mouth),
                 ("tale", talk.tale), ("hintBlocked", talk.hintBlocked), ("hintOpen", talk.hintOpen), ("sister", sister), ("farewellSpot", farewell));
         }

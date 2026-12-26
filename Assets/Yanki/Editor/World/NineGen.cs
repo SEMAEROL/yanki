@@ -13,14 +13,9 @@ namespace Yanki.EditorTools
     /// </summary>
     public static class NineGen
     {
-        public class Look { public string tag; public float height, stoop; public bool scarf; }
-
-        /// <summary>Lambaların sırasıyla yaşları: 70, 55, 35, 19, 19.</summary>
-        public static readonly Look[] Looks =
-        {
-            new() { tag = "n70", height = 1.55f, stoop = 20, scarf = true }, new() { tag = "n55", height = 1.6f, stoop = 9, scarf = true },
-            new() { tag = "n35", height = 1.65f, scarf = true }, new() { tag = "n19", height = 1.66f }, new() { tag = "n19", height = 1.66f }
-        };
+        // Beş lambada da aynı Nine: yetmiş yaşında, beyaz yazmalı, hafif kambur.
+        public const float Height = 1.55f;
+        const float Stoop = 20f;
 
         const string Dir = Mats.Art + "Characters/Nine/";
         const string Meshes = "Assets/Yanki/Art/Characters/Nine/";
@@ -34,17 +29,16 @@ namespace Yanki.EditorTools
 
         // ------------------------------------------------------------------ beden
 
-        public static GameObject Body(Transform parent, Look look, AnimatorController ctrl, Era era = Era.Past)
+        public static GameObject Body(Transform parent, AnimatorController ctrl, Era era = Era.Past)
         {
             Tailor();
-            var go = ActorGen.Body(parent, "Female_Adult_07", "f007", ctrl, look.height, era);
+            var go = ActorGen.Body(parent, "Female_Adult_07", "f007", ctrl, Height, era);
             var smr = go.GetComponentInChildren<SkinnedMeshRenderer>();
-            string t = look.tag;
             var bones = go.GetComponentsInChildren<Transform>(true).GroupBy(b => b.name).ToDictionary(g => g.Key, g => g.First());
 
             smr.sharedMesh = head;
-            var skin = ActorGen.Skin($"{t}_head_{era}", $"{Dir}{t}_head_color.jpg", $"{Dir}{t}_head_normal.jpg", era, false, 0.40f, 0f);
-            var hair = ActorGen.Skin($"{t}_opacity_{era}", $"{Dir}{t}_opacity_color.png", null, era, true, 0.35f, 0f);
+            var skin = ActorGen.Skin($"nine_head_{era}", Dir + "nine_head_color.jpg", Dir + "nine_head_normal.jpg", era, false, 0.40f, 0f);
+            var hair = ActorGen.Skin($"nine_opacity_{era}", Dir + "nine_opacity_color.png", null, era, true, 0.35f, 0f);
             smr.sharedMaterials = smr.sharedMaterials.Select(m => m.name.Contains("opacity") ? hair : skin).ToArray();
 
             SkinnedMeshRenderer Wear(string name, Mesh mesh, string[] names, params Material[] mats)
@@ -56,13 +50,12 @@ namespace Yanki.EditorTools
                 r.sharedMaterials = mats; r.updateWhenOffscreen = false;
                 return r;
             }
-            var knit = ActorGen.Skin($"{t}_body_{era}", $"{Dir}{t}_body_color.jpg", Mats.Art + "Characters/Female_Adult_11/f011_body_normal.jpg", era, false, 0.18f, 0f);
+            var knit = ActorGen.Skin($"nine_body_{era}", Dir + "nine_body_color.jpg", Mats.Art + "Characters/Female_Adult_11/f011_body_normal.jpg", era, false, 0.18f, 0f);
             Wear("Hirka", torso, torsoNames, Enumerable.Repeat(knit, torso.subMeshCount).ToArray());
-            Wear("Etek", skirt, rigNames, Cloth($"etek_{t}", $"{Dir}etek_{t}_BC.jpg", era, false));
-            if (look.scarf) Wear("Basortusu", scarf, rigNames, Cloth($"orti_{t}", ScarfTexture(t), era, true));
+            Wear("Etek", skirt, rigNames, Cloth("nine_etek", Dir + "etek_BC.jpg", era, false));
+            Wear("Basortusu", scarf, rigNames, Cloth("nine_yazma", ScarfTexture(), era, true));
 
-            if (look.stoop > 0)
-                Wire.Set(go.AddComponent<AgedBody>(), ("stoop", look.stoop), ("spine", new[] { "Bip01 Spine", "Bip01 Spine1", "Bip01 Spine2" }.Select(n => bones[n]).ToArray()), ("neck", bones["Bip01 Neck"]));
+            Wire.Set(go.AddComponent<AgedBody>(), ("stoop", Stoop), ("spine", new[] { "Bip01 Spine", "Bip01 Spine1", "Bip01 Spine2" }.Select(n => bones[n]).ToArray()), ("neck", bones["Bip01 Neck"]));
             return go;
         }
 
@@ -99,7 +92,7 @@ namespace Yanki.EditorTools
             int faces = points.Count;
             points.AddRange(Read(rb, m => m.Contains("body"), rb.sharedMesh.bindposes, i => index[torsoNames[i]]));
             head = Only(ra, m => !m.Contains("body"), "nine_bas"); torso = Only(rb, m => m.Contains("body"), "nine_govde");
-            skirt = Skirt(points.Skip(faces).ToList(), a.transform); scarf = Scarf(points, faces, a.transform);
+            skirt = Skirt("nine_etek", points.Skip(faces).ToList(), a.transform, 0.065f, 0.315f); scarf = Scarf(points, faces, a.transform);
             Object.DestroyImmediate(a);
         }
 
@@ -129,12 +122,14 @@ namespace Yanki.EditorTools
 
         static Mesh Save(Mesh m, string name)
         {
-            string p = $"{Meshes}{name}.asset"; var old = AssetDatabase.LoadAssetAtPath<Mesh>(p);
+            string p = name == Smock ? $"{Mats.Art}Characters/Female_Child_01/{name}.asset" : $"{Meshes}{name}.asset"; var old = AssetDatabase.LoadAssetAtPath<Mesh>(p);
             if (old) { EditorUtility.CopySerialized(m, old); old.name = name; Object.DestroyImmediate(m); return old; }
             AssetDatabase.CreateAsset(m, p); return m;
         }
 
-        static Transform Bone(string n) => rig[System.Array.IndexOf(rigNames, "Bip01 " + n)];
+        static string bip = "Bip01 ";            // çocuk iskeletinde "Bip02 "
+        static int Index(string n) => System.Array.IndexOf(rigNames, bip + n);
+        static Transform Bone(string n) => rig[Index(n)];
         static float Angle(float a) => Mathf.Repeat(a + 180f, 360f) - 180f;
 
         /// <summary>En yakın birkaç beden köşesinin kemik ağırlıklarının ortalaması. Yüz kemikleri başa sayılır.</summary>
@@ -179,12 +174,29 @@ namespace Yanki.EditorTools
             return Save(m, name);
         }
 
-        // ---------------- basma etek
+        // ---------------- basma etek ve önlük
 
-        static Mesh Skirt(List<Point> body, Transform root)
+        const string Smock = "elif_onluk";
+
+        /// <summary>Elif'in önlüğünün eteği: bedeni ayrı bir modeldir ama aynı terzi, onun ölçüsünü alıp diker.</summary>
+        public static void WearSmock(GameObject body)
+        {
+            const string fbx = Mats.Art + "Characters/Female_Child_01/Female_Child_01.fbx"; var mi = (ModelImporter)AssetImporter.GetAtPath(fbx); if (!mi.isReadable) { mi.isReadable = true; mi.SaveAndReimport(); }
+            var a = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(fbx)); a.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity); var ra = a.GetComponentInChildren<SkinnedMeshRenderer>();
+            var (oldRig, oldNames) = (rig, rigNames); rig = ra.bones; rigNames = rig.Select(b => b.name).ToArray(); bip = "Bip02 ";
+            var mesh = Skirt(Smock, Read(ra, m => m.Contains("body"), ra.sharedMesh.bindposes, i => i).ToList(), a.transform, Bone("L Calf").position.y - 0.015f, 0.215f, 0.04f);
+            var bones = body.GetComponentsInChildren<Transform>(true).GroupBy(b => b.name).ToDictionary(g => g.Key, g => g.First()); var smr = body.GetComponentInChildren<SkinnedMeshRenderer>();
+            var go = new GameObject("Onluk") { layer = smr.gameObject.layer }; go.transform.SetParent(smr.transform.parent, false); var r = go.AddComponent<SkinnedMeshRenderer>();
+            r.sharedMesh = mesh; r.bones = rigNames.Select(n => bones[n]).ToArray(); r.rootBone = smr.rootBone; r.localBounds = smr.localBounds; r.updateWhenOffscreen = false;
+            r.sharedMaterial = Cloth("elif_onluk", Mats.Art + "Characters/Female_Child_01/onluk_BC.jpg", Era.Always, false);
+            Object.DestroyImmediate(a); rig = oldRig; rigNames = oldNames; bip = "Bip01 ";
+        }
+
+        /// <summary>Belden "hem" yüksekliğine kadar açılan etek; "flare" eteğin ucundaki yarıçaptır, "tuck" belde gövdenin içine girdiği pay (metre).</summary>
+        static Mesh Skirt(string name, List<Point> body, Transform root, float hem, float flare, float tuck = 0f)
         {
             const int cols = 64, rows = 26;
-            float top = Bone("Spine").position.y + 0.05f, hem = 0.065f; Vector3 axis = Bone("Pelvis").position; float z0 = axis.z;
+            float top = Bone("Spine").position.y + 0.05f; Vector3 axis = Bone("Pelvis").position; float z0 = axis.z;
             var arm = new HashSet<int>(); for (int i = 0; i < rigNames.Length; i++) if (rigNames[i].Contains("Arm") || rigNames[i].Contains("Forearm") || rigNames[i].Contains("Hand") || rigNames[i].Contains("Finger")) arm.Add(i);
             var legs = body.Where(b => !arm.Contains(b.w.boneIndex0) && b.p.y < top + 0.05f).Select(b => (b.p.y, r: new Vector2(b.p.x, b.p.z - z0).magnitude, a: Mathf.Atan2(b.p.x, b.p.z - z0) * Mathf.Rad2Deg)).ToArray();
             float Fit(float y, float a) { float m = 0.10f; foreach (var l in legs) if (Mathf.Abs(l.y - y) < 0.05f && Mathf.Abs(Angle(l.a - a)) < 13) m = Mathf.Max(m, l.r * Mathf.Cos(Angle(l.a - a) * Mathf.Deg2Rad)); return m; }
@@ -197,20 +209,19 @@ namespace Yanki.EditorTools
             {
                 float t = r / (float)rows, a = c * Mathf.PI * 2 / cols, open = Mathf.SmoothStep(0, 1, t);
                 float fold = (Mathf.Sin(a * 13) * 0.6f + Mathf.Sin(a * 21 + 1.3f) * 0.4f) * 0.019f * open;
-                float rad = Mathf.Max(soft[c, r] + 0.014f, Mathf.Lerp(soft[c, 0] + 0.012f, 0.315f, Mathf.Pow(t, 0.85f))) + fold;
+                float rad = Mathf.Max(soft[c, r] + 0.014f, Mathf.Lerp(soft[c, 0] + 0.012f, flare, Mathf.Pow(t, 0.85f))) + fold - tuck * (1 - Mathf.SmoothStep(0, 1, t / 0.2f));
                 return new Vector3(Mathf.Sin(a) * rad, Mathf.Lerp(top, hem, t), z0 + Mathf.Cos(a) * rad * 0.97f);
             }
-            int pelvis = System.Array.IndexOf(rigNames, "Bip01 Pelvis"), spine = System.Array.IndexOf(rigNames, "Bip01 Spine");
-            int I(string n) => System.Array.IndexOf(rigNames, "Bip01 " + n); bool rightIsPlus = Bone("R Thigh").position.x > Bone("L Thigh").position.x; float knee = Bone("L Calf").position.y;
+            int pelvis = Index("Pelvis"), spine = Index("Spine"); bool rightIsPlus = Bone("R Thigh").position.x > Bone("L Thigh").position.x; float knee = Bone("L Calf").position.y;
             BoneWeight Weight(Vector3 p, int c, int r)
             {
                 float t = r / (float)rows, right = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(-0.13f, 0.13f, p.x)); if (!rightIsPlus) right = 1 - right;
                 float leg = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.08f, 0.55f, t)) * 0.72f, low = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(knee + 0.1f, 0.05f, p.y)) * 0.55f;
                 var s = new Dictionary<int, float> { [pelvis] = (1 - leg) * Mathf.Clamp01(t * 6), [spine] = (1 - leg) * (1 - Mathf.Clamp01(t * 6)) };
-                s[I("R Thigh")] = leg * right * (1 - low); s[I("L Thigh")] = leg * (1 - right) * (1 - low); s[I("R Calf")] = leg * right * low; s[I("L Calf")] = leg * (1 - right) * low;
+                s[Index("R Thigh")] = leg * right * (1 - low); s[Index("L Thigh")] = leg * (1 - right) * (1 - low); s[Index("R Calf")] = leg * right * low; s[Index("L Calf")] = leg * (1 - right) * low;
                 return Pack(s.Where(x => x.Value > 0.001f).ToDictionary(x => x.Key, x => x.Value));
             }
-            return Grid("nine_etek", cols, rows, At, (c, r) => new Vector2(c * 4f / cols, 1 - r * 2.3f / rows), Weight, root);
+            return Grid(name, cols, rows, At, (c, r) => new Vector2(c * 4f / cols, 1 - r * 2.3f / rows), Weight, root);
         }
 
         // ---------------- başörtüsü
@@ -271,11 +282,11 @@ namespace Yanki.EditorTools
         }
 
         /// <summary>Kumaş desenini örtünün üstüne serer; yüz açıklığını ve oyalı kenarları işler.</summary>
-        static string ScarfTexture(string tag)
+        static string ScarfTexture()
         {
-            string path = $"{Dir}ortu_{tag}_BC.png"; const int S = 1024;
-            var tile = new Texture2D(2, 2); tile.LoadImage(File.ReadAllBytes($"{Dir}orti_{tag}_BC.jpg")); var o = new Color[S * S];
-            Color lace = tag == "n35" ? new Color(0.95f, 0.88f, 0.72f) : tag == "n55" ? new Color(0.42f, 0.22f, 0.14f) : new Color(0.36f, 0.42f, 0.60f);
+            string path = Dir + "yazma_dikili_BC.png"; const int S = 1024;
+            var tile = new Texture2D(2, 2); tile.LoadImage(File.ReadAllBytes(Dir + "yazma_BC.jpg")); var o = new Color[S * S];
+            Color lace = new(0.36f, 0.42f, 0.60f);
             float mid = (faceTop + faceBottom) / 2, half = (faceTop - faceBottom) / 2;
             for (int x = 0; x < S; x++)
             {

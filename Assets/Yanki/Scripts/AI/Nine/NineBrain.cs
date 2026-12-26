@@ -4,7 +4,7 @@ namespace Yanki
 {
     /// <summary>
     /// Nine (Zehra): Defne'nin büyükannesi, Elif'in ablası. Öleli bir ay oldu; yalnız yanan lambaların 1971'inde vardır.
-    /// Her lambada biraz daha gençtir. Hikâyeyi anlatır, yol gösterir, sorulunca ipucu verir; ışığın dışına çıkamaz.
+    /// Her lambada bir tane bekler ama hepsi aynı kişidir. Hikâyeyi anlatır, yol gösterir, sorulunca ipucu verir; ışığın dışına çıkamaz.
     /// Durumlar: Memory, Arrive, Tell, Guide, Wait, Reunion, Farewell.
     /// </summary>
     public class NineBrain : NpcBrain, IInteractable

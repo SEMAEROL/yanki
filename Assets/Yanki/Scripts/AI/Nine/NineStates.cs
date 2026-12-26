@@ -20,6 +20,8 @@ namespace Yanki
             return NavMesh.SamplePosition(p, out var hit, 1.2f, NavMesh.AllAreas) ? hit.position : n.transform.position;
         }
 
+        bool following;
+
         /// <summary>Defne'ye döner; o uzaklaşırsa ışığın sınırına kadar peşinden gelir.</summary>
         protected bool StayWithPlayer(float distance)
         {
@@ -27,7 +29,9 @@ namespace Yanki
             Vector3 toPlayer = Player.transform.position - n.transform.position; toPlayer.y = 0f;
             Vector3 want = n.InsideLight(Player.transform.position - toPlayer.normalized * distance);
             Vector3 gap = want - n.transform.position; gap.y = 0f;
-            if (toPlayer.magnitude > distance + 1.4f && gap.magnitude > 1.1f)
+            // Yola çıkma eşiği durma eşiğinden büyüktür; sınırda bir yürüyüp bir durmaz.
+            following = toPlayer.magnitude > distance + (following ? 0.4f : 1.4f) && gap.magnitude > (following ? 0.45f : 1.1f);
+            if (following)
             {
                 n.GoTo(want, toPlayer.magnitude > 6f ? n.Config.investigateSpeed : n.Config.walkSpeed);
                 return false;

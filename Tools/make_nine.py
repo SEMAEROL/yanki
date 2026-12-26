@@ -1,11 +1,10 @@
-"""Nine'nin dokuları: aynı yüzün 70, 55, 35 ve 19 yaşındaki hali, yün hırkası ve basma kumaşları.
+"""Nine'nin dokuları: yaşlı yüzü, yün hırkası ve basma kumaşları (etek, yazma).
 
 Kaynak: Microsoft Rocketbox (MIT) f007 başı ve f011 gövdesi. Kırışıklıklar bir yükseklik haritasına çizilir;
 aynı harita hem rengi koyultur hem de normal haritasına oyuk olarak eklenir.
 Kullanım:  python Tools/make_nine.py
 """
 import os
-from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
@@ -148,7 +147,7 @@ def aged_head(age, grey, tag):
 
 
 def strands(grey, tag, covered):
-    """Saç telleri. Başörtülü yaşlarda yalnız kirpikler kalır."""
+    """Saç telleri. Saçı yazmanın altında kalıyorsa yalnız kirpikler çizilir."""
     o = load("Female_Adult_07/f007_opacity_color.png", "RGBA")
     lash = (xx > 0.765 * W) & (yy > 0.67 * W) & (yy < 0.80 * W)
     lu = luma(o)[..., None]
@@ -202,27 +201,8 @@ def fabric(tag, base, petals, heart, leaf, count, size, seed, S=512):
     save(t * (weave * fade)[..., None], f"{tag}_BC.jpg", quality=92)
 
 
-AGES = {"n70": (1.0, 1.0, True, (0.235, 0.165, 0.19)), "n55": (0.62, 0.55, True, (0.17, 0.235, 0.175)),
-        "n35": (0.22, 0.08, True, (0.36, 0.115, 0.12)), "n19": (0.0, 0.0, False, (0.62, 0.555, 0.45))}
-CLOTH = [("etek_n70", (28, 30, 46), [(214, 210, 200), (170, 176, 205)], (190, 150, 70), (70, 84, 92), 8, 9, 1),
-         ("etek_n55", (74, 46, 32), [(212, 160, 74), (190, 98, 52)], (96, 40, 24), (96, 104, 60), 7, 11, 2),
-         ("etek_n35", (30, 24, 28), [(190, 44, 46), (214, 90, 84)], (232, 190, 96), (62, 96, 62), 6, 14, 3),
-         ("etek_n19", (72, 112, 158), [(240, 238, 226), (246, 214, 120)], (226, 160, 50), (84, 128, 92), 7, 12, 4),
-         ("orti_n70", (226, 220, 208), [(126, 140, 178), (170, 120, 140)], (214, 176, 90), (134, 152, 126), 9, 7, 5),
-         ("orti_n55", (196, 178, 146), [(150, 74, 48), (96, 110, 70)], (222, 190, 110), (110, 116, 76), 8, 8, 6),
-         ("orti_n35", (168, 34, 40), [(244, 232, 214), (240, 190, 90)], (60, 24, 30), (60, 96, 70), 7, 10, 7)]
-
-
-def one_age(tag):
-    global rng
-    rng = np.random.default_rng(1971)
-    age, grey, covered, wool = AGES[tag]
-    aged_head(age, grey, tag); strands(grey, tag, covered); cardigan(wool, age, tag)
-    return tag
-
-
 if __name__ == "__main__":
-    for c in CLOTH:
-        fabric(*c)
-    with ProcessPoolExecutor(4) as pool:                    # dört yaş birbirinden bağımsız
-        print(*pool.map(one_age, AGES))
+    fabric("etek", (28, 30, 46), [(214, 210, 200), (170, 176, 205)], (190, 150, 70), (70, 84, 92), 8, 9, 1)
+    fabric("yazma", (226, 220, 208), [(126, 140, 178), (170, 120, 140)], (214, 176, 90), (134, 152, 126), 9, 7, 5)
+    rng = np.random.default_rng(1971)
+    aged_head(1.0, 1.0, "nine"); strands(1.0, "nine", True); cardigan((0.235, 0.165, 0.19), 1.0, "nine")

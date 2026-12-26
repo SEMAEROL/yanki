@@ -27,7 +27,7 @@ namespace Yanki.EditorTools
             ti.mipmapEnabled = true;
             ti.streamingMipmaps = true;
             ti.anisoLevel = assetPath.Contains("/Textures/") ? 8 : 4;
-            ti.maxTextureSize = character && !n.StartsWith("f007") && !n.StartsWith("m171") && !n.EndsWith("_head_color") && !assetPath.Contains("/Nine/") ? 1024 : 2048;
+            ti.maxTextureSize = character && !n.StartsWith("f007") && !n.StartsWith("cf001") && !n.StartsWith("m171") && !n.EndsWith("_head_color") && !assetPath.Contains("/Nine/") ? 1024 : 2048;
             if (assetPath.Contains("/Sky/"))
             {
                 ti.textureShape = TextureImporterShape.TextureCube;
