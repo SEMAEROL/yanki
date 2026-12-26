@@ -25,7 +25,8 @@
 | Q | Seslen: birkaç saniye 1971'i gösterir, hedefi ekranda işaretler, herkes duyar |
 | Sağ fare tuşu (basılı tut, bırak) | Taş at |
 | M | Ninenin haritası (oyun durur). Küçük harita sağ üst köşededir |
-| Tab / Esc | Mektuplar / Duraklat |
+| Tab | Mektuplar. E, Esc ya da Tab kapatır, sağ ve sol ok öteki mektuplara geçer |
+| Esc | Duraklat |
 
 ## Oynanış
 
@@ -63,11 +64,11 @@ Windows sürümü, 1920×1080, varsayılan kalite, RTX 3060 Laptop (6 GB) ve i7-
 
 | Yer | Ortalama | En yavaş %1 |
 |---|---|---|
-| Ana menü | 120 fps | 83 fps |
-| Beş lamba, gece | 142–163 fps | 88–108 fps |
-| Beş lamba, 1971 görünümü | 113–145 fps | 78–89 fps |
+| Ana menü | 118 fps | 90 fps |
+| Beş lamba, gece | 141–159 fps | 79–107 fps |
+| Beş lamba, 1971 görünümü | 115–147 fps | 78–98 fps |
 
-- En uzun tek kare, ilk lamba yandığı anda 174 ms'dir. Diğer duraklarda 22 ms'yi geçmez.
+- En uzun tek kare, ilk lamba yandığı anda 168 ms'dir. Diğer duraklarda 34 ms'yi geçmez.
 - En yüksek bellek kullanımı yaklaşık 1,1 GB'tır.
 - Aynı ölçümde 27 NPC'nin tamamı NavMesh üzerindeydi, takılan olmadı ve günlükte hata çıkmadı.
 

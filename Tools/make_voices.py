@@ -1,4 +1,4 @@
-"""YANKI'nin konuşma sesleri. Metin: Tools/voice_lines.json (Unity menüsü: Yanki/4).
+"""YANKI'nin konuşma sesleri. Metin: Tools/voice_lines.json (Unity menüsü: Yanki/Geliştirici).
 
 Motor: Chatterbox Multilingual V3 (Resemble AI, MIT), bilgisayarda çevrimdışı çalışır.
 Hiçbir gerçek kişinin sesi kopyalanmaz: modelin kendi hazır sesinden Türkçe bir örnek üretilir, sesin perdesi ve

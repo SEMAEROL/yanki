@@ -196,7 +196,7 @@ Altı parçadan oluşur:
 - **Konuşma neden müziğin altında kalmıyor?** `Settings/Ses.mixer` dosyasında üç grup vardır: Konusma, Muzik, Dunya. Biri konuşurken `AudioDirector.MakeRoomForSpeech` müziği 14, dünya seslerini 13 desibel kısar (0,08 saniyede iner, 1,1 saniyede geri çıkar).
 - **Uzaklaşınca hikâye kaybolmaz:** Ninenin sesi normalde 3B'dir. Defne 6 metreden uzaklaştıkça `Speaker.StoryBlend` sesi 2B'ye kaydırır; 16 metrede neredeyse kulağının dibindedir.
 - **Yenilince:** Yarıda kalan cümle kuyruğun başına geri konur, Defne lambaya dönünce oradan sürer.
-- Bütün sözler `Editor/World/StoryGen.cs` dosyasındadır. Menüdeki **Yanki > 4** komutu onları `Tools/voice_lines.json` dosyasına yazar, `Tools/make_voices.py` seslendirir.
+- Bütün sözler `Editor/World/StoryGen.cs` dosyasındadır. Menüdeki **Yanki > Geliştirici > Seslendirme metnini dışa aktar** komutu onları `Tools/voice_lines.json` dosyasına yazar, `Tools/make_voices.py` seslendirir.
 - **Söyleniş testi:** `Tools/check_voices.py` her ses dosyasını Whisper adlı konuşma tanıma modeliyle yazıya döker ve asıl cümleyle harf harf karşılaştırır. `make_voices.py fix` bozuk çıkan cümle için 12 deneme üretir ve en doğru anlaşılanı seçer.
 
 ### 3.9 Takılmama ve animasyon
@@ -244,9 +244,11 @@ Harita hazır bir resim değildir, köyün kendi verisinden çizilir. `Editor/Wo
 
 ## 7. Bölüm nasıl kuruldu?
 
-Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Yanki > 2 - Bölümü baştan kur** komutuyla araziyi, evleri, kuleyi, bitkileri, oynanış nesnelerini ve NavMesh'i üretir. Bu kod yalnız Editor'de çalışır, oyunun içinde yoktur.
+Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Yanki > Geliştirici > Köyü koddan yeniden üret** komutuyla araziyi, evleri, kuleyi, bitkileri, oynanış nesnelerini ve NavMesh'i üretir. Bu kod yalnız Editor'de çalışır, oyunun içinde yoktur.
 
-> Dikkat: Bu komut sahneyi sıfırdan kurar. Sahnede elle yaptığın değişiklik varsa silinir. Küçük ayarları `Data` dosyalarından yap.
+> Dikkat: Bu komut oyunu başlatmaz, sahneyi sıfırdan kurar. Sahnede elle yaptığın değişiklik varsa silinir. Oynamak için **Yanki > Oyunu oyna** seçeneğini kullan. Küçük ayarları `Data` dosyalarından yap.
+
+**Yarıda kalırsa ne olur?** Üretim, eski modelleri silerek başlar. Unity o sırada kapanırsa zemin, evler ve iskele olmadan yalnız göl kalırdı. Bunun için `BuildBackup` önce üretilen dosyaların kopyasını `Library/YankiYedek` klasörüne alır ve oraya `yarim.txt` işaretini koyar. İş bitince işaret silinir. Hata çıkarsa kopya hemen, Unity kapanırsa bir sonraki açılışta geri yüklenir.
 
 ## 8. Sorulabilecek sorular
 
@@ -269,6 +271,8 @@ Sahne elle dizilmedi. `Assets/Yanki/Editor/World/LevelBuilder.cs` menüdeki **Ya
 **İki karakter aynı anda konuşursa?** Konuşamaz. Söz hakkı tek bir yerdedir (`VoiceFloor`, bölüm 3.8). Test: oyun baştan sona oynanırken 87 konuşmanın (260 sn) hiçbiri ötekiyle çakışmadı. Mektup okurken lamba yakıp Q'ya basılan ikinci denemede her karede çalan konuşma kaynakları sayıldı: 106 saniyenin 92'sinde biri konuşuyordu, iki ses birden çalan kare yoktu.
 
 **Ninenin ağzı nasıl oynuyor?** Hazır animasyon yok. `Speaker.LateUpdate` sesin son 256 örneğinin şiddetini ölçer, çene kemiğini o kadar açar. `LateUpdate` olması önemlidir: Animator kemikleri `Update`'ten sonra yerleştirir, çene onun üstüne eklenir. Göz kırpma da aynı yerdedir: üst kapak kemiği birkaç saniyede bir alt kapağın yerine iner ve geri çıkar.
+
+**Mektup nasıl kapanıyor?** E, Esc ya da Tab ile. `JournalView.open` mektubun açık olup olmadığını tutar. E'yi `OnInteract` dinler; mektubu yerden aldıran basış onu hemen kapatmasın diye ilk 0,4 saniye sayılmaz. Esc önce `MenuController.OnPause`'a gelir: mektup açıksa onu kapatır, değilse oyunu duraklatır. Harita açılınca kâğıt gizlenir, kapanınca geri gelir.
 
 **Oyuncu jeneratörü bulamazsa?** Aynı bilgi altı yoldan verilir: hedef yazısı ve harita, kapıdaki uyarı levhası ve kırmızı ışık, kapıdan jeneratöre giden ampullü kablo, meydandaki tabela, ninenin sözü ve Q ile çıkan işaret.
 
