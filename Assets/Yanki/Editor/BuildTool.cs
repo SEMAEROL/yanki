@@ -39,7 +39,7 @@ namespace Yanki.EditorTools
         public static void Configure()
         {
             PlayerSettings.productName = "YANKI";
-            PlayerSettings.bundleVersion = "1.2.0";
+            PlayerSettings.bundleVersion = "1.3.0";
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.defaultIsNativeResolution = true;
             PlayerSettings.resizableWindow = true;
