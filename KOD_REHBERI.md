@@ -196,8 +196,8 @@ Altı parçadan oluşur:
 - **Konuşma neden müziğin altında kalmıyor?** `Settings/Ses.mixer` dosyasında üç grup vardır: Konusma, Muzik, Dunya. Biri konuşurken `AudioDirector.MakeRoomForSpeech` müziği 14, dünya seslerini 13 desibel kısar (0,08 saniyede iner, 1,1 saniyede geri çıkar).
 - **Uzaklaşınca hikâye kaybolmaz:** Ninenin sesi normalde 3B'dir. Defne 6 metreden uzaklaştıkça `Speaker.StoryBlend` sesi 2B'ye kaydırır; 16 metrede neredeyse kulağının dibindedir.
 - **Yenilince:** Yarıda kalan cümle kuyruğun başına geri konur, Defne lambaya dönünce oradan sürer.
-- Bütün sözler `Editor/World/StoryGen.cs` dosyasındadır. Menüdeki **Yanki > Geliştirici > Seslendirme metnini dışa aktar** komutu onları `Tools/voice_lines.json` dosyasına yazar, `Tools/make_voices.py` seslendirir.
-- **Söyleniş testi:** `Tools/check_voices.py` her ses dosyasını Whisper adlı konuşma tanıma modeliyle yazıya döker ve asıl cümleyle harf harf karşılaştırır. `make_voices.py fix` bozuk çıkan cümle için 12 deneme üretir ve en doğru anlaşılanı seçer.
+- Bütün sözler `Editor/World/StoryGen.cs` dosyasındadır. Menüdeki **Yanki > Geliştirici > Seslendirme metnini dışa aktar** komutu onları `Tools/voice_lines.json` dosyasına yazar, `Tools/cut_voices.py` uzun kayıtları cümlelere böler, cümle başındaki soluğu atar, bütün karakterlerin ses düzeyini eşitler, telsiz, hoparlör ve yankı etkilerini ekler. `Tools/make_voices.py` yalnız kaydı olmayan yeni bir cümle eklenirse geçici ses üretmek içindir; şu an oyunda onun ürettiği ses yoktur.
+- **Söyleniş testi:** `Tools/check_voices.py` her ses dosyasını Whisper adlı konuşma tanıma modeliyle yazıya döker ve asıl cümleyle harf harf karşılaştırır. Kayıtlardan kesilen her parça oyuna konmadan önce böyle denetlendi.
 
 ### 3.9 Takılmama ve animasyon
 
@@ -289,7 +289,7 @@ Tek bir evi yeniden yapmak için proje klasöründe: `blender -b --factory-start
 
 **NPC takılırsa ne olur?** `StuckRecovery` üç aşamalı kurtarma yapar (bölüm 3.9).
 
-**Konuşma sesleri nereden geldi?** Hepsi yapaydır; Chatterbox adlı açık kaynak modelle bilgisayarda üretildi, gerçek kimsenin sesi kopyalanmadı. Oyun çalışırken yapay zekâ çalışmaz, yalnız hazır `.ogg` dosyaları çalınır.
+**Konuşma sesleri nereden geldi?** 160 ses dosyasının hepsi yapaydır: ElevenLabs (elevenlabs.io) ile hazırlanan 30 uzun kayıttan `Tools/cut_voices.py` ile kesildi. Oyun çalışırken yapay zekâ çalışmaz, yalnız hazır `.ogg` dosyaları çalınır.
 
 **Seslerin anlaşıldığını nasıl test ettin?** İki yoldan. Önce dosyalar tek tek yazıya döküldü (bölüm 3.8). Sonra oyun baştan sona oynanırken hoparlöre giden ses kaydedildi ve her konuşmanın arka plandan kaç desibel yüksek olduğu ölçüldü. İlk ölçümde fark yalnız 1 desibeldi; mikser eklenince 14 desibele çıktı.
 

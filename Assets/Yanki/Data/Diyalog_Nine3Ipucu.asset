@@ -15,7 +15,7 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: "N\u0130NE"
-    text: "Kap\u0131 a\xE7\u0131ld\u0131! Evim yukar\u0131da, solda. Kap\u0131s\u0131nda
-      fener yanan ev."
-    seconds: 5.12
+    text: "Ah, sonunda kap\u0131 a\xE7\u0131ld\u0131. Benim evim yukar\u0131da, soldaki.
+      Kap\u0131s\u0131nda fener yanan ev, onu g\xF6receksin."
+    seconds: 7
     voice: {fileID: 8300000, guid: 00e9944fa32e4fc48af92ff0a0701b27, type: 3}

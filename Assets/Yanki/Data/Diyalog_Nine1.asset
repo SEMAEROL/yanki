@@ -15,8 +15,8 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: "N\u0130NE"
-    text: "Defne'm... Lambay\u0131 yakt\u0131n demek."
-    seconds: 3.3839998
+    text: "Defne... Lambay\u0131 yakt\u0131n demek."
+    seconds: 3.26
     voice: {fileID: 8300000, guid: 2d1b7d7d07023154d92596807d0604f3, type: 3}
   - speaker: DEFNE
     text: "Nine? Ama sen... Biz seni ge\xE7en ay topra\u011Fa verdik."

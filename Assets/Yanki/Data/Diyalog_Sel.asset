@@ -15,8 +15,8 @@ MonoBehaviour:
   urgent: 1
   lines:
   - speaker: "TELS\u0130Z"
-    text: "Defne! Kapaklar\u0131 erken kapatt\u0131lar! Su geliyor!"
-    seconds: 4.252
+    text: "Defne! Kap\u0131lar\u0131 erken kapatt\u0131lar! Su geliyor!"
+    seconds: 4.19
     voice: {fileID: 8300000, guid: 4c33986b5ee08f94c9e57faad229d1cf, type: 3}
   - speaker: "TELS\u0130Z"
     text: "Kuleye \xE7\u0131k\u0131n! Tepedeki ate\u015Fi yak, sizi oradan al\u0131r\u0131m!"

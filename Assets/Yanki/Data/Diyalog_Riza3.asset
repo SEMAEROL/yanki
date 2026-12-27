@@ -15,11 +15,12 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: RIZA KAPTAN
-    text: "Yukar\u0131da baraj bek\xE7ileri var. Seni duymasalar da fenerini g\xF6r\xFCrler."
-    seconds: 5.554
+    text: "Yukar\u0131da baraj bek\xE7ileri var. Sesin duyulmasa da fenerin uzaktan
+      se\xE7ilir."
+    seconds: 5.926
     voice: {fileID: 8300000, guid: 42924e9a29577454499500192dd8b6ed, type: 3}
   - speaker: RIZA KAPTAN
-    text: "Kampta bir jenerat\xF6r \xE7al\u0131\u015Ft\u0131r\u0131yorlar. Yukar\u0131
-      mahallenin kap\u0131s\u0131n\u0131 onunla kilitlediler."
-    seconds: 6.67
+    text: "Kampta bir jenerat\xF6r \xE7al\u0131\u015F\u0131yor. Yukar\u0131 mahallenin
+      kap\u0131s\u0131 da ona ba\u011Fl\u0131."
+    seconds: 5.74
     voice: {fileID: 8300000, guid: 5f04e1cb425453c43b811e9ac8163ad8, type: 3}

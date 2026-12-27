@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Yanki::Yanki.LetterData
   title: Elif'in defteri
   origin: "Yank\u0131 \u0130lkokulu, 3-A"
-  body: "Konu: K\xF6y\xFCm\n\nBenim k\xF6y\xFCm\xFCn ad\u0131 Yank\u0131. \xC7\xFCnk\xFC
-    da\u011Fa ba\u011F\u0131r\u0131nca da\u011F da sana ba\u011F\u0131r\u0131r.\n\nAblam
-    dedi ki, birine seslenirsen ve o cevap vermezse, belki sesin daha yoldad\u0131r.\n\nBen
-    b\xFCy\xFCy\xFCnce hep cevap verece\u011Fim."
+  body: "Konu: K\xF6y\xFCm\n\nBenim k\xF6y\xFCm\xFCn ad\u0131 Yank\u0131.\n\nAblam
+    hep der ki, e\u011Fer birine seslenirsen ve o hemen cevap vermezse belki de sesin
+    h\xE2l\xE2 yoldad\u0131r. Ona ula\u015Fmak i\xE7in \xE7abal\u0131yordur.\n\nO
+    y\xFCzden ben de ba\u011F\u0131r\u0131r\u0131m bazen, \"Yank\u0131!\" diye. Sonra
+    beklerim, acaba sesim geri gelecek mi diye. \xC7ok komik oluyor. Sanki k\xF6y\xFCm
+    de bana cevap veriyor gibi."
   voice: {fileID: 8300000, guid: 6748ed63228d6f247a1fefe8c2a434fb, type: 3}

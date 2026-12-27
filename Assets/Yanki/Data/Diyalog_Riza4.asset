@@ -15,7 +15,7 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: RIZA KAPTAN
-    text: "Ben buraday\u0131m. Sular y\xFCkselirse saat kulesine bak. Seni oradan
-      al\u0131r\u0131m."
-    seconds: 5.74
+    text: "Telsizin ba\u015F\u0131nday\u0131m. Sular y\xFCkselirse saat kulesine
+      \xE7\u0131k. Orada bulu\u015Furuz."
+    seconds: 5.926
     voice: {fileID: 8300000, guid: 7100522adcb29c0438f2f9dd8e600ba0, type: 3}

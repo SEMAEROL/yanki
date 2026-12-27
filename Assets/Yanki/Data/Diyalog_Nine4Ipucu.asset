@@ -15,7 +15,8 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: "N\u0130NE"
-    text: "Okul, kahvenin arkas\u0131ndaki yolun sonunda. Demir kap\u0131y\u0131
-      anahtarla a\xE7. Ninnisini duyars\u0131n zaten."
+    text: "Okul mu? Ah evet, kahvenin arkas\u0131ndaki o eski yol var ya, i\u015Fte
+      onun sonunda. Demir kap\u0131y\u0131 anahtarla a\xE7ars\u0131n. Ninnisini s\xF6ylerken
+      duyars\u0131n zaten."
     seconds: 7
     voice: {fileID: 8300000, guid: 51f8fde5a36ca11498bfef2e1e09d383, type: 3}

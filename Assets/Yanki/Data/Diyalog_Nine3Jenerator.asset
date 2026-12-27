@@ -15,7 +15,7 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: "N\u0130NE"
-    text: "Jenerat\xF6r bek\xE7i kamp\u0131nda, projekt\xF6rlerin arkas\u0131nda.
-      Ampull\xFC kabloyu izle, seni oraya g\xF6t\xFCr\xFCr."
+    text: "Bek\xE7i kamp\u0131nda, projekt\xF6rlerin hemen arkas\u0131nda. Ampull\xFC
+      kabloyu takip et, seni oraya g\xF6t\xFCrecektir."
     seconds: 7
     voice: {fileID: 8300000, guid: 37ede9cc13e5aef4eaacf3ab4fa8fdcb, type: 3}

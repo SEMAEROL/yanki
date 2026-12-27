@@ -15,6 +15,7 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: "N\u0130NE"
-    text: "Anahtar i\xE7eride, masan\u0131n \xFCst\xFCnde. Mektubumun yan\u0131nda."
-    seconds: 4.686
+    text: "Anahtar i\xE7eride evlad\u0131m, masan\u0131n \xFCst\xFCnde duruyor. Benim
+      mektubumun hemen yan\u0131nda."
+    seconds: 6.422
     voice: {fileID: 8300000, guid: 9330b5d3ecdc0e04fb13b831b13f5947, type: 3}

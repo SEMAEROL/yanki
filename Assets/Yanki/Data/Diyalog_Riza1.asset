@@ -15,7 +15,7 @@ MonoBehaviour:
   urgent: 0
   lines:
   - speaker: RIZA KAPTAN
-    text: "\u0130skelenin lambas\u0131n\u0131 yak k\u0131z\u0131m. Bu k\xF6yde lambas\u0131
-      yanan evin kap\u0131s\u0131 a\xE7\u0131kt\u0131r derlerdi."
-    seconds: 6.546
+    text: "\u0130skelenin lambas\u0131n\u0131 yak. Bu k\xF6yde lambas\u0131 yanan
+      evin kap\u0131s\u0131 a\xE7\u0131kt\u0131r derlerdi."
+    seconds: 6.174
     voice: {fileID: 8300000, guid: fcf1b27ece2fea943b9fabbb69581a2e, type: 3}

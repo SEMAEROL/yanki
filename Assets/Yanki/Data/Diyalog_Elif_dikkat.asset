@@ -19,8 +19,8 @@ MonoBehaviour:
     seconds: 2.392
     voice: {fileID: 8300000, guid: cb39a3680de8ecc4aa28a715974a816a, type: 3}
   - speaker: 
-    text: "Biri var! E\u011Fil!"
-    seconds: 2.33
+    text: Biri var!
+    seconds: 2.2
     voice: {fileID: 8300000, guid: aac90986142c96044aee87b7b237f6ff, type: 3}
   - speaker: 
     text: Sus! Bizi duyar.

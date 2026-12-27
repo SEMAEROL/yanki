@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Yanki::Yanki.LetterData
   title: Duyuru
   origin: "\u0130skeledeki ilan tahtas\u0131"
-  body: "Yank\u0131 K\xF6y\xFC halk\u0131na:\n\n14 Eyl\xFCl 1971 g\xFCn\xFC sabaha
-    kar\u015F\u0131 baraj kapaklar\u0131 kapat\u0131lacakt\u0131r. Ev ve tarla bedelleri
-    \xF6denmi\u015Ftir.\n\nO saatten sonra k\xF6yde kimse kalmayacakt\u0131r.\n\nBaraj
-    \u0130n\u015Faat M\xFCd\xFCrl\xFC\u011F\xFC"
+  body: "Yank\u0131 K\xF6y\xFC halk\u0131na duyurulur:\n\n14 Eyl\xFCl 1971 g\xFCn\xFC
+    sabaha kar\u015F\u0131 baraj kapaklar\u0131 kapat\u0131lacakt\u0131r. Ev ve tarla
+    bedelleri \xF6denmi\u015Ftir.\n\nO saatten sonra k\xF6yde kimse kalmayacakt\u0131r.\n\nBilgilerinize
+    sunulur.\n\nBaraj \u0130n\u015Faat M\xFCd\xFCrl\xFC\u011F\xFC"
   voice: {fileID: 8300000, guid: fb707ca4c8eca394ba6b9151fb771051, type: 3}

@@ -8,6 +8,7 @@ gırtlak boyu (formant) değiştirilerek her karaktere yeni bir ses verilir, son
   python Tools/make_voices.py lines [ad ...]   eksik ya da değişmiş cümleleri üret (ad verilirse yalnız onları)
   python Tools/make_voices.py fix ad ...       adı verilen cümleler için TAKES deneme üret, Whisper'a dinlet, en doğru söyleneni seç
 
+Şu an oyundaki bütün sesler kayıtlardan kesilir (Tools/cut_voices.py); bu betik yalnız kaydı olmayan yeni bir cümle eklenirse gerekir.
 Cümleler toplu üretilir (aynı anda BATCH tane). Her cümle K kez denenir; metni eksiksiz okuyan, süresi doğal
 olan deneme kendiliğinden seçilir. Betik internete çıkmaz.
 """
@@ -20,6 +21,7 @@ import numpy as np, torch, librosa, soundfile as sf
 import torch.nn.functional as F
 from scipy.signal import butter, sosfilt, fftconvolve
 from safetensors.torch import load_file
+import cut_voices
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "Assets/Yanki/Audio/Voice"
@@ -45,6 +47,7 @@ SAY = [("14 Eylül 1971", "on dört Eylül bin dokuz yüz yetmiş bir"), ("1971'
        ("01.10  ", "Bir on. "), ("02.05  ", "İki sıfır beş. "), ("02.40  ", "İki kırk. "), ("03.17  ", "Üç on yedi. "), ("03.17.", "Üçü on yedi geçe."), ("\"", "")]
 
 
+RECORDED = {key for table in cut_voices.VOICES.values() for key in table}      # bu cümleler üretilmez, kayıttan kesilir
 OLD = {"nine"}           # yaşlı biri acele etmez: her cümleyi ayrı söyler, arada soluk alır (ses sonradan yavaşlatılmaz)
 
 
@@ -357,6 +360,7 @@ def make_lines(names):
     script = json.load(open(ROOT / "Tools/voice_lines.json", encoding="utf8"))["lines"]; mf = HOME / "manifest.json"; done = json.load(open(mf)) if mf.exists() else {}
     seed0 = int(os.environ.get("SEED", "0")); todo = []
     for l in script:
+        if l["id"] in RECORDED: continue
         h = hashlib.md5(f"{l['voice']}|{l['text']}|{VOICES[ALIAS.get(l['voice'], l['voice'])]}".encode()).hexdigest()
         if (names and any(l["id"].startswith(n) for n in names)) or (not names and (done.get(l["id"], {}).get("hash") != h or not (OUT / f"{l['id']}.ogg").exists())): todo.append((l, h))
     print(len(todo), "cümle üretilecek", flush=True)
@@ -386,7 +390,7 @@ def make_lines(names):
 def fix_lines(names):
     """Seçimi kulağa bırakır: denemeler yazıya dökülür, asıl cümleye en yakın olan kalır. Eski dosya daha iyiyse ona dokunulmaz."""
     from check_voices import Ear, difference, echo
-    script = [l for l in json.load(open(ROOT / "Tools/voice_lines.json", encoding="utf8"))["lines"] if any(l["id"].startswith(n) for n in names)]
+    script = [l for l in json.load(open(ROOT / "Tools/voice_lines.json", encoding="utf8"))["lines"] if l["id"] not in RECORDED and any(l["id"].startswith(n) for n in names)]
     takes, keep, seed = int(os.environ.get("TAKES", "12")), int(os.environ.get("KEEP", "7")), int(os.environ.get("SEED", "1")); tts = load(); t0 = time.time()
     who = lambda l: ALIAS.get(l["voice"], l["voice"]); conds = {v: voice_of(tts, REFS / f"{v}.wav") for v in {who(l) for l in script}}
     jobs, where = [], []

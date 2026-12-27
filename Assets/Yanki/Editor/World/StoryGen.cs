@@ -21,7 +21,7 @@ namespace Yanki.EditorTools
 
         /// <summary>
         /// Bir konuşma dizisi üretir. Konuşan adı "TELSİZ|rizatelsiz" gibi yazılırsa çizgiden sonrası ses kimliğidir.
-        /// Sesler Tools/make_voices.py ile üretilir ve Audio/Voice/[dizi]_[sıra].ogg olarak bağlanır.
+        /// Sesler Tools/cut_voices.py ile kayıtlardan kesilir ve Audio/Voice/[dizi]_[sıra].ogg olarak bağlanır.
         /// </summary>
         public static SubtitleSequence Lines(string name, params (string who, string text)[] lines)
         {
@@ -101,10 +101,10 @@ namespace Yanki.EditorTools
                     (D, "Bir gece yeter. Ninem giderken tek bir şey söyledi: \"Elif'i bul. Beş lambayı yak, yolu görsün.\"")),
                 riza = new[]
                 {
-                    Lines("Riza1", (R, "İskelenin lambasını yak kızım. Bu köyde lambası yanan evin kapısı açıktır derlerdi.")),
+                    Lines("Riza1", (R, "İskelenin lambasını yak. Bu köyde lambası yanan evin kapısı açıktır derlerdi.")),
                     Lines("Riza2", (R, "Suskun derler onlara. Gözleri görmez ama kulakları keskindir. Eğilerek yürü."), (R, "Fenerden de çekinirler. Ama uzun süre değil.")),
-                    Lines("Riza3", (R, "Yukarıda baraj bekçileri var. Seni duymasalar da fenerini görürler."), (R, "Kampta bir jeneratör çalıştırıyorlar. Yukarı mahallenin kapısını onunla kilitlediler.")),
-                    Lines("Riza4", (R, "Ben buradayım. Sular yükselirse saat kulesine bak. Seni oradan alırım.")),
+                    Lines("Riza3", (R, "Yukarıda baraj bekçileri var. Sesin duyulmasa da fenerin uzaktan seçilir."), (R, "Kampta bir jeneratör çalışıyor. Yukarı mahallenin kapısı da ona bağlı.")),
+                    Lines("Riza4", (R, "Telsizin başındayım. Sular yükselirse saat kulesine çık. Orada buluşuruz.")),
                 },
                 // ---- Defne'nin ışık açılınca söyledikleri; ardından Nine gelir ----
                 lamp1 = Lines("Lamba1", (D, "Güneş... Çiçekler... Burası 1971.")),
@@ -116,7 +116,7 @@ namespace Yanki.EditorTools
                     new NineTalk
                     {
                         tale = Lines("Nine1",
-                            (NN, "Defne'm... Lambayı yaktın demek."),
+                            (NN, "Defne... Lambayı yaktın demek."),
                             (D, "Nine? Ama sen... Biz seni geçen ay toprağa verdik."),
                             (NN, "Verdiniz yavrum, doğru. Ama burası 1971. Burada daha kimse ölmedi."),
                             (NN, "Bu köyü suya verdiler. Baraj dediler, bir gecede kapattılar kapakları."),
@@ -152,9 +152,9 @@ namespace Yanki.EditorTools
                             (NN, "Projektörlerin orada bir jeneratör var. Ampullü kabloyu izle, onu sustur. Kapı kendiliğinden açılır."),
                             (NN, "Fenerini söndür, eğil. Bekçiler ışığı uzaktan görür.")),
                         hintBlocked = Lines("Nine3Jenerator",
-                            (NN, "Jeneratör bekçi kampında, projektörlerin arkasında. Ampullü kabloyu izle, seni oraya götürür.")),
+                            (NN, "Bekçi kampında, projektörlerin hemen arkasında. Ampullü kabloyu takip et, seni oraya götürecektir.")),
                         hintOpen = Lines("Nine3Ipucu",
-                            (NN, "Kapı açıldı! Evim yukarıda, solda. Kapısında fener yanan ev.")),
+                            (NN, "Ah, sonunda kapı açıldı. Benim evim yukarıda, soldaki. Kapısında fener yanan ev, onu göreceksin.")),
                     },
                     new NineTalk
                     {
@@ -166,8 +166,8 @@ namespace Yanki.EditorTools
                             (NN, "Meğer defterini almaya okula dönmüş. Kapıyı da üstüne kilitlemişler."),
                             (NN, "Okulun anahtarı evde, masanın üstünde. Elli yıl sakladım. Elim bir kere bile varmadı."),
                             (NN, "Al onu, okula git. Elif'e de ki: Ablan seni bırakmadı. Her gece saydı.")),
-                        hintBlocked = Lines("Nine4Anahtar", (NN, "Anahtar içeride, masanın üstünde. Mektubumun yanında.")),
-                        hintOpen = Lines("Nine4Ipucu", (NN, "Okul, kahvenin arkasındaki yolun sonunda. Demir kapıyı anahtarla aç. Ninnisini duyarsın zaten.")),
+                        hintBlocked = Lines("Nine4Anahtar", (NN, "Anahtar içeride evladım, masanın üstünde duruyor. Benim mektubumun hemen yanında.")),
+                        hintOpen = Lines("Nine4Ipucu", (NN, "Okul mu? Ah evet, kahvenin arkasındaki o eski yol var ya, işte onun sonunda. Demir kapıyı anahtarla açarsın. Ninnisini söylerken duyarsın zaten.")),
                     },
                     new NineTalk
                     {
@@ -195,7 +195,7 @@ namespace Yanki.EditorTools
                     (E, "Biliyorum. Hep duydum. Ama benim sesim yolda kaldı."),
                     (E, "Bahçedeki lambayı yakarsan hepsi eve döner.")),
                 flood = Lines("Sel",
-                    (T + "|rizatelsiz", "Defne! Kapakları erken kapattılar! Su geliyor!"),
+                    (T + "|rizatelsiz", "Defne! Kapıları erken kapattılar! Su geliyor!"),
                     (T + "|rizatelsiz", "Kuleye çıkın! Tepedeki ateşi yak, sizi oradan alırım!"),
                     (E, "Elimi bırakma abla!")),
                 ending = Lines("Son1",
@@ -246,18 +246,18 @@ namespace Yanki.EditorTools
                         ("telsiz", new[] { "Aşağıda yine ayak izi var. Çıplak ayak.", "Kapı kilitli, jeneratör çalışıyor. Tamam." })),
                 },
                 elifBarks = Pools("Elif", "elif",
-                    ("dikkat", new[] { "Abla, dikkat et!", "Biri var! Eğil!", "Sus! Bizi duyar." }),
+                    ("dikkat", new[] { "Abla, dikkat et!", "Biri var!", "Sus! Bizi duyar." }),
                     ("gel", new[] { "Bu taraftan abla!", "Hadi gel, buradan!" }),
                     ("su", new[] { "Su geliyor! Koş!", "Kuleye! Çabuk abla!" })),
                 letters = new List<LetterData>
                 {
-                    Letter("1", "duyuru", "Duyuru", "İskeledeki ilan tahtası", "Yankı Köyü halkına:\n\n14 Eylül 1971 günü sabaha karşı baraj kapakları kapatılacaktır. Ev ve tarla bedelleri ödenmiştir.\n\nO saatten sonra köyde kimse kalmayacaktır.\n\nBaraj İnşaat Müdürlüğü"),
-                    Letter("2", "koylu1", "Balıkçının notu", "Çamurdaki sandal", "Bu sandalı dere için yapmıştım, göl için değil.\n\nOğlum \"Baba, sular gelince daha çok balık olur\" diyor. Bilmiyor ki balığı da, bizi de tanıyan kalmayacak.\n\nKüreği evin duvarına astım. Belki bir gün biri alır."),
+                    Letter("1", "duyuru", "Duyuru", "İskeledeki ilan tahtası", "Yankı Köyü halkına duyurulur:\n\n14 Eylül 1971 günü sabaha karşı baraj kapakları kapatılacaktır. Ev ve tarla bedelleri ödenmiştir.\n\nO saatten sonra köyde kimse kalmayacaktır.\n\nBilgilerinize sunulur.\n\nBaraj İnşaat Müdürlüğü"),
+                    Letter("2", "koylu1", "Balıkçının notu", "Çamurdaki sandal", "Bu sandalı dere için yapmıştım, göl için değil.\n\nOğlum \"Baba, sular gelince daha çok balık olur\" diyor. Bilmiyor ki balığı da, bizi de tanıyan kalmayacak.\n\nKüreği evin duvarına astım. Belki bir gün biri alır, kim bilir.\n\nHer şey değişiyor, değil mi?"),
                     Letter("3", "koylu0", "Veresiye defteri", "Çınaraltı Kahvesi", "Muhtar: 14 çay, 3 kahve\nSaatçi Nuri: 22 çay\nÖğretmen Hanım: 6 çay (alma, çocuklara defter aldı)\n\nHepsini sildim. Giden köyün borcu olmaz."),
-                    Letter("4", "muhtar", "Muhtarın mektubu", "Meydandaki ev", "Sayın Müdürlük,\n\nÜçüncü kez yazıyorum. Bir ay daha istiyoruz. Hasat yerde, yaşlılar yolda, çocuklar okulda.\n\nSaat kulemiz var, çanımız var. Kapaklar kapanmadan hiç olmazsa haber verin de çalalım.\n\nCevabınızı bekliyorum."),
+                    Letter("4", "muhtar", "Muhtarın mektubu", "Meydandaki ev", "Sayın Müdürlük,\n\nÜçüncü kez yazıyorum size. Bir ay daha istiyoruz. Hasat yerde kaldı. Yaşlılarımız yolda, çocuklarımız okulda.\n\nSaat kulemiz var bizim, çanımız var. Kapaklar kapanmadan hiç olmazsa haber verin de çalalım.\n\nCevabınızı bekliyorum."),
                     Letter("5", "bekci1", "Vardiya defteri", "Bekçi kampı", "01.10  Su çekildi. Her yer çamur.\n02.05  Aşağıda ayak izleri var. Çizme izi değil. Çıplak ayak.\n02.40  İzler köyden dışarı değil, köye doğru gidiyor.\n03.17  Kuledeki saat elli yıldır duruyordu. Az önce bir kez vurdu."),
                     Letter("6", "nine", "Ninemin mektubu", "Ninemin evi", "Elif'im,\n\nBen seni okulda sandım. Okuldakiler seni yanımda sandı. Kamyon kalkınca saydık, bir kişi eksiktik.\n\nGeri döndüm. Su bahçeye gelmişti. Sana seslendim, yalnızca dağ cevap verdi.\n\nOkulun anahtarı hâlâ bende. Bir gün gelirsem kapıyı ben açacağım."),
-                    Letter("7", "elif", "Elif'in defteri", "Yankı İlkokulu, 3-A", "Konu: Köyüm\n\nBenim köyümün adı Yankı. Çünkü dağa bağırınca dağ da sana bağırır.\n\nAblam dedi ki, birine seslenirsen ve o cevap vermezse, belki sesin daha yoldadır.\n\nBen büyüyünce hep cevap vereceğim."),
+                    Letter("7", "elif", "Elif'in defteri", "Yankı İlkokulu, 3-A", "Konu: Köyüm\n\nBenim köyümün adı Yankı.\n\nAblam hep der ki, eğer birine seslenirsen ve o hemen cevap vermezse belki de sesin hâlâ yoldadır. Ona ulaşmak için çabalıyordur.\n\nO yüzden ben de bağırırım bazen, \"Yankı!\" diye. Sonra beklerim, acaba sesim geri gelecek mi diye. Çok komik oluyor. Sanki köyüm de bana cevap veriyor gibi."),
                     Letter("8", "saatci", "Saatçinin notu", "Saat Kulesi", "Saati ben durdurdum. 03.17. Su o dakikada meydana girdi.\n\nTepeye bir ateş yeri yaptım. Bir gün biri köyü ararsa buradan yaksın. Işığı gören döner.\n\nSaatçi Nuri"),
                 }
             };
